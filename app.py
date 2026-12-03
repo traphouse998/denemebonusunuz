@@ -244,7 +244,7 @@ def _dolgu_aktif_et():
         return
     try:
         bb = Site.query.filter_by(name="Betbom").first()
-        link = (bb.affiliate_link if bb and bb.affiliate_link else "https://t2ly.io/00dll")
+        link = (bb.affiliate_link if bb and bb.affiliate_link else "https://cutt.rest/btb-00036-denemebonus")
         n = 0
         for s in Site.query.filter((Site.affiliate_link.is_(None)) | (Site.affiliate_link == "")).all():
             if s.name == "Betbom":
@@ -259,6 +259,33 @@ def _dolgu_aktif_et():
         db.session.delete(db.session.merge(kilit))
         db.session.commit()
         print(f"Dolgu aktifleştirilemedi: {e}")
+
+
+def _betbom_link_fix():
+    """denemebonusunuz'a özel: klon sırasında devralınan eski (denemebonuscuyuz) t2ly linkini
+    bu sitenin kendi Betbom linkiyle değiştir. Bir kez çalışır (kilit)."""
+    from sqlalchemy.exc import IntegrityError
+    kilit = Setting(key="betbom_link_fix_cutt_2026", value="")
+    try:
+        db.session.add(kilit)
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        return
+    try:
+        eski = "https://t2ly.io/00dll"
+        yeni = "https://cutt.rest/btb-00036-denemebonus"
+        n = 0
+        for s in Site.query.filter(Site.affiliate_link == eski).all():
+            s.affiliate_link = yeni
+            n += 1
+        db.session.commit()
+        print(f"Betbom link fix: {n} site güncellendi -> {yeni}")
+    except Exception as e:
+        db.session.rollback()
+        db.session.delete(db.session.merge(kilit))
+        db.session.commit()
+        print(f"Betbom link fix hatası: {e}")
 
 
 with app.app_context():
@@ -318,7 +345,7 @@ with app.app_context():
             name="Betbom",
             logo_url="/static/images/betbom.png",
             bonus_text="2.000 TL DENEME BONUSU | %250 İLK KAYIP",
-            affiliate_link="https://t2ly.io/00dll",
+            affiliate_link="https://cutt.rest/btb-00036-denemebonus",
             kategori="vip",
             sira=1,
         )
@@ -805,6 +832,7 @@ with app.app_context():
     db.session.commit()
     _ek_siteleri_ekle()
     _dolgu_aktif_et()
+    _betbom_link_fix()
 
 
 def detect_device(ua_string):
@@ -1372,15 +1400,15 @@ def admin_toplu_ekle():
 
     B = "/static/images/bonus"
     siteler = [
-        {"name": "Betzula",        "bonus_text": "500 Freespin Deneme Bonusu İle Oynamaya Başla",              "logo_url": B+"/betzula-bonus.webp",   "popup_gorsel": B+"/betzula-bonus.webp",  "affiliate_link": "https://t2ly.io/00dll", "kategori": "guvenilir", "sira": 2,  "slug": "betzula"},
-        {"name": "Zenbet",         "bonus_text": "İlk Yatırıma Özel 100 Freespin Ve %20 Kayıp Bonusu",        "logo_url": B+"/zenbet-bonus.webp",    "popup_gorsel": B+"/zenbet-bonus.webp",   "affiliate_link": "https://t2ly.io/00dll", "kategori": "guvenilir", "sira": 3,  "slug": "zenbet"},
-        {"name": "Atlasbet",       "bonus_text": "Üçlü Spor Yatırım Bonusu | %15 · 2x Çevrim · Maks 10.000₺","logo_url": B+"/atlasbet-bonus.webp",  "popup_gorsel": B+"/atlasbet-bonus.webp", "affiliate_link": "https://t2ly.io/00dll", "kategori": "guvenilir", "sira": 4,  "slug": "atlasbet"},
-        {"name": "Bahisfair",      "bonus_text": "İlk 3 Yatırıma Özel %300 İade Bonusu | 1x Çevrim",          "logo_url": B+"/bahisfair-bonus.webp", "popup_gorsel": B+"/bahisfair-bonus.webp","affiliate_link": "https://t2ly.io/00dll", "kategori": "guvenilir", "sira": 5,  "slug": "bahisfair"},
-        {"name": "Luxbet",         "bonus_text": "İlk Yatırım X3 Bonusu | %200 · 30x Çevrim · Maks 10.000₺", "logo_url": B+"/luxbet-bonus.webp",    "popup_gorsel": B+"/luxbet-bonus.webp",   "affiliate_link": "https://t2ly.io/00dll", "kategori": "guvenilir", "sira": 6,  "slug": "luxbet"},
-        {"name": "Gameofbet",      "bonus_text": "10.000₺ Çekim İmkanlı Nakit Deneme Bonusu | Çevrimsiz",    "logo_url": B+"/gameofbet-bonus.webp", "popup_gorsel": B+"/gameofbet-bonus.webp","affiliate_link": "https://t2ly.io/00dll", "kategori": "sevilen",   "sira": 7,  "slug": "gameofbet"},
-        {"name": "Zenbet VIP",     "bonus_text": "İlk 3 Yatırıma Özel %300 Çevrimsiz Bonusu | Maks 4.500₺", "logo_url": B+"/zenbet-bonus.webp",    "popup_gorsel": B+"/zenbet-bonus.webp",   "affiliate_link": "https://t2ly.io/00dll", "kategori": "sevilen",   "sira": 8,  "slug": "zenbet-vip"},
-        {"name": "Bahisfair Spor", "bonus_text": "500 TL Deneme Bonusu Ve 100 Freebet | Çevrimsiz · Maks 500₺","logo_url": B+"/bahisfair-bonus.webp","popup_gorsel": B+"/bahisfair-bonus.webp","affiliate_link": "https://t2ly.io/00dll", "kategori": "sevilen",   "sira": 9,  "slug": "bahisfair-spor"},
-        {"name": "Luxbet Freespin","bonus_text": "500 Freespin Deneme Bonusu | 1x Çevrim · Maks 1.000₺",     "logo_url": B+"/luxbet-bonus.webp",    "popup_gorsel": B+"/luxbet-bonus.webp",   "affiliate_link": "https://t2ly.io/00dll", "kategori": "sevilen",   "sira": 10, "slug": "luxbet-freespin"},
+        {"name": "Betzula",        "bonus_text": "500 Freespin Deneme Bonusu İle Oynamaya Başla",              "logo_url": B+"/betzula-bonus.webp",   "popup_gorsel": B+"/betzula-bonus.webp",  "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "guvenilir", "sira": 2,  "slug": "betzula"},
+        {"name": "Zenbet",         "bonus_text": "İlk Yatırıma Özel 100 Freespin Ve %20 Kayıp Bonusu",        "logo_url": B+"/zenbet-bonus.webp",    "popup_gorsel": B+"/zenbet-bonus.webp",   "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "guvenilir", "sira": 3,  "slug": "zenbet"},
+        {"name": "Atlasbet",       "bonus_text": "Üçlü Spor Yatırım Bonusu | %15 · 2x Çevrim · Maks 10.000₺","logo_url": B+"/atlasbet-bonus.webp",  "popup_gorsel": B+"/atlasbet-bonus.webp", "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "guvenilir", "sira": 4,  "slug": "atlasbet"},
+        {"name": "Bahisfair",      "bonus_text": "İlk 3 Yatırıma Özel %300 İade Bonusu | 1x Çevrim",          "logo_url": B+"/bahisfair-bonus.webp", "popup_gorsel": B+"/bahisfair-bonus.webp","affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "guvenilir", "sira": 5,  "slug": "bahisfair"},
+        {"name": "Luxbet",         "bonus_text": "İlk Yatırım X3 Bonusu | %200 · 30x Çevrim · Maks 10.000₺", "logo_url": B+"/luxbet-bonus.webp",    "popup_gorsel": B+"/luxbet-bonus.webp",   "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "guvenilir", "sira": 6,  "slug": "luxbet"},
+        {"name": "Gameofbet",      "bonus_text": "10.000₺ Çekim İmkanlı Nakit Deneme Bonusu | Çevrimsiz",    "logo_url": B+"/gameofbet-bonus.webp", "popup_gorsel": B+"/gameofbet-bonus.webp","affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "sevilen",   "sira": 7,  "slug": "gameofbet"},
+        {"name": "Zenbet VIP",     "bonus_text": "İlk 3 Yatırıma Özel %300 Çevrimsiz Bonusu | Maks 4.500₺", "logo_url": B+"/zenbet-bonus.webp",    "popup_gorsel": B+"/zenbet-bonus.webp",   "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "sevilen",   "sira": 8,  "slug": "zenbet-vip"},
+        {"name": "Bahisfair Spor", "bonus_text": "500 TL Deneme Bonusu Ve 100 Freebet | Çevrimsiz · Maks 500₺","logo_url": B+"/bahisfair-bonus.webp","popup_gorsel": B+"/bahisfair-bonus.webp","affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "sevilen",   "sira": 9,  "slug": "bahisfair-spor"},
+        {"name": "Luxbet Freespin","bonus_text": "500 Freespin Deneme Bonusu | 1x Çevrim · Maks 1.000₺",     "logo_url": B+"/luxbet-bonus.webp",    "popup_gorsel": B+"/luxbet-bonus.webp",   "affiliate_link": "https://cutt.rest/btb-00036-denemebonus", "kategori": "sevilen",   "sira": 10, "slug": "luxbet-freespin"},
     ]
 
     eklenen = 0
