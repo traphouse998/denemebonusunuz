@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tıklama Listesi — Admin</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #060c1a; color: #e2e8f0; font-family: 'Segoe UI', sans-serif; font-size: 13px; }
+  .topbar { background: #0a1020; border-bottom: 1px solid #1a2340; padding: 14px 24px; display: flex; align-items: center; gap: 20px; }
+  .topbar a { color: #60a5fa; text-decoration: none; font-size: 13px; }
+  .topbar a:hover { color: #93c5fd; }
+  h1 { font-size: 20px; font-weight: 700; color: #fff; }
+  .container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+  /* Filtreler */
+  .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+  .filters select, .filters input { background: #0d1526; border: 1px solid #1e2d45; color: #e2e8f0;
+    padding: 7px 12px; border-radius: 6px; font-size: 13px; }
+  .filters select:focus, .filters input:focus { outline: none; border-color: #3b82f6; }
+  .btn { padding: 7px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn-blue:hover { background: #1d4ed8; }
+  .btn-gray { background: #1e2d45; color: #94a3b8; }
+  .btn-gray:hover { background: #263448; }
+
+  /* Özet */
+  .summary { background: #0a1020; border: 1px solid #1a2340; border-radius: 10px;
+    padding: 14px 20px; margin-bottom: 20px; color: #94a3b8; font-size: 13px; }
+  .summary strong { color: #60a5fa; }
+
+  /* Tablo */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #1a2340; }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #0d1a2e; }
+  th { padding: 11px 14px; text-align: left; font-size: 11px; font-weight: 700;
+       text-transform: uppercase; letter-spacing: .5px; color: #64748b; white-space: nowrap; }
+  td { padding: 10px 14px; border-top: 1px solid #111827; vertical-align: middle; white-space: nowrap; }
+  tr:hover td { background: #0d1526; }
+
+  /* Badge'ler */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-site     { background: #1e3a5f; color: #60a5fa; }
+  .badge-telegram { background: #1a3a4a; color: #38bdf8; }
+  .badge-google   { background: #2d3720; color: #86efac; }
+  .badge-instagram{ background: #3d1f3d; color: #f0abfc; }
+  .badge-other    { background: #1e2d45; color: #94a3b8; }
+
+  .badge-mobil     { background: #1a2d1a; color: #4ade80; }
+  .badge-masaustu  { background: #1e2438; color: #818cf8; }
+  .badge-tablet    { background: #2d2010; color: #fbbf24; }
+
+  .site-name { display: flex; align-items: center; gap: 8px; }
+  .site-logo { width: 22px; height: 22px; border-radius: 4px; object-fit: contain; background: #0d1526; }
+
+  .loc { color: #94a3b8; }
+  .ip  { font-family: monospace; color: #475569; font-size: 11px; }
+  .ref { max-width: 200px; overflow: hidden; text-overflow: ellipsis; color: #64748b; font-size: 11px; }
+  .tarih { color: #64748b; font-size: 12px; }
+
+  /* Sayfalama */
+  .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+  .pagination a, .pagination span {
+    padding: 6px 12px; border-radius: 6px; font-size: 13px; text-decoration: none;
+    border: 1px solid #1e2d45; color: #94a3b8;
+  }
+  .pagination a:hover { background: #1e2d45; color: #e2e8f0; }
+  .pagination .active { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .empty { text-align: center; padding: 48px; color: #475569; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/admin/panel">← Panel</a>
+  <a href="/admin/istatistikler">📊 İstatistikler</a>
+  <h1>🔍 Detaylı Tıklama Listesi</h1>
+</div>
+
+<div class="container">
+
+  <!-- FİLTRELER -->
+  <form method="get" class="filters">
+    <select name="site_id">
+      <option value="0">Tüm Siteler</option>
+      {% for s in sites %}
+      <option value="{{ s.id }}" {% if site_filtre == s.id %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="kaynak">
+      <option value="">Tüm Kaynaklar</option>
+      {% for k in kaynaklar %}
+      <option value="{{ k }}" {% if kaynak_filtre == k %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit" class="btn btn-blue">Filtrele</button>
+    <a href="/admin/tiklama-listesi" class="btn btn-gray">Sıfırla</a>
+  </form>
+
+  <!-- ÖZET -->
+  <div class="summary">
+    Toplam <strong>{{ toplam }}</strong> tıklama
+    {% if site_filtre %} — <strong>{{ site_map[site_filtre].name }}</strong>{% endif %}
+    {% if kaynak_filtre %} — kaynak: <strong>{{ kaynak_filtre }}</strong>{% endif %}
+    &nbsp;|&nbsp; Sayfa {{ sayfa }} / {{ ((toplam - 1) // per_page + 1) if toplam else 1 }}
+  </div>
+
+  <!-- TABLO -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Tarih / Saat</th>
+          <th>Site</th>
+          <th>Kaynak</th>
+          <th>Cihaz</th>
+          <th>Şehir</th>
+          <th>Ülke</th>
+          <th>IP (kısmi)</th>
+          <th>Referer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if tiklamalar %}
+          {% for t in tiklamalar %}
+          <tr>
+            <td class="tarih">{{ t.id }}</td>
+            <td class="tarih">
+              {{ t.tarih.strftime('%d.%m.%Y') }}<br>
+              <span style="color:#475569">{{ t.tarih.strftime('%H:%M:%S') }}</span>
+            </td>
+            <td>
+              {% set s = site_map.get(t.site_id) %}
+              {% if s %}
+              <div class="site-name">
+                {% if s.logo_url %}<img class="site-logo" src="{{ s.logo_url }}" alt="">{% endif %}
+                {{ s.name }}
+              </div>
+              {% else %}—{% endif %}
+            </td>
+            <td>
+              {% set k = t.kaynak or 'site' %}
+              {% if k == 'telegram' %}
+                <span class="badge badge-telegram">📱 Telegram</span>
+              {% elif k == 'google' %}
+                <span class="badge badge-google">🔍 Google</span>
+              {% elif k == 'instagram' %}
+                <span class="badge badge-instagram">📸 Instagram</span>
+              {% elif k == 'site' %}
+                <span class="badge badge-site">🌐 Site</span>
+              {% else %}
+                <span class="badge badge-other" title="{{ k }}">{{ k[:20] }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if t.cihaz == 'mobil' %}
+                <span class="badge badge-mobil">📱 Mobil</span>
+              {% elif t.cihaz == 'tablet' %}
+                <span class="badge badge-tablet">📟 Tablet</span>
+              {% elif t.cihaz %}
+                <span class="badge badge-masaustu">🖥 Masaüstü</span>
+              {% else %}—{% endif %}
+            </td>
+            <td class="loc">{{ t.sehir or '—' }}</td>
+            <td class="loc">{{ t.ulke or '—' }}</td>
+            <td class="ip">{{ t.ip_kismi or '—' }}</td>
+            <td class="ref" title="{{ t.referer }}">{{ t.referer[:60] if t.referer else '—' }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="9" class="empty">Henüz tıklama yok veya filtre sonuç vermedi.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SAYFALAMA -->
+  {% set toplam_sayfa = ((toplam - 1) // per_page + 1) if toplam else 1 %}
+  {% if toplam_sayfa > 1 %}
+  <div class="pagination">
+    {% if sayfa > 1 %}
+      <a href="?sayfa={{ sayfa - 1 }}&site_id={{ site_filtre }}&kaynak={{ kaynak_filtre }}">← Önceki</a>
+    {% endif %}
+    {% for p in range([1, sayfa-2]|max, [toplam_sayfa+1, sayfa+3]|min) %}
+      {% if p == sayfa %}
+        <span class="active">{{ p }}</span>
+      {% else %}
+        <a href="?sayfa={{ p }}&site_id={{ site_filtre }}&kaynak={{ kaynak_filtre }}">{{ p }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if sayfa < toplam_sayfa %}
+      <a href="?sayfa={{ sayfa + 1 }}&site_id={{ site_filtre }}&kaynak={{ kaynak_filtre }}">Sonraki →</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+</body>
+</html>

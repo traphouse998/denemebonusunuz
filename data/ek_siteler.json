@@ -1,0 +1,610 @@
+[
+  {
+    "name": "Onwin",
+    "slug": "onwin",
+    "bonus_text": "750 TL Nakit Bakiye + Free Spin",
+    "logo_url": "/static/logos/ek/onwin.gif",
+    "affiliate_link": "https://onwin4901.com/",
+    "sira": 1000
+  },
+  {
+    "name": "Xslot",
+    "slug": "xslot",
+    "bonus_text": "2.000 TL Deneme Bonusu",
+    "logo_url": "/static/logos/ek/xslot.gif",
+    "affiliate_link": "",
+    "sira": 1001
+  },
+  {
+    "name": "Betturkey",
+    "slug": "betturkey",
+    "bonus_text": "1.000 TL Deneme Bonusu & 1.000 Free Spin",
+    "logo_url": "/static/logos/ek/betturkey.gif",
+    "affiliate_link": "https://betturkey7005.com/",
+    "sira": 1002
+  },
+  {
+    "name": "Kralbet",
+    "slug": "kralbet",
+    "bonus_text": "5.000 TL Deneme Bonusu",
+    "logo_url": "/static/logos/ek/kralbet.gif",
+    "affiliate_link": "",
+    "sira": 1003
+  },
+  {
+    "name": "Aresbet",
+    "slug": "aresbet",
+    "bonus_text": "250 TL Freebet + İlk Yatırıma %100 İade",
+    "logo_url": "/static/logos/ek/aresbet.webp",
+    "affiliate_link": "https://www.aresbet1223.com/",
+    "sira": 1004
+  },
+  {
+    "name": "Slotin",
+    "slug": "slotin",
+    "bonus_text": "500 TL Deneme Bonusu + %200 İlk Yatırım Bonusu",
+    "logo_url": "/static/logos/ek/slotin.webp",
+    "affiliate_link": "",
+    "sira": 1005
+  },
+  {
+    "name": "Matadorbet",
+    "slug": "matadorbet",
+    "bonus_text": "1.000 TL Deneme Bonusu + Kayıp Bonusu",
+    "logo_url": "/static/logos/ek/matadorbet.gif",
+    "affiliate_link": "https://matadorbet1306.com/",
+    "sira": 1006
+  },
+  {
+    "name": "Sahabet",
+    "slug": "sahabet",
+    "bonus_text": "1.000 TL Deneme Bonusu & 500 Free Spin",
+    "logo_url": "/static/logos/ek/sahabet.gif",
+    "affiliate_link": "https://sahabet3100.com/",
+    "sira": 1007
+  },
+  {
+    "name": "Betvole",
+    "slug": "betvole",
+    "bonus_text": "500 TL Deneme Bonusu + Free Spin",
+    "logo_url": "/static/logos/ek/betvole.png",
+    "affiliate_link": "https://956betvole.com/",
+    "sira": 1008
+  },
+  {
+    "name": "Betgit",
+    "slug": "betgit",
+    "bonus_text": "250 TL Freebet + %150 Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/betgit.gif",
+    "affiliate_link": "https://betgit1158.com/",
+    "sira": 1009
+  },
+  {
+    "name": "Bycasino",
+    "slug": "bycasino",
+    "bonus_text": "1.500 TL Deneme Bonusu + Slotta 5X Yap 10X Çek",
+    "logo_url": "/static/logos/ek/bycasino.gif",
+    "affiliate_link": "",
+    "sira": 1010
+  },
+  {
+    "name": "Grandpashabet",
+    "slug": "grandpashabet",
+    "bonus_text": "500 TL Bedava Bonus + 5.000 TL Doğum Günü",
+    "logo_url": "/static/logos/ek/grandpashabet.gif",
+    "affiliate_link": "https://grandpashabet9013.com/",
+    "sira": 1011
+  },
+  {
+    "name": "Zbahis",
+    "slug": "zbahis",
+    "bonus_text": "666 TL Deneme Bonusu",
+    "logo_url": "/static/logos/ek/zbahis.gif",
+    "affiliate_link": "https://zbahis764.com/",
+    "sira": 1012
+  },
+  {
+    "name": "Betwoon",
+    "slug": "betwoon",
+    "bonus_text": "250 TL Çevrimsiz Bakiye + %40 Slot Bonusu",
+    "logo_url": "/static/logos/ek/betwoon.gif",
+    "affiliate_link": "",
+    "sira": 1013
+  },
+  {
+    "name": "Betebet",
+    "slug": "betebet",
+    "bonus_text": "%100 Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/betebet.png",
+    "affiliate_link": "https://1912betebet.com/",
+    "sira": 1014
+  },
+  {
+    "name": "Betlike",
+    "slug": "betlike",
+    "bonus_text": "250 TL Deneme Bonusu",
+    "logo_url": "/static/logos/ek/betlike.png",
+    "affiliate_link": "",
+    "sira": 1015
+  },
+  {
+    "name": "Betsin",
+    "slug": "betsin",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Deneme Bonusu",
+    "logo_url": "/static/logos/ek/betsin.png",
+    "affiliate_link": "https://betsin369.com/",
+    "sira": 1016
+  },
+  {
+    "name": "Palazzobet",
+    "slug": "palazzobet",
+    "bonus_text": "Deneme Bonusu + Free Spin",
+    "logo_url": "/static/logos/ek/palazzobet.png",
+    "affiliate_link": "",
+    "sira": 1017
+  },
+  {
+    "name": "LordPalaceCasino",
+    "slug": "lordpalacecasino",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Free Spin",
+    "logo_url": "/static/logos/ek/lordpalacecasino.png",
+    "affiliate_link": "https://www.lordpalacecasino168.com/",
+    "sira": 1018
+  },
+  {
+    "name": "Cratos Royal",
+    "slug": "cratos-royal",
+    "bonus_text": "1.000 TL Hediye + 5.000 TL Çevrimsiz Bonus",
+    "logo_url": "/static/logos/ek/cratos-royal.gif",
+    "affiliate_link": "https://cratosroyalbet1502.com/",
+    "sira": 1019
+  },
+  {
+    "name": "Restbet",
+    "slug": "restbet",
+    "bonus_text": "500 Free Spin + 50.000 TL Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/restbet.gif",
+    "affiliate_link": "",
+    "sira": 1020
+  },
+  {
+    "name": "Betpas",
+    "slug": "betpas",
+    "bonus_text": "300 TL Ücretsiz Aviator + %30 Kayıp Bonusu",
+    "logo_url": "/static/logos/ek/betpas.gif",
+    "affiliate_link": "",
+    "sira": 1021
+  },
+  {
+    "name": "Lordbahis",
+    "slug": "lordbahis",
+    "bonus_text": "1.000 TL Deneme Bonusu + %100 Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/lordbahis.png",
+    "affiliate_link": "https://www.lordbahis768.com/",
+    "sira": 1022
+  },
+  {
+    "name": "Zegnabet",
+    "slug": "zegnabet",
+    "bonus_text": "%100 Hoşgeldin Bonusu + 500 TL Deneme Bonusu",
+    "logo_url": "/static/logos/ek/zegnabet.gif",
+    "affiliate_link": "",
+    "sira": 1023
+  },
+  {
+    "name": "Ganobet",
+    "slug": "ganobet",
+    "bonus_text": "200 TL Çevrimsiz Deneme Bonusu + %100 Hoş Geldin",
+    "logo_url": "/static/logos/ek/ganobet.png",
+    "affiliate_link": "",
+    "sira": 1024
+  },
+  {
+    "name": "Dodobet",
+    "slug": "dodobet",
+    "bonus_text": "1.000 TL Deneme Bonusu + Yüksek RTP",
+    "logo_url": "/static/logos/ek/dodobet.webp",
+    "affiliate_link": "https://dodobet712.com/",
+    "sira": 1025
+  },
+  {
+    "name": "Slotbon",
+    "slug": "slotbon",
+    "bonus_text": "10.000 TL %100 + 50 Freespin",
+    "logo_url": "/static/logos/ek/slotbon.gif",
+    "affiliate_link": "",
+    "sira": 1026
+  },
+  {
+    "name": "Ligobet",
+    "slug": "ligobet",
+    "bonus_text": "750 TL Deneme Bonusu + %500 Free Spin",
+    "logo_url": "/static/logos/ek/ligobet.gif",
+    "affiliate_link": "https://ligobet1306.com/",
+    "sira": 1027
+  },
+  {
+    "name": "Discount Casino",
+    "slug": "discount-casino",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/discount-casino.gif",
+    "affiliate_link": "",
+    "sira": 1028
+  },
+  {
+    "name": "Rexbet",
+    "slug": "rexbet",
+    "bonus_text": "5.000 TL %100 + Kademeli Freebet",
+    "logo_url": "/static/logos/ek/rexbet.gif",
+    "affiliate_link": "",
+    "sira": 1029
+  },
+  {
+    "name": "Hovarda",
+    "slug": "hovarda",
+    "bonus_text": "3.000 TL %300 + Freebet",
+    "logo_url": "/static/logos/ek/hovarda.gif",
+    "affiliate_link": "",
+    "sira": 1030
+  },
+  {
+    "name": "Intobet",
+    "slug": "intobet",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/intobet.gif",
+    "affiliate_link": "",
+    "sira": 1031
+  },
+  {
+    "name": "GenzoBet",
+    "slug": "genzobet",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/genzobet.gif",
+    "affiliate_link": "",
+    "sira": 1032
+  },
+  {
+    "name": "Betelli",
+    "slug": "betelli",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/betelli.gif",
+    "affiliate_link": "",
+    "sira": 1033
+  },
+  {
+    "name": "DaVegas",
+    "slug": "davegas",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/davegas.gif",
+    "affiliate_link": "",
+    "sira": 1034
+  },
+  {
+    "name": "BetChip",
+    "slug": "betchip",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/betchip.gif",
+    "affiliate_link": "",
+    "sira": 1035
+  },
+  {
+    "name": "Winnit",
+    "slug": "winnit",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/winnit.gif",
+    "affiliate_link": "",
+    "sira": 1036
+  },
+  {
+    "name": "Casher",
+    "slug": "casher",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/casher.gif",
+    "affiliate_link": "",
+    "sira": 1037
+  },
+  {
+    "name": "Jokera",
+    "slug": "jokera",
+    "bonus_text": "12.000 TL Hoş Geldin Bonusu + VIP Casino",
+    "logo_url": "/static/logos/ek/jokera.gif",
+    "affiliate_link": "",
+    "sira": 1038
+  },
+  {
+    "name": "VD Casino",
+    "slug": "vd-casino",
+    "bonus_text": "%50 Slot İlk Yatırım + EGT Jackpot",
+    "logo_url": "/static/logos/ek/vd-casino.webp",
+    "affiliate_link": "",
+    "sira": 1039
+  },
+  {
+    "name": "Pashagaming",
+    "slug": "pashagaming",
+    "bonus_text": "500 TL Deneme Bonusu + Günlük 12 Free Spin",
+    "logo_url": "/static/logos/ek/pashagaming.gif",
+    "affiliate_link": "https://www.pashagaming1667.com/",
+    "sira": 1040
+  },
+  {
+    "name": "Nisanbet",
+    "slug": "nisanbet",
+    "bonus_text": "100 TL Çevrimsiz Deneme + %50 Yatırım Bonusu",
+    "logo_url": "/static/logos/ek/nisanbet.gif",
+    "affiliate_link": "https://www.nisanbet1209.com/",
+    "sira": 1041
+  },
+  {
+    "name": "Palacebet",
+    "slug": "palacebet",
+    "bonus_text": "1.000 TL Deneme Bonusu + 280 Free Spin",
+    "logo_url": "/static/logos/ek/palacebet.gif",
+    "affiliate_link": "",
+    "sira": 1042
+  },
+  {
+    "name": "Mislibet",
+    "slug": "mislibet",
+    "bonus_text": "2.000 TL Deneme Bonusu + Min 100 TL Yatırım",
+    "logo_url": "/static/logos/ek/mislibet.gif",
+    "affiliate_link": "https://www.mislibet534.com/",
+    "sira": 1043
+  },
+  {
+    "name": "Leogrand",
+    "slug": "leogrand",
+    "bonus_text": "3.000 TL Hoş Geldin Bonusu + Free Spin",
+    "logo_url": "/static/logos/ek/leogrand.gif",
+    "affiliate_link": "",
+    "sira": 1044
+  },
+  {
+    "name": "Fixbet",
+    "slug": "fixbet",
+    "bonus_text": "1.500 TL Hoş Geldin + %150 Yatırım Bonusu",
+    "logo_url": "/static/logos/ek/fixbet.gif",
+    "affiliate_link": "https://fixbet810.com/",
+    "sira": 1045
+  },
+  {
+    "name": "Siyahbet",
+    "slug": "siyahbet",
+    "bonus_text": "750 TL Deneme Bonusu + Yüksek Oranlar",
+    "logo_url": "/static/logos/ek/siyahbet.gif",
+    "affiliate_link": "https://www.siyahbet447.com/",
+    "sira": 1046
+  },
+  {
+    "name": "Mobilbahis",
+    "slug": "mobilbahis",
+    "bonus_text": "20.000 TL Hoş Geldin Paketi + Limitsiz Çekim",
+    "logo_url": "/static/logos/ek/mobilbahis.webp",
+    "affiliate_link": "https://bonus.mobilbahis9309.com/",
+    "sira": 1047
+  },
+  {
+    "name": "Bets10",
+    "slug": "bets10",
+    "bonus_text": "20.000 TL Hoş Geldin Paketi + Direkt Çekim",
+    "logo_url": "",
+    "affiliate_link": "https://www.10034bets10.com/",
+    "sira": 1048
+  },
+  {
+    "name": "Gamabet",
+    "slug": "gamabet",
+    "bonus_text": "8.000 TL Deneme Bonusu + E-Spor Bahisleri",
+    "logo_url": "/static/logos/ek/gamabet.png",
+    "affiliate_link": "https://www.gamabet554.com/",
+    "sira": 1049
+  },
+  {
+    "name": "CasinoMaxi",
+    "slug": "casinomaxi",
+    "bonus_text": "12.000 TL Casino Hoş Geldin Bonusu + VIP Masalar",
+    "logo_url": "/static/logos/ek/casinomaxi.webp",
+    "affiliate_link": "https://bonus.casinomaxi9310.com/",
+    "sira": 1050
+  },
+  {
+    "name": "Casinometropol",
+    "slug": "casinometropol",
+    "bonus_text": "12.000 TL Casino Hoş Geldin Bonusu + VIP Masalar",
+    "logo_url": "/static/logos/ek/casinometropol.png",
+    "affiliate_link": "https://bonus.casinometropol9159.com/",
+    "sira": 1051
+  },
+  {
+    "name": "Betroad",
+    "slug": "betroad",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/betroad.gif",
+    "affiliate_link": "",
+    "sira": 1052
+  },
+  {
+    "name": "Hitpot",
+    "slug": "hitpot",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/hitpot.gif",
+    "affiliate_link": "",
+    "sira": 1053
+  },
+  {
+    "name": "Jetbet",
+    "slug": "jetbet",
+    "bonus_text": "20.000 TL %100 + Kademeli Freebet",
+    "logo_url": "/static/logos/ek/jetbet.gif",
+    "affiliate_link": "",
+    "sira": 1054
+  },
+  {
+    "name": "Milyar",
+    "slug": "milyar",
+    "bonus_text": "Hoş Geldin Bonusu",
+    "logo_url": "/static/logos/ek/milyar.gif",
+    "affiliate_link": "",
+    "sira": 1055
+  },
+  {
+    "name": "Alevbet",
+    "slug": "alevbet",
+    "bonus_text": "Çevrimsiz Deneme Bonusu | Yeni Üyelere Özel",
+    "logo_url": "/static/logos/ek/alevbet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1100
+  },
+  {
+    "name": "AMG Bahis",
+    "slug": "amg",
+    "bonus_text": "500 TL Deneme Bonusu + 100 Freespin",
+    "logo_url": "/static/logos/ek/amg.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1101
+  },
+  {
+    "name": "Atekbet",
+    "slug": "atekbet",
+    "bonus_text": "Yatırımsız Deneme Bonusu | Anında Hesapta",
+    "logo_url": "/static/logos/ek/atekbet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1102
+  },
+  {
+    "name": "Betist",
+    "slug": "betist",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Freespin",
+    "logo_url": "/static/logos/ek/betist.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1103
+  },
+  {
+    "name": "Bettilt",
+    "slug": "bettilt",
+    "bonus_text": "Nakit Deneme Bonusu | Çevrimsiz Çekim",
+    "logo_url": "/static/logos/ek/bettilt.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1104
+  },
+  {
+    "name": "BirCasino",
+    "slug": "bircasino",
+    "bonus_text": "Çevrimsiz Deneme Bonusu | Yeni Üyelere Özel",
+    "logo_url": "/static/logos/ek/bircasino.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1105
+  },
+  {
+    "name": "Bizbet",
+    "slug": "bizbet",
+    "bonus_text": "500 TL Deneme Bonusu + 100 Freespin",
+    "logo_url": "/static/logos/ek/bizbet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1106
+  },
+  {
+    "name": "CasinoMHub",
+    "slug": "casinomhub",
+    "bonus_text": "Yatırımsız Deneme Bonusu | Anında Hesapta",
+    "logo_url": "/static/logos/ek/casinomhub.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1107
+  },
+  {
+    "name": "Celtabet",
+    "slug": "celtabet",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Freespin",
+    "logo_url": "/static/logos/ek/celtabet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1108
+  },
+  {
+    "name": "Huqqabet",
+    "slug": "huqqabet",
+    "bonus_text": "Nakit Deneme Bonusu | Çevrimsiz Çekim",
+    "logo_url": "/static/logos/ek/huqqabet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1109
+  },
+  {
+    "name": "Lordcasino",
+    "slug": "lordcasino",
+    "bonus_text": "Çevrimsiz Deneme Bonusu | Yeni Üyelere Özel",
+    "logo_url": "/static/logos/ek/lordcasino.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1110
+  },
+  {
+    "name": "Mersobahis",
+    "slug": "merso",
+    "bonus_text": "500 TL Deneme Bonusu + 100 Freespin",
+    "logo_url": "/static/logos/ek/merso.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1111
+  },
+  {
+    "name": "MrBahis",
+    "slug": "mrbahis",
+    "bonus_text": "Yatırımsız Deneme Bonusu | Anında Hesapta",
+    "logo_url": "/static/logos/ek/mrbahis.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1112
+  },
+  {
+    "name": "Parmabet",
+    "slug": "parmabet",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Freespin",
+    "logo_url": "/static/logos/ek/parmabet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1113
+  },
+  {
+    "name": "Rokubet",
+    "slug": "rokubet",
+    "bonus_text": "Nakit Deneme Bonusu | Çevrimsiz Çekim",
+    "logo_url": "/static/logos/ek/rokubet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1114
+  },
+  {
+    "name": "Slotr",
+    "slug": "slotr",
+    "bonus_text": "Çevrimsiz Deneme Bonusu | Yeni Üyelere Özel",
+    "logo_url": "/static/logos/ek/slotr.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1115
+  },
+  {
+    "name": "Sonbahis",
+    "slug": "sonbahis",
+    "bonus_text": "500 TL Deneme Bonusu + 100 Freespin",
+    "logo_url": "/static/logos/ek/sonbahis.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1116
+  },
+  {
+    "name": "Spinkolik",
+    "slug": "spinkolik",
+    "bonus_text": "Yatırımsız Deneme Bonusu | Anında Hesapta",
+    "logo_url": "/static/logos/ek/spinkolik.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1117
+  },
+  {
+    "name": "TRbet",
+    "slug": "trbet",
+    "bonus_text": "%100 Hoş Geldin Bonusu + Freespin",
+    "logo_url": "/static/logos/ek/trbet.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1118
+  },
+  {
+    "name": "Zumabet",
+    "slug": "zuma",
+    "bonus_text": "Nakit Deneme Bonusu | Çevrimsiz Çekim",
+    "logo_url": "/static/logos/ek/zuma.png",
+    "affiliate_link": "https://t2ly.io/00dll",
+    "sira": 1119
+  }
+]

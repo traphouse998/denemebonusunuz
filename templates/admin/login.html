@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Giriş</title>
+<style>
+  body { background:#0d1117; color:#fff; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .box { background:#161b22; padding:40px; border-radius:12px; width:320px; }
+  h2 { margin-bottom:24px; text-align:center; }
+  input { width:100%; padding:12px; margin-bottom:16px; border-radius:8px; border:1px solid #30363d; background:#0d1117; color:#fff; box-sizing:border-box; }
+  button { width:100%; padding:12px; background:#00c9a7; border:none; border-radius:8px; color:#fff; font-size:16px; cursor:pointer; }
+  .error { color:#f85149; margin-bottom:12px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>🔐 Admin Giriş</h2>
+  {% with msgs = get_flashed_messages() %}{% if msgs %}<p class="error">{{ msgs[0] }}</p>{% endif %}{% endwith %}
+  <form method="post">
+    <input type="password" name="password" placeholder="Şifre" required>
+    <button type="submit">Giriş Yap</button>
+  </form>
+</div>
+</body>
+</html>

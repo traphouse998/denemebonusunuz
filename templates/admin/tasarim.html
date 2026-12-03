@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasarım Editörü — Admin</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; }
+
+.topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+.topbar h1 { font-size:20px; color:#00c9a7; }
+.topbar a { color:#aaa; text-decoration:none; font-size:14px; }
+.topbar a:hover { color:#fff; }
+
+.layout { display:grid; grid-template-columns:260px 1fr; height:calc(100vh - 65px); }
+
+/* SOL SEKME MENÜSÜ */
+.sidebar { background:#070c1a; border-right:1px solid #1a2340; padding:20px 0; overflow-y:auto; }
+.tab-btn { display:flex; align-items:center; gap:10px; width:100%; padding:13px 22px; background:none; border:none; color:#888; font-size:14px; font-weight:600; cursor:pointer; transition:all .2s; text-align:left; border-left:3px solid transparent; }
+.tab-btn:hover { color:#fff; background:#0d1320; }
+.tab-btn.active { color:#00c9a7; background:#0d1320; border-left-color:#00c9a7; }
+.tab-icon { font-size:16px; width:20px; text-align:center; }
+
+/* SAĞ İÇERİK */
+.content { overflow-y:auto; padding:32px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+.panel-title { font-size:20px; font-weight:700; color:#fff; margin-bottom:6px; }
+.panel-desc { font-size:13px; color:#666; margin-bottom:28px; line-height:1.5; }
+
+/* SECTION CARD */
+.section-card { background:#0d1320; border:1px solid #1a2340; border-radius:14px; padding:24px; margin-bottom:20px; }
+.section-card h3 { font-size:13px; font-weight:700; color:#888; letter-spacing:.8px; text-transform:uppercase; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid #1a2340; }
+
+/* FORM ELEMENTS */
+.field { margin-bottom:18px; }
+.field:last-child { margin-bottom:0; }
+label { display:block; font-size:12px; color:#888; margin-bottom:6px; font-weight:600; }
+.label-hint { font-size:11px; color:#444; font-weight:400; margin-left:6px; }
+input[type=text], input[type=url], textarea, select {
+  width:100%; padding:10px 14px; background:#070c1a; border:1px solid #1a2340;
+  border-radius:8px; color:#fff; font-size:14px; outline:none; transition:border-color .2s;
+}
+input:focus, textarea:focus, select:focus { border-color:#00c9a7; }
+textarea { resize:vertical; min-height:120px; font-family:'Courier New',monospace; font-size:13px; line-height:1.6; }
+select option { background:#0d1320; }
+
+/* COLOR PICKER ROW */
+.color-row { display:flex; align-items:center; gap:12px; }
+.color-row input[type=color] {
+  width:48px; height:40px; padding:2px; background:#070c1a; border:1px solid #1a2340;
+  border-radius:8px; cursor:pointer; flex-shrink:0;
+}
+.color-row input[type=text] { flex:1; }
+.color-preview { width:40px; height:40px; border-radius:8px; border:1px solid #1a2340; flex-shrink:0; transition:background .2s; }
+
+/* COLOR GRID */
+.color-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* TOGGLE SWITCH */
+.toggle-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; }
+.toggle-label { font-size:14px; color:#ccc; }
+.toggle-sub { font-size:12px; color:#555; margin-top:3px; }
+.toggle { position:relative; display:inline-block; width:48px; height:26px; }
+.toggle input { opacity:0; width:0; height:0; }
+.slider { position:absolute; inset:0; background:#1a2340; border-radius:26px; cursor:pointer; transition:.3s; }
+.slider:before { content:''; position:absolute; height:20px; width:20px; left:3px; bottom:3px; background:#555; border-radius:50%; transition:.3s; }
+input:checked + .slider { background:#00c9a7; }
+input:checked + .slider:before { transform:translateX(22px); background:#fff; }
+
+/* CSS EDITOR */
+.css-editor { font-family:'Courier New',monospace; font-size:13px; color:#a9d1ff; background:#050a15; border-color:#1a2340; min-height:200px; }
+.css-tips { background:#070c1a; border:1px solid #1a2340; border-radius:8px; padding:14px; margin-top:10px; }
+.css-tips h4 { font-size:12px; color:#00c9a7; margin-bottom:8px; }
+.css-tips code { display:block; font-size:12px; color:#7db8ff; font-family:'Courier New',monospace; padding:2px 0; }
+
+/* LIVE PREVIEW STRIP */
+.preview-strip { background:#070c1a; border:1px solid #1a2340; border-radius:12px; padding:16px 20px; margin-bottom:20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.preview-strip .preview-label { font-size:12px; color:#555; font-weight:600; letter-spacing:.5px; text-transform:uppercase; flex-shrink:0; }
+.preview-item { display:flex; flex-direction:column; align-items:center; gap:6px; }
+.preview-item span { font-size:10px; color:#555; }
+.preview-dot { width:32px; height:32px; border-radius:8px; border:1px solid #1a2340; transition:background .2s; }
+.preview-btn { padding:6px 14px; border-radius:6px; font-size:12px; font-weight:700; color:#fff; transition:background .2s; }
+
+/* SAVE BAR */
+.save-bar { position:sticky; bottom:0; background:#0d1320; border-top:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; margin:-32px -32px -32px; margin-top:20px; }
+.save-bar .tip { font-size:13px; color:#555; }
+.btn { padding:11px 28px; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+.btn-primary { background:#00c9a7; color:#fff; }
+.btn-primary:hover { background:#00a88a; }
+.btn-reset { background:#1a2340; color:#888; padding:11px 18px; }
+.btn-reset:hover { background:#1e2e50; color:#fff; }
+
+.flash { background:#0d2a20; border:1px solid #00c9a7; color:#00c9a7; padding:12px 18px; border-radius:8px; margin-bottom:24px; font-size:14px; }
+
+@media(max-width:768px) { .layout { grid-template-columns:1fr; } .sidebar { display:flex; flex-direction:row; overflow-x:auto; padding:10px; border-right:none; border-bottom:1px solid #1a2340; } .tab-btn { border-left:none; border-bottom:3px solid transparent; white-space:nowrap; padding:10px 16px; } .tab-btn.active { border-left-color:transparent; border-bottom-color:#00c9a7; } .color-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🎨 Tasarım Editörü</h1>
+  <div style="display:flex;gap:20px;align-items:center;">
+    <a href="/" target="_blank" style="color:#00c9a7;">👁️ Siteyi Görüntüle</a>
+    <a href="/admin/panel">← Panele Dön</a>
+  </div>
+</div>
+
+<form method="post">
+<div class="layout">
+
+  <!-- SOL MENÜ -->
+  <div class="sidebar">
+    <button type="button" class="tab-btn active" onclick="switchTab('genel',this)"><span class="tab-icon">⚙️</span> Genel</button>
+    <button type="button" class="tab-btn" onclick="switchTab('renkler',this)"><span class="tab-icon">🎨</span> Renkler</button>
+    <button type="button" class="tab-btn" onclick="switchTab('banner',this)"><span class="tab-icon">📢</span> Banner</button>
+    <button type="button" class="tab-btn" onclick="switchTab('popup',this)"><span class="tab-icon">💬</span> Popup</button>
+    <button type="button" class="tab-btn" onclick="switchTab('footer',this)"><span class="tab-icon">📄</span> Footer</button>
+    <button type="button" class="tab-btn" onclick="switchTab('css',this)"><span class="tab-icon">💻</span> Özel CSS</button>
+  </div>
+
+  <!-- SAĞ İÇERİK -->
+  <div class="content">
+
+    {% with msgs = get_flashed_messages() %}
+    {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+    {% endwith %}
+
+    <!-- CANLI ÖNİZLEME ŞERİDİ -->
+    <div class="preview-strip">
+      <span class="preview-label">Önizleme</span>
+      <div class="preview-item">
+        <div class="preview-dot" id="prev-birincil" style="background:{{ cfg.renk_birincil }}"></div>
+        <span>Ana Renk</span>
+      </div>
+      <div class="preview-item">
+        <div class="preview-dot" id="prev-arka" style="background:{{ cfg.renk_arka }}"></div>
+        <span>Arka Plan</span>
+      </div>
+      <div class="preview-item">
+        <div class="preview-dot" id="prev-kart" style="background:{{ cfg.renk_kart }}"></div>
+        <span>Kart</span>
+      </div>
+      <div class="preview-item">
+        <div class="preview-dot" id="prev-sinir" style="background:{{ cfg.renk_sinir }};border-color:{{ cfg.renk_birincil }}"></div>
+        <span>Kenar</span>
+      </div>
+      <div class="preview-item">
+        <div class="preview-btn" id="prev-btn" style="background:{{ cfg.renk_birincil }}">Buton</div>
+        <span>Buton</span>
+      </div>
+    </div>
+
+    <!-- SEKME: GENEL -->
+    <div class="tab-panel active" id="tab-genel">
+      <div class="panel-title">⚙️ Genel Ayarlar</div>
+      <div class="panel-desc">Sitenin adı, başlığı ve arama motoru bilgileri.</div>
+
+      <div class="section-card">
+        <h3>Site Kimliği</h3>
+        <div class="field">
+          <label>Site Adı <span class="label-hint">— Navbar'da görünür</span></label>
+          <input type="text" name="site_adi" value="{{ cfg.site_adi }}" placeholder="🎰 denemebonusunuz">
+        </div>
+        <div class="field">
+          <label>Liste Başlığı <span class="label-hint">— Ana sayfadaki bölüm başlığı</span></label>
+          <input type="text" name="liste_basligi" value="{{ cfg.liste_basligi }}" placeholder="🏆 En Popüler Bonus Listesi">
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>SEO — Arama Motoru</h3>
+        <div class="field">
+          <label>Sayfa Başlığı (title) <span class="label-hint">— Tarayıcı sekmesi ve Google'da görünür</span></label>
+          <input type="text" name="meta_baslik" value="{{ cfg.meta_baslik }}" placeholder="Site başlığı...">
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME: RENKLER -->
+    <div class="tab-panel" id="tab-renkler">
+      <div class="panel-title">🎨 Renk Paleti</div>
+      <div class="panel-desc">Sitenin tüm renklerini buradan değiştirebilirsin. Renk kutucuğuna tıkla veya hex kodunu yaz.</div>
+
+      <div class="section-card">
+        <h3>Ana Renkler</h3>
+        <div class="color-grid">
+          <div class="field">
+            <label>Ana Renk <span class="label-hint">— Butonlar, linkler, vurgular</span></label>
+            <div class="color-row">
+              <input type="color" value="{{ cfg.renk_birincil }}" oninput="syncColor(this,'renk_birincil','prev-birincil','prev-btn')">
+              <input type="text" name="renk_birincil" id="renk_birincil" value="{{ cfg.renk_birincil }}" placeholder="#00c9a7" oninput="syncText(this,'prev-birincil','prev-btn')">
+              <div class="color-preview" id="prev-birincil-box" style="background:{{ cfg.renk_birincil }}"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Arka Plan <span class="label-hint">— Sayfanın arka planı</span></label>
+            <div class="color-row">
+              <input type="color" value="{{ cfg.renk_arka }}" oninput="syncColor(this,'renk_arka','prev-arka',null)">
+              <input type="text" name="renk_arka" id="renk_arka" value="{{ cfg.renk_arka }}" placeholder="#0a0f1e" oninput="syncText(this,'prev-arka',null)">
+              <div class="color-preview" id="prev-arka-box" style="background:{{ cfg.renk_arka }}"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Kart Rengi <span class="label-hint">— Site kartları, navbar, popup</span></label>
+            <div class="color-row">
+              <input type="color" value="{{ cfg.renk_kart }}" oninput="syncColor(this,'renk_kart','prev-kart',null)">
+              <input type="text" name="renk_kart" id="renk_kart" value="{{ cfg.renk_kart }}" placeholder="#0d1320" oninput="syncText(this,'prev-kart',null)">
+              <div class="color-preview" id="prev-kart-box" style="background:{{ cfg.renk_kart }}"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Kenar Rengi <span class="label-hint">— Kart çerçeveleri, çizgiler</span></label>
+            <div class="color-row">
+              <input type="color" value="{{ cfg.renk_sinir }}" oninput="syncColor(this,'renk_sinir','prev-sinir',null)">
+              <input type="text" name="renk_sinir" id="renk_sinir" value="{{ cfg.renk_sinir }}" placeholder="#1a2340" oninput="syncText(this,'prev-sinir',null)">
+              <div class="color-preview" id="prev-sinir-box" style="background:{{ cfg.renk_sinir }}"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Yazı Rengi <span class="label-hint">— Genel metin rengi</span></label>
+            <div class="color-row">
+              <input type="color" value="{{ cfg.renk_yazi }}" oninput="syncColor(this,'renk_yazi',null,null)">
+              <input type="text" name="renk_yazi" id="renk_yazi" value="{{ cfg.renk_yazi }}" placeholder="#e0e0e0">
+              <div class="color-preview" style="background:{{ cfg.renk_yazi }}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME: BANNER -->
+    <div class="tab-panel" id="tab-banner">
+      <div class="panel-title">📢 Banner & Telegram</div>
+      <div class="panel-desc">Ana sayfanın üstündeki duyuru şeridini ve Telegram butonunu düzenle.</div>
+
+      <div class="section-card">
+        <h3>Banner Metinleri</h3>
+        <div class="field">
+          <label>Üst Etiket Yazısı <span class="label-hint">— Küçük büyük harfli etiket</span></label>
+          <input type="text" name="banner_etiket" value="{{ cfg.banner_etiket }}" placeholder="DUYURULAR · FREESPIN KODLARI">
+        </div>
+        <div class="field">
+          <label>Alt Açıklama <span class="label-hint">— Etiketin altındaki metin</span></label>
+          <input type="text" name="banner_alt" value="{{ cfg.banner_alt }}" placeholder="Çevrimsiz bonuslar seni bekliyor!">
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>Telegram Butonu</h3>
+        <div class="field">
+          <label>Telegram Link</label>
+          <input type="text" name="telegram_link" value="{{ cfg.telegram_link }}" placeholder="https://t.me/kanaladi">
+        </div>
+        <div class="field">
+          <label>Buton Metni</label>
+          <input type="text" name="telegram_metin" value="{{ cfg.telegram_metin }}" placeholder="📲 Hemen Telegram'a Katıl!">
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME: POPUP -->
+    <div class="tab-panel" id="tab-popup">
+      <div class="panel-title">💬 Giriş Popup'ı</div>
+      <div class="panel-desc">Site açıldığında çıkan karşılama popup'ını yönet. Popup görseli ve içeriği site yönetiminden (VIP sponsor kartından) alınır.</div>
+
+      <div class="section-card">
+        <h3>Popup Durumu</h3>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">Popup Aktif</div>
+            <div class="toggle-sub">Kapatırsan ziyaretçiler popup görmez</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" name="popup_aktif" value="1" {% if cfg.popup_aktif == '1' %}checked{% endif %} onchange="this.value=this.checked?'1':'0'">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <input type="hidden" name="popup_aktif" id="popup_aktif_hidden" value="{{ cfg.popup_aktif }}">
+      </div>
+
+      <div class="section-card" style="border-color:#1a2340;background:#070c1a;">
+        <h3>Popup İçeriği Nereden Geliyor?</h3>
+        <p style="font-size:13px;color:#666;line-height:1.7;">
+          Popup, <strong style="color:#ffd700;">VIP Sponsor</strong> kategorisindeki ilk siteyi otomatik gösterir.<br>
+          Görsel → o sitenin <em style="color:#00c9a7;">Popup Görseli</em> alanından alınır.<br>
+          Değiştirmek için <a href="/admin/panel" style="color:#00c9a7;">Admin Panel → Siteler</a>'den VIP sitenin düzenle butonuna bas.
+        </p>
+      </div>
+    </div>
+
+    <!-- SEKME: FOOTER -->
+    <div class="tab-panel" id="tab-footer">
+      <div class="panel-title">📄 Footer</div>
+      <div class="panel-desc">Sitenin alt bölümündeki metin ve yasal uyarılar.</div>
+
+      <div class="section-card">
+        <h3>Footer İçeriği</h3>
+        <div class="field">
+          <label>Ana Footer Metni</label>
+          <input type="text" name="footer_metin" value="{{ cfg.footer_metin }}" placeholder="© 2025 site.com · Tüm hakları saklıdır.">
+        </div>
+        <div class="field">
+          <label>Yasal Uyarı <span class="label-hint">— 18+ ve sorumlu oyun notu</span></label>
+          <input type="text" name="footer_alt" value="{{ cfg.footer_alt }}" placeholder="18+ · Sorumlu Oyun...">
+        </div>
+      </div>
+    </div>
+
+    <!-- SEKME: ÖZEL CSS -->
+    <div class="tab-panel" id="tab-css">
+      <div class="panel-title">💻 Özel CSS</div>
+      <div class="panel-desc">Gelişmiş özelleştirme için CSS yazabilirsin. Bu kod sitenin en sonuna eklenir ve tüm diğer stillerin üzerine yazar.</div>
+
+      <div class="section-card">
+        <h3>CSS Kodu</h3>
+        <div class="field">
+          <textarea name="ozel_css" class="css-editor" placeholder="/* Buraya özel CSS yazabilirsin */
+.site-card { border-radius: 20px; }
+.btn-join { font-size: 15px; }">{{ cfg.ozel_css }}</textarea>
+        </div>
+        <div class="css-tips">
+          <h4>💡 Kullanılabilir CSS Değişkenleri</h4>
+          <code>--clr-p      → Ana renk (butonlar, vurgular)</code>
+          <code>--clr-bg     → Arka plan rengi</code>
+          <code>--clr-card   → Kart arka planı</code>
+          <code>--clr-border → Kenar rengi</code>
+          <code>--clr-text   → Genel yazı rengi</code>
+          <br>
+          <h4 style="color:#ffd700;">🔑 Önemli Sınıflar</h4>
+          <code>.site-card      → Bonus kartları</code>
+          <code>.btn-join       → "Üye Ol" butonu</code>
+          <code>.btn-detail     → "Detaylar" butonu</code>
+          <code>.popup-box      → Giriş popup kutusu</code>
+          <code>.navbar         → Üst navigasyon</code>
+          <code>.banner         → Telegram/duyuru şeridi</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- KAYDET BARI -->
+    <div class="save-bar">
+      <span class="tip">💾 Değişiklikler kaydedildikten sonra siteye anında yansır.</span>
+      <div style="display:flex;gap:10px;">
+        <a href="/" target="_blank" class="btn btn-reset">👁️ Önizle</a>
+        <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+</form>
+
+<script>
+// Sekme geçişi
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+// Renk picker → text input + preview strip sync
+function syncColor(picker, inputId, stripId, btnId) {
+  const val = picker.value;
+  document.getElementById(inputId).value = val;
+  if (stripId) document.getElementById(stripId).style.background = val;
+  if (btnId) document.getElementById(btnId).style.background = val;
+  const boxEl = document.getElementById(inputId + '-box');
+  if (boxEl) boxEl.style.background = val;
+  // sync picker sibling
+  picker.nextElementSibling && (picker.nextElementSibling.value = val);
+}
+
+// Text input → preview strip sync
+function syncText(input, stripId, btnId) {
+  const val = input.value;
+  if (val.match(/^#[0-9a-fA-F]{3,6}$/) || val.match(/^rgb/)) {
+    if (stripId) document.getElementById(stripId).style.background = val;
+    if (btnId) document.getElementById(btnId).style.background = val;
+    const boxEl = document.getElementById(input.id + '-box');
+    if (boxEl) boxEl.style.background = val;
+    // sync color picker
+    const picker = input.previousElementSibling;
+    if (picker && picker.type === 'color') picker.value = val;
+  }
+}
+
+// Popup toggle hidden input sync
+document.querySelector('input[name=popup_aktif][type=checkbox]').addEventListener('change', function() {
+  document.getElementById('popup_aktif_hidden').value = this.checked ? '1' : '0';
+});
+// Remove duplicate hidden when checkbox is checked (form sends both)
+document.querySelector('form').addEventListener('submit', function() {
+  const cb = document.querySelector('input[name=popup_aktif][type=checkbox]');
+  document.getElementById('popup_aktif_hidden').disabled = true;
+  if (!cb.checked) {
+    cb.disabled = false;
+    // add a hidden with value 0
+    const h = document.createElement('input');
+    h.type = 'hidden'; h.name = 'popup_aktif'; h.value = '0';
+    this.appendChild(h);
+  }
+});
+</script>
+</body>
+</html>

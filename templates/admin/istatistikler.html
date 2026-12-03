@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İstatistikler — Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080d1c;color:#e0e0e0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+.topbar{background:#0a1020;border-bottom:1px solid #1a2340;padding:14px 24px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5}
+.topbar h1{font-size:17px;color:#00c9a7;flex:1}
+.topbar a{color:#64748b;text-decoration:none;font-size:13px}.topbar a:hover{color:#e2e8f0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kpi div{background:#0d1526;border:1px solid #1a2340;border-radius:12px;padding:16px}
+.kpi b{display:block;font-size:30px;font-weight:700;color:#00c9a7;line-height:1.1}
+.kpi span{font-size:12px;color:#64748b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.card{background:#0d1526;border:1px solid #1a2340;border-radius:12px;padding:18px;margin-bottom:14px}
+.card h2{font-size:11px;font-weight:700;color:#475569;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:140px}
+.bars div{flex:1;background:#00c9a7;border-radius:3px 3px 0 0;min-height:2px;position:relative;opacity:.85}
+.bars div:hover{opacity:1}
+.bars div i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;color:#94a3b8;padding-bottom:3px;white-space:nowrap}
+.bars-x{display:flex;gap:6px;margin-top:6px}.bars-x span{flex:1;text-align:center;font-size:9px;color:#475569}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:8px 10px;text-align:left;font-size:10px;font-weight:700;color:#475569;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid #1a2340}
+td{padding:9px 10px;border-top:1px solid #0f1929;color:#cbd5e1;vertical-align:middle}
+tr:hover td{background:#111827}
+.r{text-align:right}.n{color:#fff;font-weight:600}
+.logo{width:22px;height:22px;border-radius:4px;object-fit:contain;background:#060c1a;vertical-align:middle;margin-right:8px}
+.list li{list-style:none;display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #0f1929;font-size:13px}
+.list li:last-child{border-bottom:none}
+.list .k{flex:1;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .v{font-weight:700;color:#e2e8f0;min-width:30px;text-align:right}
+.list .b{width:80px;height:4px;background:#111827;border-radius:4px;overflow:hidden}
+.list .b i{display:block;height:100%;background:#00c9a7}
+.empty{color:#475569;font-size:13px;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>📊 İstatistikler</h1>
+  <a href="/admin/tiklama-listesi">Detaylı liste</a>
+  <a href="/admin/panel">← Panel</a>
+</div>
+<div class="wrap">
+  <div class="kpi">
+    <div><b>{{ g.bugun }}</b><span>Bugün</span></div>
+    <div><b>{{ g.hafta }}</b><span>Son 7 gün</span></div>
+    <div><b>{{ g.toplam }}</b><span>Toplam tıklama</span></div>
+    <div><b>{{ g.tekil }}</b><span>Tekil ziyaretçi</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Son 14 gün</h2>
+    {% set mx = (gunluk | map(attribute='sayi') | max) or 1 %}
+    <div class="bars">{% for d in gunluk %}<div style="height:{{ (d.sayi * 100 / mx) | round(1) }}%" title="{{ d.gun }}: {{ d.sayi }}"><i>{{ d.sayi }}</i></div>{% endfor %}</div>
+    <div class="bars-x">{% for d in gunluk %}<span>{{ d.gun }}</span>{% endfor %}</div>
+  </div>
+
+  <div class="card">
+    <h2>Siteler</h2>
+    <table>
+      <thead><tr><th>#</th><th>Site</th><th class="r">Bugün</th><th class="r">7 gün</th><th class="r">Toplam</th><th class="r">Tekil</th></tr></thead>
+      <tbody>
+      {% for s in stats %}
+        <tr>
+          <td style="color:#475569">{{ loop.index }}</td>
+          <td>{% if s.site.logo_url %}<img class="logo" src="{{ s.site.logo_url }}" alt="" loading="lazy">{% endif %}{{ s.site.name }}{% if not s.site.aktif %} <span style="color:#475569;font-size:11px">(pasif)</span>{% endif %}</td>
+          <td class="r">{{ s.bugun }}</td><td class="r">{{ s.hafta }}</td><td class="r n">{{ s.toplam }}</td><td class="r">{{ s.tekil }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Kaynak · son 30 gün</h2>
+      {% set kmx = (kaynak | map(attribute=1) | max) or 1 %}
+      <ul class="list">{% for k, c in kaynak %}<li><span class="k">{{ k }}</span><span class="b"><i style="width:{{ (c*100/kmx)|round }}%"></i></span><span class="v">{{ c }}</span></li>{% else %}<li class="empty">Veri yok</li>{% endfor %}</ul>
+    </div>
+    <div class="card">
+      <h2>Cihaz · son 30 gün</h2>
+      {% set cmx = (cihaz | map(attribute=1) | max) or 1 %}
+      <ul class="list">{% for k, c in cihaz %}<li><span class="k">{{ k }}</span><span class="b"><i style="width:{{ (c*100/cmx)|round }}%"></i></span><span class="v">{{ c }}</span></li>{% else %}<li class="empty">Veri yok</li>{% endfor %}</ul>
+    </div>
+    <div class="card">
+      <h2>Nereden geldi · son 30 gün</h2>
+      {% set rmx = (referer | map(attribute=1) | max) or 1 %}
+      <ul class="list">{% for k, c in referer %}<li><span class="k" title="{{ k }}">{{ k }}</span><span class="b"><i style="width:{{ (c*100/rmx)|round }}%"></i></span><span class="v">{{ c }}</span></li>{% else %}<li class="empty">Veri yok</li>{% endfor %}</ul>
+    </div>
+    <div class="card">
+      <h2>Şehir · son 30 gün</h2>
+      {% set smx = (sehir | map(attribute=1) | max) or 1 %}
+      <ul class="list">{% for k, c in sehir %}<li><span class="k">{{ k }}</span><span class="b"><i style="width:{{ (c*100/smx)|round }}%"></i></span><span class="v">{{ c }}</span></li>{% else %}<li class="empty">Veri yok</li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

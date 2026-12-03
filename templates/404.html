@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayfa Bulunamadı — {{ cfg.site_adi }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+:root { --clr-p: {{ cfg.renk_birincil }}; --clr-bg: {{ cfg.renk_arka }}; --clr-card: {{ cfg.renk_kart }}; --clr-border: {{ cfg.renk_sinir }}; --clr-text: {{ cfg.renk_yazi }}; }
+body { background: var(--clr-bg); color: var(--clr-text); font-family: 'Segoe UI', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+.hero-404 { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 20px; }
+.num-404 { font-size: 120px; font-weight: 900; color: var(--clr-p); line-height: 1; opacity: .15; }
+.hero-404 h1 { font-size: 28px; font-weight: 700; margin-top: -20px; margin-bottom: 12px; }
+.hero-404 p { color: #666; font-size: 15px; max-width: 400px; line-height: 1.7; margin-bottom: 28px; }
+.btn-home { background: var(--clr-p); color: #fff; padding: 13px 32px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; }
+.btn-home:hover { opacity: .9; }
+.suggestions { max-width: 1200px; margin: 0 auto; padding: 0 20px 60px; width: 100%; }
+.suggestions h2 { font-size: 16px; color: #888; margin-bottom: 16px; text-align: center; }
+.sug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.sug-card { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--clr-text); display: flex; align-items: center; gap: 10px; transition: border-color .2s; }
+.sug-card:hover { border-color: var(--clr-p); }
+.sug-card img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; background: #070c1a; }
+.sug-card strong { font-size: 13px; display: block; }
+.sug-card span { font-size: 11px; color: #555; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;">
+      <img src="/static/images/denemelogo.png" alt="logo" width="36" height="36" style="object-fit:contain;">
+      <a href="/" style="color:inherit;text-decoration:none;">{{ cfg.site_adi }}</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">🏆 Bonuslar</a></li>
+      <li><a href="/sayfa/cevrimsiz-deneme-bonusu">Çevrimsiz</a></li>
+      <li><a href="/sayfa/freespin-veren-siteler">Freespin</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero-404">
+  <div class="num-404">404</div>
+  <h1>Sayfa Bulunamadı</h1>
+  <p>Aradığın sayfa taşınmış veya kaldırılmış olabilir. Ana sayfaya dönerek bonus listesine göz atabilirsin.</p>
+  <a href="/" class="btn-home">🏆 Bonus Listesine Dön</a>
+</div>
+
+{% if sites %}
+<div class="suggestions">
+  <h2>Bu sitelere göz atmak ister misin?</h2>
+  <div class="sug-grid">
+    {% for site in sites %}
+    <a href="{% if site.slug %}/git/{{ site.slug }}{% else %}{{ site.affiliate_link }}{% endif %}" class="sug-card">
+      {% if site.logo_url %}
+      <img src="{{ site.logo_url }}" alt="{{ site.name }}" loading="lazy">
+      {% else %}
+      <div style="width:36px;height:36px;border-radius:6px;background:#0a1a30;display:flex;align-items:center;justify-content:center;color:var(--clr-p);font-weight:800;font-size:16px;flex-shrink:0;">{{ site.name[0] }}</div>
+      {% endif %}
+      <div>
+        <strong>{{ site.name }}</strong>
+        <span>{{ site.bonus_text[:40] }}{% if site.bonus_text|length > 40 %}...{% endif %}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<footer style="text-align:center;padding:20px;color:#444;font-size:12px;border-top:1px solid #1a2340;">
+  {{ cfg.footer_metin }}
+</footer>
+
+</body>
+</html>

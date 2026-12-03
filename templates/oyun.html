@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>{{ cfg.ad }} — Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;
+  background:radial-gradient(ellipse at top,{{ cfg.renk2 }},{{ cfg.renk1 }} 70%);
+  font-family:'Arial Black','Arial',sans-serif;color:#fff;
+  user-select:none;
+}
+:root{--v:{{ cfg.vurgu }};}
+
+/* ── LAYOUT ─────────────────── */
+.wrap{display:flex;flex-direction:column;height:100vh;max-width:760px;margin:0 auto;position:relative;}
+
+/* ── TOP BAR ─────────────────── */
+.top-bar{display:flex;align-items:center;justify-content:space-between;
+  padding:6px 10px;background:rgba(0,0,0,.55);border-bottom:1px solid rgba(255,255,255,.08);}
+.back-link{font-size:12px;font-weight:700;color:rgba(255,255,255,.5);text-decoration:none;
+  padding:4px 10px;border:1px solid rgba(255,255,255,.15);border-radius:20px;}
+.game-name{font-size:13px;font-weight:900;color:var(--v);letter-spacing:.5px;}
+.demo-tag{font-size:10px;font-weight:700;background:rgba(0,0,0,.4);
+  border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);
+  padding:3px 8px;border-radius:20px;}
+
+/* ── JACKPOT BAR ─────────────── */
+.jp-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 6px;background:rgba(0,0,0,.5);}
+.jp{text-align:center;padding:5px 2px;border-radius:5px;border:1px solid rgba(255,255,255,.12);}
+.jp.grand{background:linear-gradient(135deg,#5a0000,#b00000);}
+.jp.major{background:linear-gradient(135deg,#004400,#008800);}
+.jp.minor{background:linear-gradient(135deg,#00006a,#0033bb);}
+.jp.mini {background:linear-gradient(135deg,#330055,#7700bb);}
+.jp-lbl{font-size:9px;font-weight:800;letter-spacing:1px;color:rgba(255,255,255,.8);}
+.jp-val{font-size:14px;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.4);}
+
+/* ── REEL FRAME ──────────────── */
+.reel-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;}
+.reel-outer{
+  width:100%;border:3px solid var(--v);border-radius:10px;
+  box-shadow:0 0 40px var(--v)44,inset 0 0 30px rgba(0,0,0,.6);
+  background:rgba(0,0,0,.45);overflow:hidden;position:relative;
+}
+.reel-inner{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:3px;padding:8px;
+}
+.reel-col{display:flex;flex-direction:column;gap:3px;}
+
+/* ── CELL ────────────────────── */
+.cell{
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(0,0,0,.3));
+  border:1px solid rgba(255,255,255,.1);border-radius:7px;
+  font-size:clamp(16px,4.5vw,36px);font-weight:900;
+  position:relative;overflow:hidden;transition:all .1s;
+}
+/* 3D gloss line */
+.cell::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent);
+  pointer-events:none;
+}
+/* Card symbols style */
+.cell.card{
+  font-size:clamp(14px,3.8vw,30px);
+  color:#c8d8ff;
+  text-shadow:0 0 8px rgba(100,150,255,.6),0 2px 4px rgba(0,0,0,.9),
+              -1px -1px 0 rgba(0,0,50,.5), 1px 1px 0 rgba(0,0,50,.5);
+}
+/* Win highlight */
+.cell.win{
+  border-color:var(--v)!important;
+  box-shadow:0 0 18px var(--v),inset 0 0 10px var(--v)33;
+  background:linear-gradient(145deg,rgba(255,200,0,.12),rgba(0,0,0,.3));
+  animation:winFlash .4s infinite alternate;
+}
+@keyframes winFlash{from{box-shadow:0 0 10px var(--v);}to{box-shadow:0 0 28px var(--v),0 0 50px var(--v)55;}}
+/* Spin animation */
+.cell.spin{animation:cellSpin .07s infinite alternate;}
+@keyframes cellSpin{from{transform:scaleY(.88)}to{transform:scaleY(1)}}
+
+/* Win line */
+.win-line{
+  position:absolute;left:8px;right:8px;
+  top:calc(50% - 1px);height:3px;
+  background:linear-gradient(90deg,transparent 0%,var(--v) 20%,var(--v) 80%,transparent 100%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.win-line.show{opacity:1;}
+
+/* ── CONTROLS ────────────────── */
+.ctrl-bar{
+  background:rgba(0,0,0,.7);border-top:2px solid rgba(255,255,255,.07);
+  padding:8px 10px 10px;
+}
+.info-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.info-box{text-align:center;}
+.info-lbl{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--v);text-transform:uppercase;}
+.info-val{font-size:18px;font-weight:900;}
+.win-msg{font-size:12px;font-weight:700;color:var(--v);text-align:center;
+  min-height:18px;margin-bottom:8px;letter-spacing:.5px;}
+.btn-row{display:flex;align-items:center;gap:5px;}
+.bet-b{
+  flex:1;padding:10px 0;border-radius:7px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  color:#bbb;font-size:11px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  transition:all .18s;
+}
+.bet-b span{font-size:8px;color:rgba(255,255,255,.4);font-weight:700;letter-spacing:.5px;}
+.bet-b.active,.bet-b:hover{background:var(--v);border-color:var(--v);color:#000;}
+.bet-b.active span,.bet-b:hover span{color:rgba(0,0,0,.5);}
+.spin-b{
+  width:66px;height:66px;border-radius:50%;flex-shrink:0;
+  border:3px solid var(--v);background:radial-gradient(circle at 35% 35%,#444,#111);
+  font-size:26px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;box-shadow:0 0 20px var(--v)55,0 4px 12px rgba(0,0,0,.5);
+  color:#fff;
+}
+.spin-b:hover{transform:scale(1.06);box-shadow:0 0 32px var(--v);}
+.spin-b:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.spin-b.go{animation:rotateSpin .7s linear infinite;}
+@keyframes rotateSpin{to{transform:rotate(360deg)}}
+
+/* ── BIG WIN OVERLAY ─────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);
+  backdrop-filter:blur(12px);z-index:999;
+  display:flex;align-items:center;justify-content:center;
+  animation:fadeIn .35s ease;}
+.overlay.hidden{display:none;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ov-box{
+  background:linear-gradient(145deg,#141414,#1e1e1e);
+  border:2px solid var(--v);border-radius:24px;
+  padding:36px 28px;text-align:center;max-width:340px;width:90%;
+  box-shadow:0 0 80px var(--v)44;
+  animation:popIn .45s cubic-bezier(.17,.89,.32,1.28);
+}
+@keyframes popIn{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}
+.ov-emoji{font-size:64px;display:block;margin-bottom:10px;animation:bounce 1s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ov-sub{font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.5);margin-bottom:6px;}
+.ov-title{font-size:30px;font-weight:900;color:var(--v);margin-bottom:4px;}
+.ov-amount{font-size:50px;font-weight:900;color:#fff;
+  text-shadow:0 0 30px var(--v);margin-bottom:20px;}
+.ov-btn{
+  display:block;width:100%;padding:16px;
+  background:var(--v);color:#000;border-radius:12px;
+  font-size:15px;font-weight:900;text-decoration:none;
+  border:none;cursor:pointer;letter-spacing:.3px;transition:filter .2s;
+}
+.ov-btn:hover{filter:brightness(1.12);}
+.ov-cd{font-size:12px;color:rgba(255,255,255,.35);margin-top:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP -->
+  <div class="top-bar">
+    <a href="/" class="back-link">← Geri</a>
+    <span class="game-name">{{ cfg.ad }}</span>
+    <span class="demo-tag">🎮 DEMO</span>
+  </div>
+
+  <!-- JACKPOTS -->
+  <div class="jp-bar">
+    <div class="jp grand"><div class="jp-lbl">GRAND</div><div class="jp-val" id="jp-g">₺285.340</div></div>
+    <div class="jp major"><div class="jp-lbl">MAJOR</div><div class="jp-val" id="jp-mj">₺42.180</div></div>
+    <div class="jp minor"><div class="jp-lbl">MINOR</div><div class="jp-val" id="jp-mn">₺1.000</div></div>
+    <div class="jp mini" ><div class="jp-lbl">MINI</div> <div class="jp-val" id="jp-mi">₺200</div></div>
+  </div>
+
+  <!-- REELS -->
+  <div class="reel-wrap">
+    <div class="reel-outer">
+      <div class="reel-inner" id="reel-inner"></div>
+      <div class="win-line" id="win-line"></div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="ctrl-bar">
+    <div class="win-msg" id="win-msg"></div>
+    <div class="info-row">
+      <div class="info-box"><div class="info-lbl">BAKİYE</div><div class="info-val" id="bal">₺10.000</div></div>
+      <div class="info-box"><div class="info-lbl">KAZANÇ</div><div class="info-val" id="win" style="color:var(--v)">₺0</div></div>
+    </div>
+    <div class="btn-row">
+      {% for b in [10,20,30,50,100] %}
+      <button class="bet-b{% if b==20 %} active{% endif %}" onclick="setBet({{b}})">
+        ₺{{b}}<span>OYNA</span>
+      </button>
+      {% endfor %}
+      <button class="spin-b" id="spin-b" onclick="doSpin()">↻</button>
+    </div>
+  </div>
+</div>
+
+<!-- BIG WIN -->
+<div class="overlay hidden" id="overlay">
+  <div class="ov-box">
+    <span class="ov-emoji">{{ cfg.kazan_sembol }}</span>
+    <div class="ov-sub">{{ cfg.ad | upper }}</div>
+    <div class="ov-title">BÜYÜK KAZANÇ!</div>
+    <div class="ov-amount" id="ov-amt">+₺0</div>
+    <button class="ov-btn" id="ov-btn">💰 GERÇEK KAZANÇLAR İÇİN TIKLA !</button>
+    <div class="ov-cd">Otomatik yönlendirme: <span id="ov-sec">5</span>s</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const THEMATIC = {{ cfg.semboller | tojson }};
+  const WIN_SYM  = {{ cfg.kazan_sembol | tojson }};
+  const AFF      = {{ affiliate | tojson }};
+  const CARDS    = ['9','10','J','Q','K','A'];
+  const ALL      = [...THEMATIC, ...CARDS];
+  const COLS=5, ROWS=3;
+
+  let bal=10000, bet=20, spinNo=0, busy=false;
+  const spinBtn = document.getElementById('spin-b');
+
+  /* Build grid */
+  const grid=[];
+  const inner=document.getElementById('reel-inner');
+  inner.style.gridTemplateColumns=`repeat(${COLS},1fr)`;
+  for(let c=0;c<COLS;c++){
+    const col=document.createElement('div');col.className='reel-col';
+    const row=[];
+    for(let r=0;r<ROWS;r++){
+      const cell=document.createElement('div');
+      cell.className='cell';cell.textContent=rnd();applyStyle(cell);
+      col.appendChild(cell);row.push(cell);
+    }
+    grid.push(row);inner.appendChild(col);
+  }
+
+  function rnd(){return ALL[Math.floor(Math.random()*ALL.length)];}
+  function applyStyle(c){
+    const t=c.textContent;
+    c.classList.toggle('card',CARDS.includes(t));
+  }
+
+  /* Jackpot ticker */
+  const jp={g:285340,mj:42180,mn:1000,mi:200};
+  setInterval(()=>{
+    jp.g+=Math.random()*12+3;jp.mj+=Math.random()*4+1;
+    jp.mn+=Math.random()*.4;jp.mi+=Math.random()*.15;
+    document.getElementById('jp-g').textContent='₺'+fmt(jp.g);
+    document.getElementById('jp-mj').textContent='₺'+fmt(jp.mj);
+    document.getElementById('jp-mn').textContent='₺'+fmt(jp.mn);
+    document.getElementById('jp-mi').textContent='₺'+fmt(jp.mi);
+  },130);
+
+  function fmt(n){return Math.floor(n).toLocaleString('tr-TR');}
+
+  window.setBet=function(b){
+    bet=b;
+    document.querySelectorAll('.bet-b').forEach(btn=>{
+      const v=parseInt(btn.textContent);
+      btn.classList.toggle('active',v===b);
+    });
+  };
+
+  window.doSpin=function(){
+    if(busy)return;
+    busy=true;spinNo++;
+    bal-=bet;
+    document.getElementById('bal').textContent='₺'+fmt(bal);
+    document.getElementById('win').textContent='₺0';
+    document.getElementById('win-msg').textContent='';
+    document.getElementById('win-line').classList.remove('show');
+    grid.flat().forEach(c=>c.classList.remove('win'));
+    spinBtn.disabled=true;spinBtn.classList.add('go');
+
+    /* Animate */
+    const iv=setInterval(()=>{grid.flat().forEach(c=>{c.textContent=rnd();applyStyle(c);c.classList.add('spin');});},70);
+    const result=buildResult();
+
+    /* Stop each reel with delay */
+    for(let c=0;c<COLS;c++){
+      setTimeout(()=>{
+        grid[c].forEach((cell,r)=>{
+          cell.classList.remove('spin');
+          cell.textContent=result[c][r];
+          applyStyle(cell);
+        });
+        if(c===COLS-1){
+          clearInterval(iv);
+          setTimeout(()=>{
+            evaluate(result);
+            spinBtn.disabled=false;spinBtn.classList.remove('go');
+            busy=false;
+          },350);
+        }
+      },420+c*200);
+    }
+  };
+
+  function buildResult(){
+    if(spinNo===1){
+      // Near miss: 2 win syms in middle
+      return grid.map((_,c)=>[rnd(),c<2?WIN_SYM:rnd(),rnd()]);
+    } else if(spinNo===2){
+      // Small win: 3 win syms
+      return grid.map((_,c)=>[rnd(),c<3?WIN_SYM:rnd(),rnd()]);
+    } else {
+      // BIG WIN: all 5
+      return grid.map(()=>[rnd(),WIN_SYM,rnd()]);
+    }
+  }
+
+  function evaluate(result){
+    const mid=result.map(col=>col[1]);
+    const hits=mid.filter(s=>s===WIN_SYM).length;
+    const msg=document.getElementById('win-msg');
+
+    if(hits>=2){
+      grid.forEach((col,c)=>{if(result[c][1]===WIN_SYM)col[1].classList.add('win');});
+      document.getElementById('win-line').classList.add('show');
+    }
+
+    if(spinNo===1){
+      msg.textContent='🔥 Neredeyse! Bir daha dene!';
+    } else if(spinNo===2){
+      const prize=bet*5;
+      bal+=prize;
+      document.getElementById('bal').textContent='₺'+fmt(bal);
+      document.getElementById('win').textContent='+₺'+fmt(prize);
+      msg.textContent='🎉 Kazandın! +₺'+fmt(prize);
+    } else if(spinNo>=3&&hits===5){
+      const prize=bet*100;
+      bal+=prize;
+      document.getElementById('win').textContent='+₺'+fmt(prize);
+      setTimeout(()=>bigWin(prize),600);
+    }
+  }
+
+  function bigWin(prize){
+    document.getElementById('ov-amt').textContent='+₺'+fmt(prize);
+    document.getElementById('overlay').classList.remove('hidden');
+    let s=5;
+    const t=setInterval(()=>{
+      s--;document.getElementById('ov-sec').textContent=s;
+      if(s<=0){clearInterval(t);location.href=AFF;}
+    },1000);
+    document.getElementById('ov-btn').onclick=()=>{clearInterval(t);location.href=AFF;};
+  }
+})();
+</script>
+</body>
+</html>

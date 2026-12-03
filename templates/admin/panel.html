@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — denemebonusunuz</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; }
+
+  .topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .topbar h1 { font-size:20px; color:#00c9a7; }
+  .topbar a { color:#f85149; text-decoration:none; font-size:14px; font-weight:600; }
+  .topbar-links { display:flex; gap:20px; align-items:center; }
+  .topbar-links a.stat-link { color:#00c9a7; }
+
+  .container { max-width:1100px; margin:0 auto; padding:32px 20px; }
+
+  .flash { background:#0d2a20; border:1px solid #00c9a7; color:#00c9a7; padding:12px 18px; border-radius:8px; margin-bottom:24px; font-size:14px; }
+
+  .card { background:#0d1320; border:1px solid #1a2340; border-radius:14px; padding:28px; margin-bottom:32px; }
+  .card h2 { font-size:16px; color:#fff; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid #1a2340; }
+
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-grid .full { grid-column:1/-1; }
+  label { display:block; font-size:12px; color:#888; margin-bottom:5px; }
+  input[type=text], input[type=url], input[type=number], select, input[type=file] {
+    width:100%; padding:10px 12px; background:#070c1a; border:1px solid #1a2340;
+    border-radius:8px; color:#fff; font-size:14px; outline:none; transition:border-color .2s;
+  }
+  input:focus, select:focus { border-color:#00c9a7; }
+  select option { background:#0d1320; }
+
+  .logo-preview { width:60px; height:60px; border-radius:8px; object-fit:contain; background:#161f35; border:1px solid #1a2340; display:none; margin-top:8px; }
+
+  .checkbox-row { display:flex; align-items:center; gap:10px; margin-top:16px; }
+  .checkbox-row input[type=checkbox] { width:18px; height:18px; accent-color:#00c9a7; }
+  .checkbox-row label { margin:0; font-size:14px; color:#ccc; }
+
+  .divider { margin:8px 0; color:#555; font-size:12px; text-align:center; }
+
+  .btn { padding:10px 20px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; text-decoration:none; display:inline-block; }
+  .btn-primary { background:#00c9a7; color:#fff; }
+  .btn-primary:hover { background:#00a88a; }
+  .btn-danger { background:#f85149; color:#fff; }
+  .btn-danger:hover { background:#d93025; }
+  .btn-edit { background:#1a2e50; color:#7db8ff; }
+  .btn-edit:hover { background:#1e3a66; }
+
+  table { width:100%; border-collapse:collapse; }
+  th { padding:12px 14px; text-align:left; font-size:12px; font-weight:600; color:#888; letter-spacing:.5px; background:#070c1a; }
+  td { padding:12px 14px; border-top:1px solid #1a2340; font-size:14px; vertical-align:middle; }
+  tr:hover td { background:#0d1a2e; }
+
+  .site-logo-thumb { width:42px; height:42px; border-radius:6px; object-fit:contain; background:#161f35; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; }
+  .badge-vip { background:#2a1f00; color:#ffd700; }
+  .badge-guvenilir { background:#001a15; color:#00c9a7; }
+  .badge-sevilen { background:#2a0a0a; color:#f78166; }
+  .status-on { color:#00c9a7; font-size:12px; }
+  .status-off { color:#f85149; font-size:12px; }
+  .action-btns { display:flex; gap:8px; }
+
+  @media(max-width:680px) { .form-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🎰 Admin Panel</h1>
+  <div class="topbar-links">
+    <a href="/admin/istatistikler" class="stat-link">📊 İstatistikler</a>
+    <a href="/admin/import" class="stat-link">📥 TG Import</a>
+    <a href="/admin/linkler" class="stat-link">🔗 Linkler</a>
+    <a href="/admin/sayfalar" class="stat-link">📄 Sayfalar</a>
+    <a href="/admin/tasarim" class="stat-link">🎨 Tasarım</a>
+    <a href="/admin/cikis">Çıkış Yap →</a>
+  </div>
+</div>
+
+<div class="container">
+
+  {% with msgs = get_flashed_messages() %}
+  {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <!-- YENİ SİTE EKLE -->
+  <!-- TOPLU EKLE -->
+  <div style="background:#0a1a0a;border:1px solid #1a4020;border-radius:12px;padding:18px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="color:#4caf50;font-weight:700;margin-bottom:4px;">🚀 Hazır Site Listesi</div>
+      <div style="color:#666;font-size:13px;">Betzula, Zenbet, Atlasbet, Bahisfair ve daha fazlasını tek tıkla ekle. Sonra affiliate linklerini düzenle.</div>
+    </div>
+    <a href="/admin/toplu-ekle" class="btn btn-primary" onclick="return confirm('8 site eklenecek, devam edilsin mi?')">📥 Siteleri Yükle</a>
+  </div>
+
+  <div class="card">
+    <h2>➕ Yeni Site Ekle</h2>
+    <form method="post" action="/admin/site/ekle" enctype="multipart/form-data">
+      <div class="form-grid">
+
+        <div>
+          <label>Site Adı *</label>
+          <input type="text" name="name" placeholder="Örn: Betbom" required>
+        </div>
+
+        <div>
+          <label>Kategori</label>
+          <select name="kategori">
+            <option value="vip">⭐ VIP Sponsor</option>
+            <option value="guvenilir">✅ Güvenilir Site</option>
+            <option value="sevilen">❤️ Sevilen Site</option>
+            <option value="liste">📋 Liste (alt bölüm, rozetsiz)</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label>Bonus Açıklaması *</label>
+          <input type="text" name="bonus_text" placeholder="Örn: 2.000 TL DENEME BONUSU | %250 İLK KAYIP" required>
+        </div>
+
+        <div class="full">
+          <label>Affiliate Link *</label>
+          <input type="text" name="affiliate_link" placeholder="https:// veya kısa link (örn: 2.gp/bom)" required>
+        </div>
+
+        <div>
+          <label>Logo Görseli Yükle (maks 2MB)</label>
+          <input type="file" name="logo_file" accept="image/*" onchange="previewLogo(this,'prev-new')">
+          <img id="prev-new" class="logo-preview">
+          <div class="divider">— ya da URL gir —</div>
+          <label>Logo URL</label>
+          <input type="url" name="logo_url" placeholder="https://... veya /static/images/...">
+        </div>
+
+        <div class="full">
+          <label>🖼️ Popup Görseli (giriş ekranında büyük çıkan görsel — boş bırakılırsa logo kullanılır)</label>
+          <input type="file" name="popup_file" accept="image/*" onchange="previewLogo(this,'prev-popup-new')">
+          <img id="prev-popup-new" class="logo-preview" style="width:120px;height:80px;">
+          <div class="divider">— ya da URL gir —</div>
+          <input type="url" name="popup_gorsel" placeholder="https://... (banner görseli için tam URL)">
+        </div>
+
+        <div>
+          <label>Sıra Numarası</label>
+          <input type="number" name="sira" value="0" min="0" style="width:120px">
+          <div class="checkbox-row">
+            <input type="checkbox" name="aktif" id="aktif-new" checked>
+            <label for="aktif-new">Aktif (sitede göster)</label>
+          </div>
+        </div>
+
+        <div class="full">
+          <label>🔗 Kısa Link Slug'ı — <small style="color:#555">site.com/git/<strong>betbom</strong> şeklinde olacak. Tıklamalar bu linkten takip edilir.</small></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="color:#555;font-size:14px;">/git/</span>
+            <input type="text" name="slug" placeholder="betbom" style="width:200px" pattern="[a-z0-9\-]+" title="Sadece küçük harf, rakam ve tire">
+          </div>
+        </div>
+
+      </div>
+      <div style="margin-top:20px">
+        <button type="submit" class="btn btn-primary">➕ Siteyi Ekle</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SİTE LİSTESİ -->
+  <div class="card">
+    <h2>📋 Siteler ({{ sites|length }} adet)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>SIRA</th>
+          <th>LOGO</th>
+          <th>SİTE</th>
+          <th>KATEGORİ</th>
+          <th>KISA LİNK</th>
+          <th>TIKLANMA</th>
+          <th>DURUM</th>
+          <th>İŞLEM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for site in sites %}
+        <tr>
+          <td>{{ site.sira }}</td>
+          <td>
+            {% if site.logo_url %}
+            <img src="{{ site.logo_url }}" class="site-logo-thumb" alt="{{ site.name }}">
+            {% else %}
+            <div class="site-logo-thumb" style="display:flex;align-items:center;justify-content:center;color:#00c9a7;font-weight:700;font-size:18px;">{{ site.name[0] }}</div>
+            {% endif %}
+          </td>
+          <td><strong>{{ site.name }}</strong></td>
+          <td><span class="badge badge-{{ site.kategori }}">{{ site.badge_label() or 'LİSTE' }}</span>{% if not site.aktif and not site.affiliate_link %}<br><small style="color:#f59e0b">link bekliyor</small>{% endif %}</td>
+          <td style="font-size:13px;">
+            {% if site.slug %}
+            <span style="color:#00c9a7;">/git/{{ site.slug }}</span>
+            {% else %}
+            <span style="color:#444;">—</span>
+            {% endif %}
+          </td>
+          <td style="text-align:center;">
+            <strong style="color:#fff;font-size:16px;">{{ site_clicks.get(site.id, 0) }}</strong>
+            <div style="font-size:11px;color:#555;">toplam</div>
+          </td>
+          <td>
+            {% if site.aktif %}<span class="status-on">● Aktif</span>
+            {% else %}<span class="status-off">● Pasif</span>{% endif %}
+          </td>
+          <td>
+            <div class="action-btns">
+              <a href="/admin/site/duzenle/{{ site.id }}" class="btn btn-edit">✏️ Düzenle</a>
+              <a href="/admin/site/sil/{{ site.id }}" class="btn btn-danger" onclick="return confirm('{{ site.name }} silinsin mi?')">Sil</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function previewLogo(input, previewId) {
+  const preview = document.getElementById(previewId);
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayfalar — Admin</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; }
+.topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+.topbar h1 { font-size:20px; color:#00c9a7; }
+.topbar-links { display:flex; gap:20px; align-items:center; }
+.topbar-links a { color:#aaa; text-decoration:none; font-size:14px; }
+.topbar-links a:hover { color:#fff; }
+.topbar-links a.back { color:#f85149; font-weight:600; }
+.container { max-width:960px; margin:0 auto; padding:32px 20px; }
+.flash { background:#0d2a20; border:1px solid #00c9a7; color:#00c9a7; padding:12px 18px; border-radius:8px; margin-bottom:24px; font-size:14px; }
+.top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.top-bar h2 { font-size:18px; color:#fff; }
+.btn { padding:10px 20px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; text-decoration:none; display:inline-block; }
+.btn-primary { background:#00c9a7; color:#fff; }
+.btn-primary:hover { background:#00a88a; }
+.btn-edit { background:#1a2e50; color:#7db8ff; padding:8px 14px; font-size:13px; }
+.btn-edit:hover { background:#1e3a66; }
+.btn-danger { background:#2a0a0a; color:#f85149; padding:8px 14px; font-size:13px; }
+.btn-danger:hover { background:#3a0a0a; }
+.btn-view { background:#0a1a20; color:#00c9a7; padding:8px 14px; font-size:13px; }
+.btn-view:hover { background:#0d2030; }
+
+.card { background:#0d1320; border:1px solid #1a2340; border-radius:14px; overflow:hidden; }
+table { width:100%; border-collapse:collapse; }
+th { padding:12px 16px; text-align:left; font-size:12px; font-weight:600; color:#888; letter-spacing:.5px; background:#070c1a; text-transform:uppercase; }
+td { padding:14px 16px; border-top:1px solid #1a2340; font-size:14px; vertical-align:middle; }
+tr:hover td { background:#0d1a2e; }
+.status-on { color:#00c9a7; font-size:12px; font-weight:600; }
+.status-off { color:#f85149; font-size:12px; font-weight:600; }
+.slug-tag { font-size:12px; color:#7db8ff; font-family:'Courier New',monospace; background:#0a1a30; padding:3px 8px; border-radius:4px; }
+.action-btns { display:flex; gap:6px; }
+.content-preview { font-size:12px; color:#555; max-width:300px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>📄 Sayfa Yönetimi</h1>
+  <div class="topbar-links">
+    <a href="/admin/panel" class="back">← Panele Dön</a>
+  </div>
+</div>
+
+<div class="container">
+  {% with msgs = get_flashed_messages() %}
+  {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <div class="top-bar">
+    <h2>📋 Sayfalar ({{ pages|length }} adet)</h2>
+    <a href="/admin/sayfa/ekle" class="btn btn-primary">➕ Yeni Sayfa</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>BAŞLIK</th>
+          <th>SLUG (URL)</th>
+          <th>İÇERİK</th>
+          <th>DURUM</th>
+          <th>İŞLEM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for page in pages %}
+        <tr>
+          <td><strong style="color:#fff;">{{ page.baslik }}</strong></td>
+          <td><span class="slug-tag">/sayfa/{{ page.slug }}</span></td>
+          <td>
+            {% if page.icerik and page.icerik.strip() %}
+            <span class="content-preview">{{ page.icerik | striptags | truncate(60) }}</span>
+            {% else %}
+            <span style="color:#333;font-size:12px;">— İçerik yok —</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if page.aktif %}<span class="status-on">● Aktif</span>
+            {% else %}<span class="status-off">● Pasif</span>{% endif %}
+          </td>
+          <td>
+            <div class="action-btns">
+              <a href="/sayfa/{{ page.slug }}" target="_blank" class="btn btn-view">👁️</a>
+              <a href="/admin/sayfa/duzenle/{{ page.id }}" class="btn btn-edit">✏️ Düzenle</a>
+              <a href="/admin/sayfa/sil/{{ page.id }}" class="btn btn-danger" onclick="return confirm('{{ page.baslik }} silinsin mi?')">Sil</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

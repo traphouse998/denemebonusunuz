@@ -2,852 +2,682 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Deneme Bonusunuz — Slot Oyunu</title>
-<meta name="description" content="Ücretsiz slot oyununu oyna, üç eşleştir ve özel deneme bonusunu kap!">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ cfg.meta_baslik }}</title>
+
+<!-- SEO Meta Tags -->
+<meta name="description" content="Türkiye'nin en güncel deneme bonusu listesi. Çevrimsiz deneme bonusu, freespin ve kayıp bonusu veren güvenilir bahis siteleri 2026.">
+<meta name="keywords" content="deneme bonusu, çevrimsiz deneme bonusu, freespin, bedava bonus, bahis siteleri, casino bonusu, kayıp bonusu, deneme bonusu veren siteler 2026">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="QRkInM6xeJxqJ-7pbh_nzeDN4P5G4izM3b8Kq9qe_ko">
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4PF07JMVE3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4PF07JMVE3');
+</script>
 <link rel="canonical" href="https://denemebonusunuz.xyz/">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denemebonusunuz.xyz/">
+<meta property="og:title" content="{{ cfg.meta_baslik }}">
+<meta property="og:description" content="Türkiye'nin en güncel deneme bonusu listesi. Çevrimsiz bonuslar, freespin ve kayıp iadesi veren güvenilir siteler.">
+<meta property="og:image" content="https://denemebonusunuz.xyz/static/images/denemelogo.png">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="denemebonusunuz.xyz">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ cfg.meta_baslik }}">
+<meta name="twitter:description" content="En güncel çevrimsiz deneme bonusu veren siteler 2026.">
+<meta name="twitter:image" content="https://denemebonusunuz.xyz/static/images/denemelogo.png">
+
+<!-- Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://denemebonusunuz.xyz/#organization",
+      "name": "DenemeBonuscuyuz",
+      "alternateName": ["denemebonusunuz", "denemebonusunuz.xyz"],
+      "url": "https://denemebonusunuz.xyz/",
+      "logo": {"@type": "ImageObject", "url": "https://denemebonusunuz.xyz/static/images/denemelogo.png", "width": 512, "height": 512},
+      "sameAs": ["{{ cfg.telegram_link }}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://denemebonusunuz.xyz/#website",
+      "name": "DenemeBonuscuyuz",
+      "alternateName": "denemebonusunuz",
+      "url": "https://denemebonusunuz.xyz/",
+      "description": "Türkiye'nin en güncel deneme bonusu veren siteler rehberi",
+      "inLanguage": "tr-TR",
+      "publisher": {"@id": "https://denemebonusunuz.xyz/#organization"}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Deneme bonusu nedir?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Deneme bonusu, bahis ve casino sitelerinin yeni üyelere yatırım şartı olmadan verdiği ücretsiz oyun kredisidir."}
+    },
+    {
+      "@type": "Question",
+      "name": "Çevrimsiz deneme bonusu nasıl alınır?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Sitemizden bir site seçip üye olarak deneme bonusunu talep etmeniz yeterlidir. Çevrimsiz bonuslar çekim şartı olmadan kullanılabilir."}
+    },
+    {
+      "@type": "Question",
+      "name": "Deneme bonusu veren güvenilir siteler hangileri?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Sitemizde listelenen tüm siteler güvenilirlik testinden geçirilmiş, ödeme yapan platformlardır."}
+    }
+  ]
+}
+</script>
+
+{% set _tum0 = vip_sites + diger_sites %}
+{% set _betbom = (_tum0 | selectattr('name', 'equalto', 'Betbom') | list) %}
+{% set tum_siteler = _betbom + (_tum0 | rejectattr('name', 'equalto', 'Betbom') | list) %}
+<!-- ItemList Schema — gerçek site listesi Google'a bildiriliyor -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "En İyi Deneme Bonusu Veren Siteler 2026",
+  "description": "Türkiye'nin en güncel ve güvenilir deneme bonusu veren casino ve bahis siteleri listesi",
+  "url": "https://denemebonusunuz.xyz",
+  "numberOfItems": {{ tum_siteler|length }},
+  "itemListElement": [
+    {% for site in tum_siteler %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "name": {{ site.name|tojson }},
+      "description": {{ site.bonus_text|tojson }},
+      "url": "https://denemebonusunuz.xyz{% if site.slug %}/incele/{{ site.slug }}{% endif %}"
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<link rel="preload" href="{{ url_for('static', filename='images/denemelogo.png') }}" as="image" fetchpriority="high">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:#06030f;
-  --machine-bg:#100728;
-  --gold:#d4af37;
-  --gold2:#ffd700;
-  --gold3:#fff8b0;
-  --gold-dim:#8b6914;
-  --reel-bg:#050112;
-  --reel-sep:#1e0a38;
-  --text:#f5e8c0;
-  --muted:#7a6a9a;
-  --red:#ef4444;
-  --green:#22c55e;
-  --blue:#3b82f6;
-  --purple:#a855f7;
+  --zemin:#0d0f21;--ust:#111430;--kart:#161935;--kart-ust:#1b1f40;--sinir:#262b52;
+  --yazi:#eceef8;--soluk:#9a9dbd;--silik:#6b6f93;
+  --mor:#6c5ce7;--mor-acik:#8b7cf3;--yesil:#3dbb5b;--yesil-acik:#4fd36e;--altin:#f5c542;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zemin);color:var(--yazi);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+.kapsayici{max-width:1200px;margin:0 auto;padding:0 20px}
 
-html,body{
-  font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-  overflow-x:hidden;
-  -webkit-tap-highlight-color:transparent;
-  user-select:none;
-}
+/* ── Üst menü ── */
+.ust{position:sticky;top:0;z-index:50;background:rgba(17,20,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--sinir)}
+.ust-ic{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.marka{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.2px;white-space:nowrap}
+.marka img{width:38px;height:38px;object-fit:contain}
+.marka span b{color:var(--mor-acik)}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--soluk);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.menu a:hover,.menu a.aktif{background:var(--kart-ust);color:var(--yazi)}
+.menu-btn{display:none;background:var(--kart-ust);border:1px solid var(--sinir);color:var(--yazi);border-radius:10px;width:42px;height:42px;font-size:20px;cursor:pointer}
 
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 20%,rgba(80,0,180,.18) 0%,transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 80%,rgba(150,30,0,.12) 0%,transparent 60%),
-    radial-gradient(ellipse 80% 80% at 50% 50%,#0f0520 0%,#06030f 100%);
-  z-index:0;
-  animation:bgBreath 10s ease infinite alternate;
-}
-@keyframes bgBreath{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+/* ── Sayfa başlığı ── */
+.sayfa-bas{padding:34px 0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sayfa-bas h1{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-.4px}
+.sayfa-bas p{margin:0;color:var(--soluk);font-size:15px}
+.guncel{display:inline-flex;align-items:center;gap:6px;margin-left:8px;color:var(--yesil-acik);font-weight:600}
+.guncel::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yesil-acik);box-shadow:0 0 0 3px rgba(79,211,110,.2)}
+.arama{background:var(--kart);border:1px solid var(--sinir);color:var(--yazi);border-radius:12px;padding:11px 14px;font-size:14px;width:260px;max-width:100%;outline:none}
+.arama:focus{border-color:var(--mor)}
+.filtre-bilgi{display:none;margin:-8px 0 18px;color:var(--soluk);font-size:14px}
+.filtre-bilgi a{color:var(--mor-acik);font-weight:600}
 
-#sparkleCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+/* ── Site kartları ── */
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kart{position:relative;background:var(--kart);border:1px solid var(--sinir);border-radius:14px;padding:16px 16px 16px;transition:border-color .2s,transform .2s}
+.kart:hover{border-color:#3a3f74;transform:translateY(-2px)}
+.kart.vip{background:linear-gradient(180deg,#1d1c45,var(--kart));border-color:#3b3384}
+.rozet{display:inline-block;margin:-16px 0 10px -16px;padding:5px 12px;border-radius:14px 0 10px 0;background:var(--mor);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px}
+.rozet.sevilen{background:#d24d78}
+.rozet.guvenilir{background:#4b5bd6}
+.kart-ic{display:flex;align-items:center;gap:14px}
+.kart-logo{flex:0 0 120px;height:56px;border-radius:10px;background:#0b0d1c;border:1px solid var(--sinir);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kart-logo img{width:100%;height:100%;object-fit:contain}
+.kart-logo span{font-size:24px;font-weight:800;color:var(--mor-acik)}
+.kart-bilgi{flex:1;min-width:0}
+.kart-ad{margin:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kart-ad .yildiz{color:var(--altin)}
+.kart-bonus{margin:3px 0 0;font-size:13.5px;color:var(--soluk);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kart-butonlar{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:9px 14px;border-radius:9px;white-space:nowrap;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:scale(.97)}
+.btn-incele{background:var(--mor);color:#fff}
+.btn-git{background:var(--yesil);color:#fff}
+.bos{display:none;text-align:center;color:var(--soluk);padding:30px 0}
 
-body::after{
-  content:'';
-  position:fixed;
-  inset:0;
-  background-image:url('https://images.alphacoders.com/873/thumb-1920-873679.jpg');
-  background-size:cover;
-  background-position:center top;
-  opacity:.09;
-  z-index:0;
-  pointer-events:none;
-  mix-blend-mode:luminosity;
-}
+/* ── SSS ── */
+.bolum{margin-top:56px}
+.bolum-bas{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bolum-bas h2{margin:0;font-size:22px}
+.bolum-bas::after{content:"";flex:1;height:1px;background:var(--sinir)}
+.sss{display:grid;gap:10px}
+.sss details{background:var(--kart);border:1px solid var(--sinir);border-radius:12px;padding:0 18px}
+.sss summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";color:var(--mor-acik);font-size:20px;line-height:1}
+.sss details[open] summary::after{content:"–"}
+.sss details p{margin:0 0 16px;color:var(--soluk);font-size:14px}
+.tumu{display:inline-block;margin-top:14px;color:var(--mor-acik);font-weight:700;font-size:14px;text-decoration:none}
 
-.page{position:relative;z-index:1;min-height:100vh;padding:10px 14px 20px}
+/* ── Slot oyunları ── */
+#oyun-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.oyun-card{position:relative;border-radius:12px;overflow:hidden;background:var(--kart);border:1px solid var(--sinir);cursor:pointer;transition:transform .2s,border-color .2s;aspect-ratio:4/3}
+.oyun-card:hover{transform:translateY(-3px);border-color:var(--mor)}
+.oyun-card img{width:100%;height:100%;object-fit:cover;display:block}
+.oyun-card-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1b1f40,#111430);font-size:42px}
+.oyun-overlay{position:absolute;inset:0;background:rgba(8,9,24,.75);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.oyun-card:hover .oyun-overlay{opacity:1}
+.oyun-overlay-btn{padding:9px 20px;border-radius:22px;font-size:13px;font-weight:700;text-decoration:none;background:var(--mor);color:#fff}
+.oyun-meta{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:20px 10px 8px;pointer-events:none}
+.oyun-card:hover .oyun-meta{opacity:0}
+.oyun-meta-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oyun-meta-provider{font-size:10px;color:var(--mor-acik);font-weight:600;margin-top:2px}
+.oyun-badge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.badge-hot{background:#ef4444;color:#fff}.badge-new{background:#3b82f6;color:#fff}.badge-popular{background:#f59e0b;color:#000}
+.daha-fazla{display:block;margin:0 auto;background:transparent;border:1px solid var(--sinir);color:var(--soluk);padding:10px 26px;border-radius:24px;font-size:13px;font-weight:700;cursor:pointer}
+.daha-fazla:hover{border-color:var(--mor);color:var(--yazi)}
 
-/* ── LAYOUT ── */
-.layout{
-  display:grid;
-  grid-template-columns:210px 1fr 210px;
-  gap:12px;
-  max-width:1000px;
-  margin:0 auto;
-  align-items:start;
-}
-.machine-col{display:flex;flex-direction:column;align-items:center}
+/* ── Alt bilgi ── */
+.alt{margin-top:64px;background:#0a0c1b;border-top:1px solid var(--sinir);padding:44px 0 22px}
+.alt-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:30px}
+.alt h4{margin:0 0 12px;font-size:12px;letter-spacing:.8px;color:var(--yazi)}
+.alt ul{list-style:none;margin:0;padding:0}
+.alt li{margin-bottom:8px}
+.alt li a{color:var(--silik);font-size:13.5px;text-decoration:none}
+.alt li a:hover{color:var(--yazi)}
+.alt-tanim{color:var(--silik);font-size:13.5px;max-width:300px}
+.btn-tg{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#229ed9;color:#fff;padding:9px 16px;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none}
+.kardes{border-top:1px solid var(--sinir);padding-top:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12.5px}
+.kardes span{color:var(--silik);font-weight:600}
+.kardes a{color:var(--mor-acik);text-decoration:none;font-weight:700}
+.alt-cizgi{border-top:1px solid var(--sinir);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--silik);font-size:12px}
+.alt-cizgi p{margin:0}
 
-/* ── SIDE PANELS ── */
-.side-panel{
-  background:linear-gradient(180deg,rgba(22,10,48,.97) 0%,rgba(10,5,25,.97) 100%);
-  border:1.5px solid rgba(212,175,55,.45);
-  border-radius:14px;
-  padding:13px 11px;
-  position:sticky;
-  top:10px;
-  box-shadow:0 8px 32px rgba(0,0,0,.6),inset 0 1px 0 rgba(212,175,55,.12);
-}
-.panel-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:13px;
-  letter-spacing:3px;
-  color:var(--gold2);
-  text-align:center;
-  padding-bottom:9px;
-  border-bottom:1px solid rgba(212,175,55,.18);
-  margin-bottom:9px;
-}
+/* ── Telegram butonu ── */
+.tg-yuzen{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#229ed9;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(34,158,217,.45);transition:transform .2s}
+.tg-yuzen:hover{transform:scale(1.08)}
+.tg-yuzen svg{width:28px;height:28px;fill:#fff}
 
-/* ── PAY TABLE ── */
-.pay-row{display:flex;align-items:center;justify-content:space-between;padding:5px 4px;border-radius:7px;margin-bottom:2px}
-.pay-row:hover{background:rgba(212,175,55,.06)}
-.pay-row.jackpot{background:rgba(212,175,55,.09);border:1px solid rgba(212,175,55,.2)}
-.pay-syms{font-size:14px;letter-spacing:-2px;line-height:1}
-.pay-sym-text{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:12px;letter-spacing:2px;
-  background:linear-gradient(180deg,#fff4a0,#ffd700,#8b6914);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.pay-sym-7{font-family:'Bebas Neue',sans-serif;font-size:16px;color:#ff3300;text-shadow:0 0 8px rgba(255,50,0,.6)}
-.pay-mult{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:13px;letter-spacing:1px;
-  color:var(--gold2);
-  background:rgba(212,175,55,.1);
-  padding:2px 7px;border-radius:5px;
-  min-width:44px;text-align:center;
-}
-.panel-note{font-size:9.5px;color:var(--muted);text-align:center;margin-top:9px;padding-top:7px;border-top:1px solid rgba(212,175,55,.15);line-height:1.5}
-.winlines-box{margin-top:10px;padding-top:10px;border-top:1px solid rgba(212,175,55,.15)}
-.winline-row{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:10.5px;color:var(--muted)}
-.wl-num{width:17px;height:17px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;flex-shrink:0}
+/* ── Fırsatlar penceresi ── */
+.firsat-ov{position:fixed;inset:0;z-index:100;background:rgba(5,6,16,.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px}
+.firsat-ov[hidden]{display:none}
+.firsat-kutu{position:relative;width:440px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;background:#14173a;border:1px solid #3b3384;border-radius:18px;padding:22px 16px 16px;box-shadow:0 30px 90px rgba(0,0,0,.6);animation:yukari .3s ease}
+@keyframes yukari{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.firsat-kapat{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:var(--mor);color:#fff;font-size:15px;cursor:pointer}
+.firsat-hap{align-self:center;padding:6px 14px;border-radius:20px;background:rgba(108,92,231,.18);border:1px solid #4a3fa8;color:#b9b0ff;font-size:11px;font-weight:800;letter-spacing:.8px}
+.firsat-kutu h2{text-align:center;margin:10px 0 14px;font-size:20px}
+.firsat-liste{overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-right:4px}
+.firsat-satir{display:flex;align-items:center;gap:10px;background:var(--kart);border:1px solid var(--sinir);border-radius:10px;padding:8px}
+.firsat-satir .kart-logo{flex-basis:84px;height:40px}
+.firsat-satir div.bilgi{flex:1;min-width:0}
+.firsat-satir b{display:block;font-size:14px}
+.firsat-satir small{display:block;color:var(--soluk);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.firsat-al{flex:0 0 auto;background:var(--yesil);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 14px;border-radius:8px}
 
-/* ── WINNERS ── */
-.winners-list{display:flex;flex-direction:column;gap:4px;max-height:315px;overflow:hidden}
-.winner-item{
-  display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.02);
-  border:1px solid rgba(212,175,55,.08);
-  border-radius:8px;padding:6px 7px;
-  animation:slideIn .4s ease;
-}
-.winner-item.new{border-color:rgba(212,175,55,.28);background:rgba(212,175,55,.05)}
-@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
-.w-avatar{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:#0d0823;border:1px solid rgba(212,175,55,.2);flex-shrink:0}
-.w-info{flex:1;min-width:0}
-.w-name{font-size:11px;font-weight:700;color:var(--text)}
-.w-sym{font-size:9.5px;color:var(--muted)}
-.w-amt{font-size:12px;font-weight:900;color:var(--green);white-space:nowrap}
+{{ cfg.ozel_css }}
 
-/* ── BONUS CARDS ── */
-.bonus-card{margin-top:11px;padding:10px;background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(212,175,55,.03));border:1.5px solid rgba(212,175,55,.45);border-radius:10px;text-align:center}
-.bonus-card-title{font-size:11px;font-weight:800;color:var(--gold2);margin-bottom:4px;letter-spacing:.5px}
-.bonus-card-text{font-size:10.5px;color:#9090c0;line-height:1.45;margin-bottom:9px}
-.bonus-card-btn{display:block;padding:8px 0;background:linear-gradient(180deg,var(--gold3),var(--gold2),#b08010);color:#0a0818;font-size:11px;font-weight:900;border-radius:8px;text-decoration:none;box-shadow:0 3px 12px rgba(212,175,55,.3);transition:transform .15s}
-.bonus-card-btn:hover{transform:scale(1.02)}
-
-.live-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:5px;animation:blink 1.2s ease infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
-
-/* ── HEADER ── */
-.page-header{text-align:center;margin-bottom:8px}
-.logo-text{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:30px;letter-spacing:5px;
-  background:linear-gradient(180deg,var(--gold3) 0%,var(--gold2) 50%,var(--gold-dim) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  filter:drop-shadow(0 0 14px rgba(212,175,55,.4));
+@media(max-width:1060px){
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--ust);border-bottom:1px solid var(--sinir);padding:10px 16px}
+  .menu.acik{display:flex}
+  .menu-btn{display:block}
 }
-.tagline{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-top:1px}
-
-/* ── MACHINE CABINET ── */
-.machine{
-  width:100%;max-width:500px;
-  background:linear-gradient(165deg,#18083e 0%,#0d0528 50%,#08021a 100%);
-  border:3px solid var(--gold);
-  border-radius:20px;
-  padding:14px;
-  position:relative;
-  box-shadow:
-    0 0 0 1px #0c0520,
-    0 0 0 5px var(--gold-dim),
-    0 0 0 6px #0c0520,
-    0 30px 80px rgba(0,0,0,.85),
-    0 0 60px rgba(50,0,100,.2),
-    inset 0 0 40px rgba(0,0,0,.5),
-    inset 0 1px 0 rgba(212,175,55,.18);
+@media(max-width:900px){
+  .kartlar{grid-template-columns:1fr}
+  .alt-grid{grid-template-columns:1fr 1fr}
 }
-.machine::before{
-  content:'';
-  position:absolute;
-  top:-1px;left:20%;right:20%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--gold3),var(--gold2),var(--gold3),transparent);
-  border-radius:0 0 2px 2px;
+@media(max-width:760px){
+  .sayfa-bas h1{font-size:24px}
+  .arama{width:100%}
 }
-
-/* ── CROWN ── */
-.machine-crown{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  margin-bottom:10px;padding-bottom:10px;
-  border-bottom:1px solid rgba(212,175,55,.2);
+@media(max-width:520px){
+  .kapsayici{padding:0 14px}
+  .kart-ic{flex-wrap:wrap}
+  .kart-logo{flex-basis:96px;height:48px}
+  .kart-butonlar{flex:1 1 100%;flex-direction:row}
+  .kart-butonlar .btn{flex:1}
+  .alt-grid{grid-template-columns:1fr}
+  #oyun-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 }
-.crown-gem{font-size:11px;opacity:.55;color:var(--gold)}
-.crown-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:19px;letter-spacing:6px;
-  background:linear-gradient(180deg,var(--gold3),var(--gold2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  filter:drop-shadow(0 0 6px rgba(212,175,55,.4));
-}
-
-/* ── JACKPOT BAR ── */
-.jackpot-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
-.jp-card{border-radius:8px;padding:7px 3px;text-align:center}
-.jp-grand{background:linear-gradient(180deg,#2a0000,#150000);border:1px solid #cc2200;box-shadow:0 0 10px rgba(200,0,0,.2),inset 0 1px 0 rgba(255,100,100,.1)}
-.jp-major{background:linear-gradient(180deg,#002200,#001100);border:1px solid #00aa44;box-shadow:0 0 10px rgba(0,170,68,.2),inset 0 1px 0 rgba(100,255,150,.1)}
-.jp-minor{background:linear-gradient(180deg,#001030,#000818);border:1px solid #3366ff;box-shadow:0 0 10px rgba(50,100,255,.2),inset 0 1px 0 rgba(100,150,255,.1)}
-.jp-mini{background:linear-gradient(180deg,#1a0030,#0d0018);border:1px solid #8833cc;box-shadow:0 0 10px rgba(130,50,200,.2),inset 0 1px 0 rgba(180,100,255,.1)}
-.jp-label{display:block;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:2px}
-.jp-grand .jp-label{color:#ff6644}
-.jp-major .jp-label{color:#44ee88}
-.jp-minor .jp-label{color:#6699ff}
-.jp-mini  .jp-label{color:#cc88ff}
-.jp-amount{display:block;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1px;color:#fff;margin-top:2px}
-
-/* ── REELS FRAME ── */
-.reels-outer{
-  background:#030110;
-  border:3px solid var(--gold);
-  border-radius:12px;
-  padding:8px 7px;
-  position:relative;
-  box-shadow:inset 0 0 30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(212,175,55,.08);
-}
-.reels-outer.win-glow{
-  border-color:var(--gold2);
-  box-shadow:0 0 30px rgba(255,215,0,.55),0 0 60px rgba(255,215,0,.2),inset 0 0 30px rgba(0,0,0,.8);
-}
-.reels-outer::before{
-  content:'';
-  position:absolute;top:50%;left:5px;right:5px;
-  height:calc(100% / 3 - 2px);
-  transform:translateY(-50%);
-  border:1.5px solid rgba(255,215,0,.2);
-  border-radius:5px;
-  pointer-events:none;z-index:5;
-}
-.reels{display:flex;gap:5px}
-
-/* ── SINGLE REEL ── */
-.reel{flex:1;border-radius:7px;overflow:hidden;background:#050115;border:1px solid rgba(212,175,55,.14);position:relative}
-.reel.spinning .sym-cell{filter:blur(2px)}
-.reel.stopping{animation:reelBounce .22s ease}
-@keyframes reelBounce{0%{transform:scaleY(1)}30%{transform:scaleY(1.05)}60%{transform:scaleY(.97)}100%{transform:scaleY(1)}}
-
-.sym-cell{
-  height:80px;
-  display:flex;align-items:center;justify-content:center;
-  border-bottom:1px solid #1a0830;
-  position:relative;
-}
-.sym-cell:last-child{border-bottom:none}
-.sym-cell.mid{background:linear-gradient(180deg,#0e0532,#080220)}
-.sym-cell.top,.sym-cell.bot{background:#050115;opacity:.78}
-.sym-cell.win-cell{
-  background:rgba(255,215,0,.13)!important;
-  opacity:1!important;
-  animation:cellPulse .45s ease infinite alternate;
-}
-@keyframes cellPulse{
-  from{background:rgba(255,215,0,.08)}
-  to{background:rgba(255,215,0,.22);box-shadow:inset 0 0 15px rgba(255,215,0,.15)}
-}
-
-/* ── SYMBOLS ── */
-.sym-emoji{font-size:46px;line-height:1;display:block}
-.seven-label{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:56px;font-weight:400;
-  color:#ff2200;
-  text-shadow:0 0 10px #ff0000,0 0 25px rgba(255,50,0,.6),0 0 50px rgba(255,0,0,.3);
-  line-height:1;display:block;
-}
-.bar-label{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:22px;font-weight:400;letter-spacing:3px;
-  background:linear-gradient(180deg,#fff8c0 0%,#ffd700 35%,#c8960c 65%,#ffd700 85%,#fff8c0 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  filter:drop-shadow(0 2px 6px rgba(200,150,12,.5));
-  display:block;line-height:1;
-}
-
-/* ── WIN MESSAGE ── */
-.win-msg{
-  text-align:center;padding:7px 4px;min-height:34px;
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  font-size:13px;font-weight:700;
-}
-.win-msg.big{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:20px;letter-spacing:3px;
-  color:var(--gold2);
-  animation:flash .4s ease infinite alternate;
-}
-.win-msg.small{color:var(--green)}
-.win-msg.miss{color:var(--muted);font-size:11.5px}
-.win-msg.hint{color:var(--muted);font-size:11.5px}
-@keyframes flash{from{opacity:1}to{opacity:.4}}
-
-/* ── CONTROLS ── */
-.controls{border-top:1px solid rgba(212,175,55,.18);padding-top:10px;display:flex;flex-direction:column;gap:9px}
-
-.stats-row{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-  background:rgba(0,0,0,.3);
-  border:1px solid rgba(212,175,55,.12);
-  border-radius:10px;padding:8px 10px;
-}
-.stat-block{text-align:center;flex:1}
-.stat-lbl{font-family:'Bebas Neue',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1.5px}
-.stat-val{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1px;color:var(--gold2);display:block;margin-top:0}
-.stat-val.win-val{color:var(--green)}
-.stat-sep{width:1px;height:36px;background:rgba(212,175,55,.15);flex-shrink:0}
-
-.bet-row{display:flex;align-items:center;gap:5px}
-.bet-label{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--muted);letter-spacing:1px;flex-shrink:0}
-.bet-buttons{display:flex;gap:4px;flex:1}
-.bet-btn{
-  flex:1;padding:7px 0;
-  background:rgba(0,0,0,.4);
-  border:1px solid rgba(212,175,55,.15);
-  border-radius:7px;
-  color:var(--muted);
-  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;
-  cursor:pointer;transition:all .15s;
-}
-.bet-btn:hover{border-color:var(--gold);color:var(--gold2)}
-.bet-btn.active{background:rgba(212,175,55,.12);border-color:var(--gold);color:var(--gold2);box-shadow:0 0 8px rgba(212,175,55,.2)}
-.bet-btn:disabled{opacity:.4;cursor:not-allowed}
-
-.spin-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.auto-btn{
-  flex:1;height:60px;
-  background:rgba(0,0,0,.4);
-  border:1px solid rgba(212,175,55,.18);
-  border-radius:12px;
-  color:var(--muted);
-  font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:1px;
-  cursor:pointer;transition:all .15s;line-height:1.4;
-}
-.auto-btn:hover{border-color:var(--gold);color:var(--gold2)}
-
-/* ROUND SPIN BUTTON */
-.spin-btn{
-  width:88px;height:88px;border-radius:50%;
-  font-size:42px;
-  background:radial-gradient(circle at 35% 30%,#fff8b0 0%,#ffd700 42%,#b08010 100%);
-  border:4px solid #ffe866;
-  color:#0a0818;cursor:pointer;
-  position:relative;overflow:hidden;flex-shrink:0;
-  box-shadow:
-    0 0 0 3px rgba(212,175,55,.3),
-    0 6px 25px rgba(212,175,55,.5),
-    0 2px 6px rgba(0,0,0,.5),
-    inset 0 3px 0 rgba(255,255,255,.4);
-  transition:transform .1s,box-shadow .1s;
-  animation:spinPulse 2.5s ease infinite;
-}
-@keyframes spinPulse{
-  0%,100%{box-shadow:0 0 0 3px rgba(212,175,55,.3),0 6px 25px rgba(212,175,55,.5),0 2px 6px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.4)}
-  50%{box-shadow:0 0 0 6px rgba(212,175,55,.4),0 8px 35px rgba(212,175,55,.75),0 2px 6px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.4)}
-}
-.spin-btn::before{
-  content:'';position:absolute;
-  top:10%;left:10%;width:80%;height:45%;
-  background:radial-gradient(ellipse,rgba(255,255,255,.35) 0%,transparent 80%);
-  border-radius:50%;pointer-events:none;
-}
-.spin-btn:hover{transform:scale(1.05)}
-.spin-btn:active{transform:scale(.97)}
-.spin-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;animation:none;filter:grayscale(.7)}
-.spin-btn.spinning-state{background:#2a2a2a;color:#666;box-shadow:none;animation:none;border-color:#444}
-
-/* ── BIG WIN OVERLAY ── */
-.bigwin-overlay{
-  display:none;position:fixed;inset:0;z-index:200;
-  background:rgba(0,0,10,.93);backdrop-filter:blur(12px);
-  align-items:center;justify-content:center;padding:20px;
-}
-.bigwin-overlay.show{display:flex;animation:fadeIn .4s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
-.bigwin-box{
-  background:linear-gradient(160deg,#1a0838 0%,#0d0524 100%);
-  border:3px solid var(--gold);border-radius:24px;
-  padding:32px 24px 28px;text-align:center;
-  max-width:380px;width:100%;
-  box-shadow:
-    0 0 0 1px #080510,
-    0 0 0 4px var(--gold-dim),
-    0 0 80px rgba(212,175,55,.45),
-    0 0 150px rgba(100,0,200,.2);
-  animation:popIn .5s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes popIn{from{transform:scale(.6) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
-
-.bigwin-icon{font-size:68px;margin-bottom:10px;display:inline-block;animation:iconBounce 1s ease infinite}
-@keyframes iconBounce{0%,100%{transform:scale(1) rotate(-5deg)}50%{transform:scale(1.15) rotate(5deg)}}
-
-.bigwin-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:22px;letter-spacing:7px;
-  color:var(--gold);
-  text-shadow:0 0 20px rgba(212,175,55,.5);
-  margin-bottom:8px;
-}
-.bigwin-amount{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:54px;letter-spacing:2px;
-  color:var(--gold2);
-  text-shadow:0 0 30px rgba(255,215,0,.7);
-  margin-bottom:8px;line-height:1;
-}
-.bigwin-sub{font-size:12.5px;color:#9090c0;line-height:1.55;margin-bottom:20px}
-.bigwin-btn{
-  display:block;width:100%;padding:16px;
-  background:linear-gradient(180deg,var(--gold3),var(--gold2),#b08010);
-  border:none;border-radius:12px;
-  color:#0a0818;
-  font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2px;
-  cursor:pointer;
-  box-shadow:0 6px 20px rgba(212,175,55,.45);
-  margin-bottom:12px;text-decoration:none;
-  transition:transform .15s;
-}
-.bigwin-btn:hover{transform:scale(1.02)}
-.bigwin-timer{font-size:11.5px;color:var(--muted)}
-.bigwin-timer span{color:var(--gold2);font-weight:700}
-
-/* ── CONFETTI ── */
-.conf{position:fixed;width:8px;height:8px;top:-10px;border-radius:2px;animation:confFall linear forwards;pointer-events:none;z-index:300}
-@keyframes confFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-
-/* ── FOOTER ── */
-.footer{margin-top:10px;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.6}
-.footer a{color:var(--gold);font-weight:700;text-decoration:none}
-
-/* ── RESPONSIVE ── */
-@media(max-width:880px){
-  .layout{grid-template-columns:1fr}
-  .side-panel{display:none}
-  .machine-col{width:100%}
-}
-@media(max-width:420px){
-  .sym-cell{height:68px}
-  .sym-emoji{font-size:36px}
-  .seven-label{font-size:46px}
-  .bar-label{font-size:18px}
-  .spin-btn{width:76px;height:76px;font-size:36px}
-  .jp-amount{font-size:12px}
-  .jp-label{font-size:10px}
-}
+/* ── YENİ: Hero + bölümler (bonuscuabi tarzı) ── */
+.hero{position:relative;overflow:hidden;margin:18px 0 24px;border-radius:22px;background:radial-gradient(1200px 400px at 80% -20%,rgba(108,92,231,.5),transparent),linear-gradient(135deg,#1a1746,#0f1130 60%);border:1px solid #2e2a66;padding:34px 26px}
+.hero h1{margin:0 0 10px;font-size:32px;line-height:1.15;letter-spacing:-.5px}
+.hero h1 b{color:var(--altin)}
+.hero .hero-alt{margin:0 0 20px;color:#c7c9e6;font-size:15.5px;max-width:580px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-btns a{padding:13px 22px;border-radius:12px;font-weight:800;font-size:15px;text-decoration:none}
+.hb-tg{background:#2aabee;color:#fff}
+.hb-gor{background:var(--altin);color:#1a1200}
+.stat-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid #33306a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:#d7d9f2}
+.chip b{color:var(--altin)}
+.tipler{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 30px}
+.tip-kart{background:var(--kart);border:1px solid var(--sinir);border-top:3px solid var(--renk);border-radius:16px;padding:18px;transition:transform .2s,border-color .2s;text-decoration:none;color:inherit}
+.tip-kart:hover{transform:translateY(-3px);border-color:var(--renk)}
+.tip-emoji{font-size:28px;display:block;margin-bottom:8px}
+.tip-kart b{display:block;font-size:16px;margin-bottom:3px}
+.tip-kart small{color:var(--soluk)}
+.teklif{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#231a52,#15152f);border:1px solid #403878;border-radius:18px;padding:20px}
+.teklif .t-logo{flex:0 0 140px;height:66px;background:#0b0d1c;border:1px solid var(--sinir);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.teklif .t-logo img{max-width:88%;max-height:80%;object-fit:contain}
+.teklif .t-logo span{font-size:24px;font-weight:800;color:var(--mor-acik)}
+.teklif .t-bilgi{flex:1;min-width:200px}
+.teklif .t-bilgi h3{margin:0 0 4px;font-size:19px}
+.teklif .t-bilgi p{margin:0;color:var(--soluk);font-size:14px}
+.geri-sayim{display:flex;gap:8px;margin-top:10px}
+.gs-kutu{background:#0b0d1c;border:1px solid var(--sinir);border-radius:10px;padding:7px 11px;text-align:center;min-width:52px}
+.gs-kutu b{display:block;font-size:19px;color:var(--altin)}
+.gs-kutu small{color:var(--silik);font-size:10px;letter-spacing:.5px}
+.teklif .t-al{background:var(--yesil);color:#fff;font-weight:800;padding:13px 24px;border-radius:12px;font-size:15px;text-decoration:none;white-space:nowrap}
+.teklif .t-al:hover{background:var(--yesil-acik)}
+.sira-liste{display:flex;flex-direction:column;gap:10px}
+.sira-satir{display:flex;align-items:center;gap:14px;background:var(--kart);border:1px solid var(--sinir);border-radius:14px;padding:11px 15px;transition:border-color .2s}
+.sira-satir:hover{border-color:#3a3f74}
+.sira-satir.ilk3{background:linear-gradient(180deg,#1d1c45,var(--kart));border-color:#3b3384}
+.sira-mad{font-size:23px;width:32px;text-align:center;flex:0 0 32px}
+.sira-mad .sira-no{font-size:15px;font-weight:800;color:var(--soluk)}
+.sira-logo{flex:0 0 92px;height:42px;background:#0b0d1c;border:1px solid var(--sinir);border-radius:9px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sira-logo img{max-width:88%;max-height:80%;object-fit:contain}
+.sira-logo span{font-weight:800;color:var(--mor-acik)}
+.sira-bilgi{flex:1;min-width:0}
+.sira-bilgi b{display:block;font-size:15px}
+.sira-bilgi small{display:block;color:var(--soluk);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.puan{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;font-weight:700;color:var(--altin)}
+.puan .yildizlar{letter-spacing:1px}
+.sira-al{background:var(--mor);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;font-size:13px;white-space:nowrap;text-decoration:none}
+.sira-al:hover{background:var(--mor-acik)}
+@media(max-width:720px){.tipler{grid-template-columns:1fr}.hero h1{font-size:25px}.sira-logo{display:none}}
 </style>
+<link rel="alternate" hreflang="tr" href="https://denemebonusunuz.xyz/">
+<link rel="alternate" hreflang="x-default" href="https://denemebonusunuz.xyz/">
 </head>
 <body>
 
-<canvas id="sparkleCanvas"></canvas>
+{% macro git_linki(site) %}{% if site.slug %}/git/{{ site.slug }}{% else %}/r/{{ site.id }}{% endif %}{% endmacro %}
+{% macro logo(site) %}<div class="kart-logo">{% if site.logo_url %}<img src="{{ site.logo_url }}" alt="{{ site.name }} deneme bonusu" loading="lazy" decoding="async">{% else %}<span>{{ site.name[:1] }}</span>{% endif %}</div>{% endmacro %}
 
-<!-- BIG WIN OVERLAY -->
-<div class="bigwin-overlay" id="bigWinOverlay">
-  <div class="bigwin-box">
-    <div class="bigwin-icon">🏆</div>
-    <div class="bigwin-title">BÜYÜK KAZANÇ!</div>
-    <div class="bigwin-amount" id="bigWinAmount">5.000 TL</div>
-    <div class="bigwin-sub">
-      Tebrikler! Seni özel deneme bonusuna yönlendiriyoruz.<br>
-      <strong style="color:#f5e8c0">denemebonuscuyuz.com</strong>'da gerçek para kazan!
+<!-- ÜST MENÜ -->
+<header class="ust">
+  <div class="kapsayici ust-ic">
+    <a href="/" class="marka">
+      <img src="{{ url_for('static', filename='images/denemelogo.png') }}" alt="denemebonusunuz logo" width="38" height="38">
+      <span>{{ cfg.site_adi }}</span>
+    </a>
+    <button class="menu-btn" aria-label="Menü" aria-expanded="false" onclick="var m=document.getElementById('menu');m.classList.toggle('acik');this.setAttribute('aria-expanded',m.classList.contains('acik'))">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="/" class="aktif">🏆 Bonuslar</a></li>
+      <li><a href="/sayfa/cevrimsiz-deneme-bonusu">🎁 Çevrimsiz Bonus</a></li>
+      <li><a href="/sayfa/freespin-veren-siteler">🎰 Freespin</a></li>
+      <li><a href="/sayfa/deneme-bonusu-nasil-alinir">📘 Nasıl Alınır?</a></li>
+      <li><a href="/hesapla">🧮 Çevrim Hesapla</a></li>
+      <li><a href="/sayfa/sss">❓ SSS</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="kapsayici">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Türkiye'nin En Güncel <b>Deneme Bonusu</b> Rehberi 2026</h1>
+    <p class="hero-alt">Çevrimsiz deneme bonusu, freespin ve kayıp bonusu veren güvenilir bahis siteleri — her gün güncellenir.</p>
+    <div class="hero-btns">
+      <a href="#top10" class="hb-gor">🏆 En İyi Bonusları Gör</a>
+      <a href="{{ cfg.telegram_link }}" class="hb-tg" target="_blank" rel="noopener">📲 {{ cfg.telegram_metin }}</a>
     </div>
-    <a href="/slot-git" class="bigwin-btn" id="bigWinBtn">💰 GERÇEK KAZANÇLAR İÇİN TIKLA !</a>
-    <div class="bigwin-timer">Otomatik yönlendirme: <span id="countdown">5</span>s</div>
+    <div class="stat-chips">
+      <span class="chip"><b>{{ tum_siteler|length }}+</b> Güvenilir Site</span>
+      <span class="chip">🟢 Bugün Güncellendi</span>
+      <span class="chip">🎁 Çevrimsiz Seçenekler</span>
+    </div>
+  </section>
+
+  <!-- BONUS TİPİ KUTULARI -->
+  <section class="tipler">
+    <a href="/?bonus=cevrimsiz" class="tip-kart" style="--renk:#6c5ce7"><span class="tip-emoji">🎁</span><b>Çevrimsiz Bonus</b><small>Şartsız, direkt çekilebilir</small></a>
+    <a href="/?bonus=freespin" class="tip-kart" style="--renk:#3dbb5b"><span class="tip-emoji">🎰</span><b>Freespin</b><small>Bedava dönüşler, slot kazancı</small></a>
+    <a href="/?bonus=kayip" class="tip-kart" style="--renk:#f5c542"><span class="tip-emoji">💸</span><b>Kayıp Bonusu</b><small>Kaybettiğinin bir kısmı iade</small></a>
+  </section>
+
+  {% if tum_siteler %}
+  {% set one = tum_siteler[0] %}
+  <!-- HAFTANIN TEKLİFİ -->
+  <section class="bolum" aria-label="Haftanın Teklifi">
+    <div class="bolum-bas"><h2>🔥 Haftanın Teklifi</h2></div>
+    <div class="teklif">
+      <div class="t-logo">{% if one.logo_url %}<img src="{{ one.logo_url }}" alt="{{ one.name }} deneme bonusu" loading="lazy">{% else %}<span>{{ one.name[:1] }}</span>{% endif %}</div>
+      <div class="t-bilgi">
+        <h3>{{ one.name }}</h3>
+        <p>{{ one.bonus_text }}</p>
+        <div class="geri-sayim" id="gs">
+          <div class="gs-kutu"><b id="gs-s">00</b><small>SAAT</small></div>
+          <div class="gs-kutu"><b id="gs-d">00</b><small>DAKİKA</small></div>
+          <div class="gs-kutu"><b id="gs-sn">00</b><small>SANİYE</small></div>
+        </div>
+      </div>
+      <a href="{{ git_linki(one) }}?k=teklif" class="t-al" target="_blank" rel="nofollow noopener sponsored">Hemen Al →</a>
+    </div>
+  </section>
+
+  <!-- EN İYİ 10 SİTE -->
+  <section class="bolum" id="top10" aria-label="En İyi 10 Site">
+    <div class="bolum-bas"><h2>🏆 En İyi 10 Site</h2></div>
+    <div class="sira-liste">
+      {% for site in tum_siteler[:10] %}
+      {% set p = "%.1f"|format((50 - loop.index0) / 10) %}
+      <div class="sira-satir{% if loop.index0 < 3 %} ilk3{% endif %}">
+        <div class="sira-mad">{% if loop.index0 == 0 %}🥇{% elif loop.index0 == 1 %}🥈{% elif loop.index0 == 2 %}🥉{% else %}<span class="sira-no">{{ loop.index }}</span>{% endif %}</div>
+        <div class="sira-logo">{% if site.logo_url %}<img src="{{ site.logo_url }}" alt="{{ site.name }}" loading="lazy">{% else %}<span>{{ site.name[:1] }}</span>{% endif %}</div>
+        <div class="sira-bilgi">
+          <b>{{ site.name }}</b>
+          <small>{{ site.bonus_text }}</small>
+          <span class="puan"><span class="yildizlar">★★★★★</span> {{ p }}</span>
+        </div>
+        <a href="{{ git_linki(site) }}?k=top10" class="sira-al" target="_blank" rel="nofollow noopener sponsored">Bonusu Al</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- TÜM SİTELER -->
+  <section class="sayfa-bas">
+    <div>
+      <h2>📋 Tüm Deneme Bonusu Veren Siteler</h2>
+      <p>{{ tum_siteler|length }} platform listeleniyor <span class="guncel">Bugün güncellendi</span></p>
+    </div>
+    <input type="search" id="arama" class="arama" placeholder="🔍 Site ara..." aria-label="Site ara">
+  </section>
+  <p class="filtre-bilgi" id="filtre-bilgi"></p>
+
+  <!-- SİTE LİSTESİ -->
+  <div class="kartlar" id="kartlar">
+    {% for site in tum_siteler %}
+    {% set rozet = site.badge_label() %}
+    <article class="kart{% if site.kategori == 'vip' %} vip{% endif %}" data-ad="{{ site.name|lower }}" data-bonus="{{ site.bonus_text|lower }}">
+      {% if rozet %}<div class="rozet {{ site.kategori }}">{{ rozet }}</div>{% endif %}
+      <div class="kart-ic">
+        {{ logo(site) }}
+        <div class="kart-bilgi">
+          <h3 class="kart-ad">{{ site.name }}{% if site.kategori == 'vip' %} <span class="yildiz">★</span>{% endif %}</h3>
+          <p class="kart-bonus">{{ site.bonus_text }}</p>
+        </div>
+        <div class="kart-butonlar">
+          {% if site.slug %}<a href="/incele/{{ site.slug }}" class="btn btn-incele">İncele →</a>{% endif %}
+          <a href="{{ git_linki(site) }}" class="btn btn-git" target="_blank" rel="nofollow noopener sponsored">Siteye Git →</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="bos" id="bos">Aramana uygun site bulunamadı.</p>
+
+  <!-- SSS -->
+  <section class="bolum" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="bolum-bas"><h2>❓ Sık Sorulan Sorular</h2></div>
+    <div class="sss">
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Deneme bonusu gerçekten çekilebilir mi?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Evet. Çevrim şartını tamamladıktan sonra çekim talebi oluşturabilirsin. Çevrimsiz bonuslarda herhangi bir şart olmadan doğrudan çekebilirsin. Sitemizde hangi bonusların çevrimsiz olduğu kart üzerinde belirtilmektedir.</p></div>
+      </details>
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Freespin kazancı nasıl çekilir?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Spinleri oynadıktan sonra kazancın otomatik olarak bonus bakiyene eklenir. Eğer çevrim şartı varsa belirtilen miktarda bahis yapman gerekir. Çevrimsiz freespinlerde kazanç doğrudan gerçek bakiyene geçer.</p></div>
+      </details>
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Listelenen siteler güvenilir mi?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Listemize yalnızca gerçekten ödeme yapan, müşteri desteği aktif olan ve kullanıcı yorumlarında olumlu geçmişe sahip siteler girer. Sorunlu siteler listemizden kaldırılır.</p></div>
+      </details>
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Birden fazla sitede bonus alabilir miyim?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Evet, farklı sitelerden deneme bonusu alabilirsin. Ancak aynı siteye birden fazla hesap açmak kesinlikle yasaktır — tüm hesaplarının bloke edilmesine yol açar.</p></div>
+      </details>
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Çevrimsiz bonus nedir, farkı ne?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Çevrimsiz bonus, herhangi bir bahis şartı olmadan doğrudan çekebileceğin bonus türüdür. Normal bonuslarda 5x–30x çevrim şartı varken çevrimsiz bonuslarda bu şart sıfırdır — kazancını anında çekebilirsin.</p></div>
+      </details>
+      <details itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Telegram kanalınızda ne paylaşılıyor?</summary>
+        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Kanalımızda anlık freespin kodları, özel bonus duyuruları ve nakit çekilişler paylaşılıyor. Katılmak ücretsiz, günlük onlarca üye özel fırsatlardan yararlanıyor.</p></div>
+      </details>
+    </div>
+    <a href="/sayfa/sss" class="tumu">→ Tüm soruları gör</a>
+  </section>
+
+  <!-- POPÜLER SLOT OYUNLARI -->
+  <section class="bolum" aria-label="Popüler Slot Oyunları">
+    <div class="bolum-bas"><h2>🎰 Popüler Slot Oyunları</h2></div>
+    <div id="oyun-grid"></div>
+    <button id="oyun-daha-fazla" class="daha-fazla" onclick="oyunDahaFazla()">Daha Fazla Oyun Gör →</button>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <div class="kapsayici">
+    <div class="alt-grid">
+      <div>
+        <a href="/" class="marka">
+          <img src="{{ url_for('static', filename='images/denemelogo.png') }}" alt="logo" width="32" height="32" loading="lazy">
+          <span>{{ cfg.site_adi }}</span>
+        </a>
+        <p class="alt-tanim">Türkiye'nin en güncel deneme bonusu, freespin ve kayıp bonusu rehberi. Güvenilir bahis siteleri burada.</p>
+        <a href="{{ cfg.telegram_link }}" target="_blank" rel="noopener" class="btn-tg">📲 {{ cfg.telegram_metin }}</a>
+      </div>
+      <div>
+        <h4>BONUS REHBERLERİ</h4>
+        <ul>
+          <li><a href="/sayfa/cevrimsiz-deneme-bonusu">Çevrimsiz Deneme Bonusu</a></li>
+          <li><a href="/sayfa/freespin-veren-siteler">Freespin Veren Siteler</a></li>
+          <li><a href="/sayfa/kayip-bonusu">Kayıp Bonusu (Cashback)</a></li>
+          <li><a href="/sayfa/bonus-rehberi">Bonus Rehberi</a></li>
+          <li><a href="/sayfa/deneme-bonusu-nasil-alinir">Bonus Nasıl Alınır?</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>HIZLI ERİŞİM</h4>
+        <ul>
+          <li><a href="/">Tüm Bonuslar</a></li>
+          <li><a href="/sayfa/sss">Sık Sorulan Sorular</a></li>
+          <li><a href="/sayfa/hakkimizda">Hakkımızda</a></li>
+          <li><a href="/sayfa/blog">Blog</a></li>
+          <li><a href="/sayfa/gizlilik">Gizlilik Politikası</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>BONUS TÜRLERİ</h4>
+        <ul>
+          <li><a href="/?bonus=cevrimsiz">🎁 Çevrimsiz Bonus</a></li>
+          <li><a href="/?bonus=freespin">🎰 Freespin</a></li>
+          <li><a href="/?bonus=kayip">💸 Kayıp Bonusu</a></li>
+          <li><a href="/sayfa/cevrimsiz-deneme-bonusu">→ Tüm Rehberler</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="kardes">
+      <span>Kardeş Siteler:</span>
+      <a href="https://www.bedavaspin.com" target="_blank" rel="noopener">🎡 Bedava Spin</a>
+      <a href="https://denemebonusunuz.xyz" target="_blank" rel="noopener">🏆 DenemeBonusunuz</a>
+    </div>
+    <div class="alt-cizgi">
+      <p>{{ cfg.footer_metin }}</p>
+      <p>{{ cfg.footer_alt }}</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TELEGRAM BUTONU -->
+<a href="{{ cfg.telegram_link }}" class="tg-yuzen" target="_blank" rel="noopener" aria-label="Telegram kanalımız">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>
+</a>
+
+<!-- GÜNCEL FIRSATLAR PENCERESİ (VIP ve ortak siteler) -->
+{% set firsatlar = (vip_sites + (diger_sites|rejectattr('kategori', 'equalto', 'liste')|list))[:12] %}
+{% if cfg.popup_aktif == '1' and firsatlar %}
+<div class="firsat-ov" id="firsat" hidden>
+  <div class="firsat-kutu" role="dialog" aria-modal="true" aria-labelledby="firsat-baslik">
+    <button class="firsat-kapat" aria-label="Kapat" onclick="firsatKapat()">✕</button>
+    <span class="firsat-hap">GÜNCEL FIRSATLAR</span>
+    <h2 id="firsat-baslik">En Çok Bonus Veren Siteler</h2>
+    <div class="firsat-liste">
+      {% for site in firsatlar %}
+      <div class="firsat-satir">
+        {{ logo(site) }}
+        <div class="bilgi"><b>{{ site.name }}{% if site.kategori == 'vip' %} ★{% endif %}</b><small>{{ site.bonus_text }}</small></div>
+        <a href="{{ git_linki(site) }}?k=popup" class="firsat-al" target="_blank" rel="nofollow noopener sponsored">AL</a>
+      </div>
+      {% endfor %}
+    </div>
   </div>
 </div>
-
-<div class="page">
-
-  <div class="page-header">
-    <div class="logo-text">DenemeBonusunuz</div>
-    <div class="tagline">🎰 Demo Slot • Ücretsiz • Bonus Kazan</div>
-  </div>
-
-  <div class="layout">
-
-  <!-- LEFT: PAY TABLE -->
-  <div class="side-panel">
-    <div class="panel-title">📋 Ödeme Tablosu</div>
-    <div class="pay-row jackpot">
-      <span class="pay-syms"><span class="pay-sym-7">7 7 7 7 7</span></span>
-      <span class="pay-mult">×100</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms"><span class="pay-sym-text">BAR BAR BAR</span></span>
-      <span class="pay-mult">×30</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">⭐⭐⭐</span>
-      <span class="pay-mult">×20</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🔔🔔🔔</span>
-      <span class="pay-mult">×15</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🍇🍇🍇</span>
-      <span class="pay-mult">×10</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🍑🍑🍑</span>
-      <span class="pay-mult">×8</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🍊🍊🍊</span>
-      <span class="pay-mult">×5</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🍋🍋🍋</span>
-      <span class="pay-mult">×3</span>
-    </div>
-    <div class="pay-row">
-      <span class="pay-syms">🍒🍒🍒</span>
-      <span class="pay-mult">×2</span>
-    </div>
-    <div class="panel-note">* 3 eşleşme soldan başlar<br>* Orta satır aktif kazanç hattı</div>
-    <div class="winlines-box">
-      <div class="panel-title" style="margin-bottom:8px">🎯 Kazanç Hatları</div>
-      <div class="winline-row"><span class="wl-num" style="background:#c8a020;color:#000">1</span>Orta satır (Ana hat)</div>
-      <div class="winline-row"><span class="wl-num" style="background:#3b82f6;color:#fff">2</span>Üst satır</div>
-      <div class="winline-row"><span class="wl-num" style="background:#22c55e;color:#000">3</span>Alt satır</div>
-      <div class="winline-row"><span class="wl-num" style="background:#a855f7;color:#fff">4</span>Çapraz ↘</div>
-      <div class="winline-row"><span class="wl-num" style="background:#ef4444;color:#fff">5</span>Çapraz ↗</div>
-    </div>
-  </div>
-
-  <!-- CENTER: MACHINE -->
-  <div class="machine-col">
-  <div class="machine">
-
-    <div class="machine-crown">
-      <span class="crown-gem">✦ ✦</span>
-      <span class="crown-title">LUCKY FRUITS</span>
-      <span class="crown-gem">✦ ✦</span>
-    </div>
-
-    <div class="jackpot-bar">
-      <div class="jp-card jp-grand">
-        <span class="jp-label">GRAND</span>
-        <span class="jp-amount" id="grandAmt">527 380</span>
-      </div>
-      <div class="jp-card jp-major">
-        <span class="jp-label">MAJOR</span>
-        <span class="jp-amount" id="majorAmt">69 929</span>
-      </div>
-      <div class="jp-card jp-minor">
-        <span class="jp-label">MINOR</span>
-        <span class="jp-amount">1 000</span>
-      </div>
-      <div class="jp-card jp-mini">
-        <span class="jp-label">MINI</span>
-        <span class="jp-amount">200</span>
-      </div>
-    </div>
-
-    <div class="reels-outer" id="reelsOuter">
-      <div class="reels" id="reelContainer"></div>
-    </div>
-
-    <div class="win-msg hint" id="winMsg">🍀 Çevir ve 3 eşit sembol bul — bonus kazan!</div>
-
-    <div class="controls">
-      <div class="stats-row">
-        <div class="stat-block">
-          <span class="stat-lbl">BAKİYE</span>
-          <span class="stat-val" id="balDisplay">10 000</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat-block">
-          <span class="stat-lbl">BAHİS</span>
-          <span class="stat-val" id="betDisplay">50</span>
-        </div>
-        <div class="stat-sep"></div>
-        <div class="stat-block">
-          <span class="stat-lbl">KAZANÇ</span>
-          <span class="stat-val win-val" id="winDisplay">0</span>
-        </div>
-      </div>
-
-      <div class="bet-row">
-        <span class="bet-label">BAHİS:</span>
-        <div class="bet-buttons" id="betBtns">
-          <button class="bet-btn" onclick="setBet(10)">10</button>
-          <button class="bet-btn" onclick="setBet(20)">20</button>
-          <button class="bet-btn" onclick="setBet(30)">30</button>
-          <button class="bet-btn active" onclick="setBet(50)">50</button>
-          <button class="bet-btn" onclick="setBet(100)">100</button>
-        </div>
-      </div>
-
-      <div class="spin-row">
-        <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">OTOMAT<br>İK<br>KAPAL</button>
-        <button class="spin-btn" id="spinBtn" onclick="spin()">↻</button>
-        <button class="auto-btn" onclick="doMaxBet()">MAKS<br>BAHİS</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer" style="margin-top:10px">
-    Ücretsiz demo slot · Gerçek para içermez<br>
-    Bonus için → <a href="https://www.denemebonuscuyuz.com">denemebonuscuyuz.com</a><br>
-    <a href="/bonanza" style="display:inline-block;margin-top:8px;padding:8px 20px;background:linear-gradient(90deg,#e91e63,#9c27b0);border-radius:20px;color:#fff;font-weight:800;font-size:12px;letter-spacing:1px;text-decoration:none">🍬 Sweet Bonanza Modunu Dene →</a><br><br>
-    18+ Sorumlu oynayın · Kumar bağımlılığı: 182
-  </div>
-  </div>
-
-  <!-- RIGHT: WINNERS -->
-  <div class="side-panel">
-    <div class="panel-title"><span class="live-dot"></span>CANLI KAZANANLAR</div>
-    <div class="winners-list" id="winnersList"></div>
-    <div class="bonus-card" style="margin-top:12px">
-      <div class="bonus-card-title">🎁 GERÇEK BONUS AL</div>
-      <div class="bonus-card-text">denemebonuscuyuz.com'da gerçek para bonus al. Yatırım şartsız!</div>
-      <a href="/slot-git" class="bonus-card-btn">💰 GERÇEK KAZANÇLAR İÇİN TIKLA !</a>
-    </div>
-    <div class="bonus-card" style="margin-top:8px;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.04)">
-      <div class="bonus-card-title" style="color:#22c55e">⚡ GÜNÜN BONUSU</div>
-      <div class="bonus-card-text"><strong style="color:#f0e8d0">500 TL</strong> çevrimsiz deneme bonusu<br>Yalnızca <strong style="color:#ffd700">bugün</strong> geçerli!</div>
-      <a href="/slot-git" class="bonus-card-btn" style="background:linear-gradient(180deg,#4ade80,#22c55e,#15803d);color:#000">⚡ BONUSU KAPAT →</a>
-    </div>
-  </div>
-
-  </div>
-</div>
+{% endif %}
 
 <script>
-/* ── SPARKLE BG ── */
+/* ── Haftanın teklifi geri sayımı (8 saatlik döngü) ── */
 (function(){
-  const c=document.getElementById('sparkleCanvas');
-  if(!c)return;
-  const ctx=c.getContext('2d');
-  let w,h,pts=[];
-  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
-  window.addEventListener('resize',resize);resize();
-  function mk(){return{x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,a:Math.random(),da:(Math.random()*.008+.003)*(Math.random()>.5?1:-1),dy:-(Math.random()*.25+.04),col:Math.random()>.65?'#ffd700':'rgba(190,130,255,.9)'}}
-  for(let i=0;i<80;i++){const p=mk();p.y=Math.random()*h;pts.push(p)}
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    pts.forEach((p,i)=>{
-      p.a+=p.da;if(p.a>1){p.a=1;p.da=-p.da}if(p.a<0){p.a=0;p.da=-p.da}
-      p.y+=p.dy;if(p.y<-5){pts[i]=mk();pts[i].y=h+5}
-      ctx.globalAlpha=p.a*.75;ctx.fillStyle=p.col;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  var s=document.getElementById('gs-s'); if(!s) return;
+  var d=document.getElementById('gs-d'), sn=document.getElementById('gs-sn');
+  function ik(n){return (n<10?'0':'')+n;}
+  function tik(){
+    var simdi=new Date(), gecen=(simdi.getHours()*3600+simdi.getMinutes()*60+simdi.getSeconds())%28800;
+    var kalan=28800-gecen;
+    s.textContent=ik(Math.floor(kalan/3600));
+    d.textContent=ik(Math.floor(kalan%3600/60));
+    sn.textContent=ik(kalan%60);
+  }
+  tik(); setInterval(tik,1000);
+})();
+
+/* ── Fırsatlar penceresi: oturumda bir kez ── */
+function firsatKapat(){var p=document.getElementById('firsat');if(p)p.hidden=true}
+(function(){
+  var p=document.getElementById('firsat');
+  if(!p)return;
+  p.addEventListener('click',function(e){if(e.target===p)firsatKapat()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')firsatKapat()});
+  var goruldu=false;
+  try{goruldu=sessionStorage.getItem('firsat_goruldu')==='1'}catch(e){}
+  if(!goruldu){
+    setTimeout(function(){p.hidden=false;try{sessionStorage.setItem('firsat_goruldu','1')}catch(e){}},1200);
+  }
+})();
+
+/* ── Arama ve ?bonus= filtresi ── */
+(function(){
+  var kartlar=[].slice.call(document.querySelectorAll('#kartlar .kart'));
+  var bos=document.getElementById('bos'),arama=document.getElementById('arama'),bilgi=document.getElementById('filtre-bilgi');
+  var TURLER={cevrimsiz:['çevrimsiz','cevrimsiz'],freespin:['freespin','free spin','spin'],kayip:['kayıp','kayip','iade','cashback']};
+  var ADLAR={cevrimsiz:'Çevrimsiz bonus',freespin:'Freespin',kayip:'Kayıp bonusu'};
+  var tur=null;
+  try{tur=new URLSearchParams(location.search).get('bonus')}catch(e){}
+  if(!TURLER[tur])tur=null;
+  function uygula(){
+    var q=(arama.value||'').toLocaleLowerCase('tr');var n=0;
+    kartlar.forEach(function(k){
+      var ok=(!q||k.dataset.ad.indexOf(q)>-1)&&(!tur||TURLER[tur].some(function(t){return k.dataset.bonus.indexOf(t)>-1}));
+      k.style.display=ok?'':'none';if(ok)n++;
     });
-    ctx.globalAlpha=1;requestAnimationFrame(draw);
+    bos.style.display=n?'none':'block';
   }
-  draw();
+  if(tur){bilgi.style.display='block';bilgi.innerHTML=ADLAR[tur]+' veren siteler gösteriliyor · <a href="/">Tümünü göster</a>'}
+  arama.addEventListener('input',uygula);
+  uygula();
 })();
 
-/* ── SYMBOLS ── */
-const SYMS=[
-  {id:'cherry',type:'emoji',val:'🍒',w:6},
-  {id:'lemon', type:'emoji',val:'🍋',w:6},
-  {id:'orange',type:'emoji',val:'🍊',w:5},
-  {id:'grape', type:'emoji',val:'🍇',w:5},
-  {id:'plum',  type:'emoji',val:'🍑',w:4},
-  {id:'bell',  type:'emoji',val:'🔔',w:3},
-  {id:'star',  type:'emoji',val:'⭐',w:3},
-  {id:'bar',   type:'bar',  val:'BAR',w:2},
-  {id:'seven', type:'seven',val:'7', w:1},
-];
-const REELS=5,ROWS=3,CELL_H=80;
+/* ── Popüler slot oyunları ── */
+(function(){
+  const P='/game-img/';
+  const OYUNLAR=[
+    {ad:'Sweet Bonanza 2500',      provider:'Pragmatic Play',badge:'hot',    emoji:'🍬',link:'/oyun/sweet-bonanza-2500',        img:P+'6bfd9da72ea14d44ce27fb1388df5389_casinoGameIcon3.svg'},
+    {ad:'Sugar Rush 1000',         provider:'Pragmatic Play',badge:'hot',    emoji:'🍭',link:'/oyun/sugar-rush-1000',           img:P+'bc2306bfb709ad3bfac77e1e5bed1f28_casinoGameIcon3.gif'},
+    {ad:'Fortune Empire',          provider:'Pragmatic Play',badge:'popular',emoji:'👑',link:'/oyun/fortune-empire',            img:P+'4b724d5fde24324fd5118df83424ff11_casinoGameIcon3.webp'},
+    {ad:'Fury of Anubis',          provider:'Pragmatic Play',badge:'new',    emoji:'🐺',link:'/oyun/fury-of-anubis',           img:P+'8559c0220860fbba45b0aa6af39ac309_casinoGameIcon3.svg'},
+    {ad:'Bon Bon',                 provider:'Pragmatic Play',badge:'',       emoji:'🍬',link:'/oyun/bon-bon',                  img:P+'2619eca85f5c7b3767927ee270df3070_casinoGameIcon3.webp'},
+    {ad:'Vadinin Kurtları',        provider:'Pragmatic Play',badge:'',       emoji:'🐺',link:'/oyun/vadinin-kurtlari',         img:P+'21158a030fc3e4da7666d7fd0bc9a263_casinoGameIcon3.webp'},
+    {ad:'Rede Juu',                provider:'Pragmatic Play',badge:'',       emoji:'🎯',link:'/oyun/rede-juu',                 img:P+'50fa5e7a714be96374f04dd29592b044_casinoGameIcon3.webp'},
+    {ad:'Money Tree',              provider:'Pragmatic Play',badge:'popular',emoji:'🌳',link:'/oyun/money-tree',               img:P+'9731749f5d55f877834b7ee8a1fb368d_casinoGameIcon3.gif'},
+    {ad:'40 Money Tree Lucky Coin',provider:'Pragmatic Play',badge:'',       emoji:'🪙',link:'/oyun/40-money-tree-lucky-coin', img:P+'3fa60be6da1d561b63124fe242686a39_casinoGameIcon3.gif'},
+    {ad:'Ronaldinho Da Sorte',     provider:'Pragmatic Play',badge:'new',    emoji:'⚽',link:'/oyun/ronaldinho-da-sorte',      img:P+'e22dcadb785bb070fb7cc64ec0ce6cc6_casinoGameIcon3.gif'},
+    {ad:'Black Lounge Bell Link',  provider:'EGT',           badge:'',       emoji:'🔔',link:'/oyun/black-lounge-bell-link',   img:P+'8a8027082fc25f39425ce527fd016436_casinoGameIcon3.gif'},
+    {ad:'40 Burning Hot Bell Link',provider:'EGT',           badge:'',       emoji:'🔥',link:'/oyun/40-burning-hot-bell-link', img:P+'0bbf60f55f6886709fbf189805c10b28_casinoGameIcon3.gif'},
+  ];
+  const SAYFA_BOYUTU = 8;
+  let gosterilen = SAYFA_BOYUTU;
+  const grid = document.getElementById('oyun-grid');
+  const btnDaha = document.getElementById('oyun-daha-fazla');
+  function buildCard(o){
+    const bh = o.badge ? `<span class="oyun-badge badge-${o.badge}">${o.badge==='hot'?'🔥 HOT':o.badge==='new'?'✨ NEW':'⭐ TOP'}</span>` : '';
+    const ov = `<div class="oyun-overlay"><a href="${o.link}" class="oyun-overlay-btn">🎰 Oyna &amp; Kazan</a></div>`;
+    const mt = `<div class="oyun-meta"><div class="oyun-meta-name">${o.ad}</div><div class="oyun-meta-provider">${o.provider}</div></div>`;
+    const div = document.createElement('div');
+    div.className = 'oyun-card';
+    const img = new Image();
+    img.onload = () => { div.innerHTML = `${bh}<img src="${o.img}" alt="${o.ad}" loading="lazy">${ov}${mt}`; };
+    img.onerror = () => { div.innerHTML = `${bh}<div class="oyun-card-placeholder">${o.emoji}</div>${ov}${mt}`; };
+    img.src = o.img;
+    return div;
+  }
+  function renderOyunlar(){
+    grid.innerHTML = '';
+    OYUNLAR.slice(0, gosterilen).forEach(o => grid.appendChild(buildCard(o)));
+    btnDaha.style.display = gosterilen >= OYUNLAR.length ? 'none' : 'block';
+  }
+  window.oyunDahaFazla = function(){
+    gosterilen = Math.min(gosterilen + SAYFA_BOYUTU, OYUNLAR.length);
+    renderOyunlar();
+  };
+  renderOyunlar();
+})();
 
-let balance=10000,bet=50,lastWin=0,spinCount=0,isSpinning=false,currentGrid=[];
-let grandVal=527380,majorVal=69929;
-
-setInterval(()=>{
-  grandVal+=Math.floor(Math.random()*40+10);
-  majorVal+=Math.floor(Math.random()*15+3);
-  document.getElementById('grandAmt').textContent=fmtNum(grandVal);
-  document.getElementById('majorAmt').textContent=fmtNum(majorVal);
-},1200);
-
-function fmtNum(n){return n.toLocaleString('tr-TR').replace(',','').replace('.','')}
-function weightedRandom(){
-  const tot=SYMS.reduce((s,x)=>s+x.w,0);let r=Math.random()*tot;
-  for(const s of SYMS){r-=s.w;if(r<=0)return s}return SYMS[0];
-}
-function randExcept(ex){let s;do{s=weightedRandom()}while(s.id===ex.id);return s}
-
-function buildReels(){
-  const con=document.getElementById('reelContainer');con.innerHTML='';
-  for(let c=0;c<REELS;c++){
-    const reel=document.createElement('div');reel.className='reel';reel.id='reel'+c;
-    for(let r=0;r<ROWS;r++){
-      const cell=document.createElement('div');
-      cell.className='sym-cell '+(r===0?'top':r===1?'mid':'bot');
-      cell.id=`cell-${c}-${r}`;reel.appendChild(cell);
+/* ── Kaynak takibi: ?k= parametresini tüm site linklerine aktar ── */
+(function(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var k = params.get('k');
+    if (!k) k = sessionStorage.getItem('trafik_kaynagi');
+    if (k) {
+      sessionStorage.setItem('trafik_kaynagi', k);
+      document.querySelectorAll('a[href^="/git/"], a[href^="/go/"], a[href^="/r/"]').forEach(function(a){
+        var href = a.getAttribute('href');
+        if (href && !/[?&]k=/.test(href)) {
+          a.setAttribute('href', href + (href.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(k));
+        }
+      });
     }
-    con.appendChild(reel);
-  }
-}
-
-function renderCell(c,r,sym){
-  const cell=document.getElementById(`cell-${c}-${r}`);if(!cell)return;
-  cell.innerHTML='';
-  if(sym.type==='bar')cell.innerHTML=`<span class="bar-label">BAR</span>`;
-  else if(sym.type==='seven')cell.innerHTML=`<span class="seven-label">7</span>`;
-  else cell.innerHTML=`<span class="sym-emoji">${sym.val}</span>`;
-}
-
-function initGrid(){
-  currentGrid=[];
-  for(let c=0;c<REELS;c++){
-    const col=[];
-    for(let r=0;r<ROWS;r++)col.push(weightedRandom());
-    currentGrid.push(col);
-    for(let r=0;r<ROWS;r++)renderCell(c,r,col[r]);
-  }
-}
-
-function clearHighlights(){
-  document.querySelectorAll('.sym-cell').forEach(c=>c.classList.remove('win-cell'));
-  document.getElementById('reelsOuter').classList.remove('win-glow');
-}
-function highlightMiddle(){for(let c=0;c<REELS;c++)document.getElementById(`cell-${c}-1`).classList.add('win-cell');document.getElementById('reelsOuter').classList.add('win-glow')}
-function highlightFirst3(){for(let c=0;c<3;c++)document.getElementById(`cell-${c}-1`).classList.add('win-cell');document.getElementById('reelsOuter').classList.add('win-glow')}
-
-function determineGrid(n){
-  const g=Array.from({length:REELS},()=>Array(ROWS).fill(null));
-  if(n===1){const s=weightedRandom();g[0][1]=s;g[1][1]=s;g[2][1]=randExcept(s);g[3][1]=randExcept(s);g[4][1]=randExcept(s)}
-  else if(n===2){const s=SYMS[Math.floor(Math.random()*5)];g[0][1]=s;g[1][1]=s;g[2][1]=s;g[3][1]=randExcept(s);g[4][1]=randExcept(s)}
-  else{const s=SYMS.find(x=>x.id==='seven');for(let c=0;c<REELS;c++)g[c][1]=s}
-  for(let c=0;c<REELS;c++){g[c][0]=weightedRandom();g[c][2]=weightedRandom()}
-  return g;
-}
-
-function animateReel(col,dur,finalCol,cb){
-  const el=document.getElementById('reel'+col);el.classList.add('spinning');
-  const iv=setInterval(()=>{for(let r=0;r<ROWS;r++)renderCell(col,r,weightedRandom())},75);
-  setTimeout(()=>{
-    clearInterval(iv);el.classList.remove('spinning');
-    for(let r=0;r<ROWS;r++)renderCell(col,r,finalCol[r]);
-    el.classList.add('stopping');setTimeout(()=>el.classList.remove('stopping'),280);
-    if(cb)cb();
-  },dur);
-}
-
-function spin(){
-  if(isSpinning)return;
-  if(balance<bet){setWinMsg('❌ Yetersiz bakiye!','miss');return}
-  isSpinning=true;clearHighlights();balance-=bet;spinCount++;lastWin=0;updateDisplay();setWinMsg('🎰 Çekiliyor...','');
-  const btn=document.getElementById('spinBtn');
-  btn.disabled=true;btn.classList.add('spinning-state');btn.textContent='⌛';
-  setBetBtnsEnabled(false);
-  const ng=determineGrid(spinCount);
-  const stops=[600,800,1000,1200,1400];
-  for(let c=0;c<REELS;c++)animateReel(c,stops[c],ng[c],null);
-  setTimeout(()=>{
-    currentGrid=ng;handleResult(spinCount);
-    isSpinning=false;btn.disabled=false;btn.classList.remove('spinning-state');btn.textContent='↻';
-    setBetBtnsEnabled(true);
-  },stops[REELS-1]+350);
-}
-
-function handleResult(n){
-  if(n===1){setWinMsg('😅 Neredeyse! Tekrar dene...','miss')}
-  else if(n===2){
-    const w=bet*5;balance+=w;lastWin=w;updateDisplay();highlightFirst3();
-    setWinMsg(`🎉 +${fmtNum(w)} TL — Harika! Bir daha çevir!`,'small');
-  }else{
-    const w=bet*100;balance+=w;lastWin=w;updateDisplay();highlightMiddle();
-    setWinMsg(`🏆 BÜYÜK KAZANÇ! +${fmtNum(w)} TL`,'big');
-    setTimeout(()=>{
-      document.getElementById('bigWinAmount').textContent=`+${fmtNum(w)} TL`;
-      launchConfetti();
-      document.getElementById('bigWinOverlay').classList.add('show');
-      startCountdown();
-    },1200);
-  }
-}
-
-function updateDisplay(){
-  document.getElementById('balDisplay').textContent=fmtNum(balance);
-  document.getElementById('betDisplay').textContent=fmtNum(bet);
-  document.getElementById('winDisplay').textContent=lastWin>0?'+'+fmtNum(lastWin):'0';
-}
-function setWinMsg(t,cls){const e=document.getElementById('winMsg');e.textContent=t;e.className='win-msg '+(cls||'')}
-function setBet(v){bet=v;document.querySelectorAll('.bet-btn').forEach(b=>b.classList.toggle('active',parseInt(b.textContent)===v));updateDisplay()}
-function doMaxBet(){[10,20,30,50,100].reverse().find(v=>{if(v<=balance){setBet(v);return true}})}
-function setBetBtnsEnabled(ok){document.querySelectorAll('.bet-btn').forEach(b=>b.disabled=!ok)}
-
-let autoOn=false,autoTimer=null;
-function toggleAuto(){
-  autoOn=!autoOn;const btn=document.getElementById('autoBtn');
-  if(autoOn){btn.innerHTML='OTOMAT<br>İK<br>AÇIK';btn.style.color='#ffd700';btn.style.borderColor='#d4af37';autoTimer=setInterval(()=>{if(!isSpinning&&spinCount<3)spin();else if(spinCount>=3)toggleAuto()},2200)}
-  else{btn.innerHTML='OTOMAT<br>İK<br>KAPAL';btn.style.color='';btn.style.borderColor='';clearInterval(autoTimer)}
-}
-
-function startCountdown(){
-  let s=5;const el=document.getElementById('countdown');
-  const iv=setInterval(()=>{s--;el.textContent=s;if(s<=0){clearInterval(iv);window.location.href='/slot-git'}},1000);
-}
-
-function launchConfetti(){
-  const cols=['#ffd700','#f97316','#ef4444','#22c55e','#3b82f6','#a855f7','#fff'];
-  for(let i=0;i<120;i++)setTimeout(()=>{
-    const p=document.createElement('div');p.className='conf';
-    p.style.left=Math.random()*100+'vw';p.style.background=cols[Math.floor(Math.random()*cols.length)];
-    p.style.width=(Math.random()*9+5)+'px';p.style.height=(Math.random()*9+5)+'px';
-    p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.animationDuration=(Math.random()*2.5+1.5)+'s';
-    document.body.appendChild(p);setTimeout(()=>p.remove(),4000);
-  },i*20);
-}
-
-/* ── CANLI KAZANANLAR ── */
-const FNAMES=['Mehmet A.','Selin K.','Burak T.','Ayşe Y.','Kemal D.','Zeynep Ö.','Hakan S.','Fatma B.','Emre C.','Gül N.','Serkan M.','Dilek A.','Berk Ü.','Esra T.','Okan R.','Merve K.','Tarık H.','Şule Y.','Can E.','Aslı B.'];
-const WSYMS=[{sym:'🍒',name:'Kiraz',mult:2},{sym:'🍋',name:'Limon',mult:3},{sym:'🍊',name:'Portakal',mult:5},{sym:'🍇',name:'Üzüm',mult:10},{sym:'⭐',name:'Yıldız',mult:20},{sym:'🔔',name:'Çan',mult:15},{sym:'BAR',name:'Bar',mult:30},{sym:'7',name:'Yedi',mult:100}];
-const BETS=[10,20,30,50,100];
-
-function avatarHtml(sym){
-  if(sym==='BAR')return`<span style="font-size:7px;font-weight:900;color:#ffd700;font-family:'Bebas Neue',sans-serif;letter-spacing:1px">BAR</span>`;
-  if(sym==='7')return`<span style="font-size:14px;font-weight:900;color:#ff3300">7</span>`;
-  return sym;
-}
-function addWinner(){
-  const list=document.getElementById('winnersList');if(!list)return;
-  const nm=FNAMES[Math.floor(Math.random()*FNAMES.length)];
-  const ws=WSYMS[Math.floor(Math.random()*WSYMS.length)];
-  const b=BETS[Math.floor(Math.random()*BETS.length)];
-  const amt=b*ws.mult;const ago=Math.floor(Math.random()*55+5)+'s önce';
-  const el=document.createElement('div');el.className='winner-item new';
-  el.innerHTML=`<div class="w-avatar">${avatarHtml(ws.sym)}</div><div class="w-info"><div class="w-name">${nm}</div><div class="w-sym">${ws.name} · ${ago}</div></div><div class="w-amt">+${amt.toLocaleString('tr-TR')} TL</div>`;
-  list.insertBefore(el,list.firstChild);setTimeout(()=>el.classList.remove('new'),500);
-  while(list.children.length>8)list.removeChild(list.lastChild);
-}
-
-const SEED=[{n:'Selin K.',ws:WSYMS[7],b:50},{n:'Mehmet A.',ws:WSYMS[5],b:100},{n:'Burak T.',ws:WSYMS[4],b:30},{n:'Ayşe Y.',ws:WSYMS[6],b:50},{n:'Emre C.',ws:WSYMS[2],b:20},{n:'Zeynep Ö.',ws:WSYMS[3],b:100}];
-(function seedWinners(){
-  const list=document.getElementById('winnersList');if(!list)return;
-  SEED.forEach((d,i)=>{
-    const el=document.createElement('div');el.className='winner-item';
-    el.innerHTML=`<div class="w-avatar">${avatarHtml(d.ws.sym)}</div><div class="w-info"><div class="w-name">${d.n}</div><div class="w-sym">${d.ws.name} · ${(i*2+1)}dk önce</div></div><div class="w-amt">+${(d.b*d.ws.mult).toLocaleString('tr-TR')} TL</div>`;
-    list.appendChild(el);
-  });
+  } catch(e){}
 })();
-setInterval(addWinner,Math.random()*6000+8000);
-setInterval(addWinner,Math.random()*6000+12000);
-
-buildReels();initGrid();updateDisplay();
 </script>
+
 </body>
 </html>

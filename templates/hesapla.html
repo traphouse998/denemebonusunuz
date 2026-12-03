@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çevrim Şartı Hesaplayıcısı — {{ cfg.site_adi }}</title>
+<meta name="description" content="Deneme bonusu çevrim şartını anında hesapla. Bonus miktarı ve çevrim katını gir, ne kadar bahis yapman gerektiğini öğren.">
+<link rel="canonical" href="https://denemebonusunuz.xyz/hesapla">
+<link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+:root{--clr-p:#00c9a7;--clr-bg:#0a0f1e;--clr-card:#0d1320;--clr-border:#1a2340;--clr-text:#e0e0e0}
+body{background:var(--clr-bg);color:var(--clr-text);font-family:'Segoe UI',sans-serif;min-height:100vh}
+
+.page-wrap{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+
+.breadcrumb{font-size:13px;color:#555;margin-bottom:24px}
+.breadcrumb a{color:#00c9a7;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+
+.calc-card{background:var(--clr-card);border:1px solid var(--clr-border);border-radius:20px;padding:36px;margin-bottom:28px}
+.calc-card h1{font-size:24px;color:#fff;margin-bottom:8px}
+.calc-card .sub{font-size:14px;color:#888;margin-bottom:32px;line-height:1.6}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}}
+.form-group label{display:block;font-size:12px;font-weight:700;color:#666;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase}
+.form-group input,.form-group select{width:100%;padding:12px 14px;background:#070c1a;border:1px solid var(--clr-border);border-radius:10px;color:#fff;font-size:15px;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--clr-p)}
+.form-group .hint{font-size:11px;color:#444;margin-top:4px}
+
+.btn-calc{width:100%;padding:15px;background:var(--clr-p);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:filter .2s;letter-spacing:.3px}
+.btn-calc:hover{filter:brightness(.88)}
+
+.result-card{background:linear-gradient(135deg,#0a1e30,#091830);border:2px solid var(--clr-p);border-radius:20px;padding:32px;margin-bottom:28px;display:none}
+.result-card.show{display:block}
+.result-card h2{font-size:15px;color:#00c9a7;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase}
+
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:480px){.result-grid{grid-template-columns:1fr}}
+.result-item{background:#070c1a;border:1px solid #1a3560;border-radius:12px;padding:18px;text-align:center}
+.result-item .val{font-size:28px;font-weight:700;color:#00c9a7;margin-bottom:4px}
+.result-item .val.warn{color:#ffd700}
+.result-item .val.danger{color:#f85149}
+.result-item .lbl{font-size:12px;color:#666}
+
+.progress-wrap{background:#070c1a;border-radius:20px;height:10px;margin:16px 0 8px;overflow:hidden}
+.progress-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,#00c9a7,#0096a7);transition:width .8s ease}
+.progress-lbl{display:flex;justify-content:space-between;font-size:12px;color:#555}
+
+.insight-list{list-style:none;padding:0;margin:0}
+.insight-list li{padding:10px 0;border-bottom:1px solid #1a2340;font-size:13px;color:#aaa;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.insight-list li:last-child{border-bottom:none}
+.insight-list li .icon{flex-shrink:0;font-size:15px}
+
+.tips-card{background:var(--clr-card);border:1px solid var(--clr-border);border-radius:20px;padding:28px}
+.tips-card h3{font-size:16px;color:#fff;margin-bottom:16px}
+.tip-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1a2340;font-size:13px;color:#aaa;line-height:1.5}
+.tip-item:last-child{border-bottom:none}
+.tip-num{width:24px;height:24px;border-radius:50%;background:var(--clr-p);color:#000;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+.back-btn{display:inline-block;margin-bottom:20px;color:#00c9a7;font-size:14px;text-decoration:none;font-weight:600}
+.back-btn:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;">
+      <img src="/static/images/denemelogo.png" alt="logo" style="height:32px;width:32px;object-fit:contain;">
+      {{ cfg.site_adi }}
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">🏆 Bonuslar</a></li>
+      <li><a href="/hesapla" class="active">🧮 Hesaplayıcı</a></li>
+      <li><a href="/sayfa/cevrimsiz-deneme-bonusu">Çevrimsiz</a></li>
+      <li><a href="/sayfa/sss">SSS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">Ana Sayfa</a> › Çevrim Şartı Hesaplayıcısı
+  </div>
+
+  <div class="calc-card">
+    <h1>🧮 Çevrim Şartı Hesaplayıcısı</h1>
+    <p class="sub">Bonus miktarı, çevrim katını ve yatırım tutarını gir — kaç TL bahis yapman gerektiğini, ne kadar sürede bitirebileceğini anında hesapla.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Bonus Miktarı (₺)</label>
+        <input type="number" id="bonusAmount" placeholder="Örn: 500" min="0" value="">
+        <div class="hint">Aldığın toplam bonus tutarı</div>
+      </div>
+      <div class="form-group">
+        <label>Yatırım Tutarı (₺)</label>
+        <input type="number" id="depositAmount" placeholder="Örn: 500" min="0" value="">
+        <div class="hint">Yaptığın yatırım (bonus + deposit çevrim varsa)</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Çevrim Şartı (x)</label>
+        <input type="number" id="wagerReq" placeholder="Örn: 10" min="1" max="100" value="">
+        <div class="hint">Site bonusun yanında yazar. Genellikle 5x–30x arası</div>
+      </div>
+      <div class="form-group">
+        <label>Çevrim Hesabı</label>
+        <select id="wagerMode">
+          <option value="bonus">Sadece bonus üzerinden</option>
+          <option value="bonus_deposit">Bonus + Yatırım üzerinden</option>
+        </select>
+        <div class="hint">Sitenin şartlarına göre seç</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ortalama Bahis / Spin (₺)</label>
+        <input type="number" id="betPerSpin" placeholder="Örn: 2" min="0.1" step="0.5" value="">
+        <div class="hint">Her tur ortalama ne kadar bahis yapıyorsun?</div>
+      </div>
+      <div class="form-group">
+        <label>Bonus Türü</label>
+        <select id="bonusType">
+          <option value="normal">Normal (çevrimli)</option>
+          <option value="cevrimsiz">Çevrimsiz bonus</option>
+          <option value="freespin">Freespin</option>
+        </select>
+        <div class="hint">Çevrimsizde bahis şartı yok</div>
+      </div>
+    </div>
+
+    <button class="btn-calc" onclick="calculate()">🧮 Hesapla</button>
+  </div>
+
+  <!-- SONUÇ -->
+  <div class="result-card" id="resultCard">
+    <h2>📊 Hesaplama Sonucu</h2>
+    <div class="result-grid" id="resultGrid"></div>
+    <div id="progressSection"></div>
+    <ul class="insight-list" id="insightList"></ul>
+  </div>
+
+  <!-- İPUÇLARI -->
+  <div class="tips-card">
+    <h3>💡 Çevrim Şartı Hakkında Bilmen Gerekenler</h3>
+    <div class="tip-item">
+      <div class="tip-num">1</div>
+      <div><strong style="color:#fff">Düşük çevrim = iyi bonus.</strong> 5x–10x çevrimli bonuslar çekim için makul. 30x üzeri çevrimler çok zorlu, çevirmen neredeyse imkânsız hale gelir.</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">2</div>
+      <div><strong style="color:#fff">Çevrimsiz bonuslarda şart yok.</strong> Direkt bakiyene geçer, serbest çekebilirsin. Listemizde "Çevrimsiz" etiketi olan siteler bu bonusu veriyor.</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">3</div>
+      <div><strong style="color:#fff">Freespin'lerde kazanç çevrime girer.</strong> Spinleri oynarken kazandığın para genellikle yine çevrim şartına tabidir. Sitenin şartlarını oku.</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">4</div>
+      <div><strong style="color:#fff">Slot katkı oranı genellikle %100.</strong> Slotlarda bahsinin tamamı çevrime sayılır. Canlı casino oyunlarında bu oran çoğu sitede %10–20 arasındadır.</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">5</div>
+      <div><strong style="color:#fff">Süre sınırını unutma.</strong> Bonusların genellikle 7–30 gün kullanım süresi vardır. Süre dolmadan çevrim şartını tamamlaman gerekir.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#070c1a;border-top:1px solid #1a2340;padding:24px 40px;text-align:center;">
+  <p style="font-size:12px;color:#444;">{{ cfg.footer_alt }} | <a href="/" style="color:#00c9a7;text-decoration:none;">Ana Sayfa</a></p>
+</footer>
+
+<script>
+function calculate() {
+  const bonus     = parseFloat(document.getElementById('bonusAmount').value) || 0;
+  const deposit   = parseFloat(document.getElementById('depositAmount').value) || 0;
+  const wagerX    = parseFloat(document.getElementById('wagerReq').value) || 0;
+  const mode      = document.getElementById('wagerMode').value;
+  const bet       = parseFloat(document.getElementById('betPerSpin').value) || 0;
+  const btype     = document.getElementById('bonusType').value;
+
+  if (bonus <= 0) { alert('Bonus miktarını gir'); return; }
+
+  const resultCard = document.getElementById('resultCard');
+  resultCard.classList.add('show');
+
+  // Çevrimsiz veya freespin'de hesap kolay
+  if (btype === 'cevrimsiz') {
+    document.getElementById('resultGrid').innerHTML = `
+      <div class="result-item"><div class="val yes">✓</div><div class="lbl">Çevrim Şartı</div></div>
+      <div class="result-item"><div class="val" style="color:#00c9a7">${bonus.toLocaleString('tr-TR')} ₺</div><div class="lbl">Doğrudan Çekilebilir</div></div>
+    `;
+    document.getElementById('progressSection').innerHTML = '';
+    document.getElementById('insightList').innerHTML = `
+      <li><span class="icon">✅</span> Çevrimsiz bonuslarda herhangi bir şart yok. ${bonus.toLocaleString('tr-TR')} ₺ direkt çekebilirsin.</li>
+      <li><span class="icon">⚡</span> Bakiye anında hesabına geçer, çekim talebini hemen oluşturabilirsin.</li>
+    `;
+    return;
+  }
+
+  // Çevrim tutarını hesapla
+  let wagerBase = 0;
+  if (mode === 'bonus') {
+    wagerBase = bonus;
+  } else {
+    wagerBase = bonus + deposit;
+  }
+  const totalWager = wagerBase * wagerX;
+
+  // Tahmini spin sayısı ve süre
+  let spins = bet > 0 ? Math.ceil(totalWager / bet) : 0;
+  let minutesAt2 = spins > 0 ? Math.round(spins / 120) : 0; // 2 spin/sn
+  let hoursAt2 = (minutesAt2 / 60).toFixed(1);
+
+  // Zorluk seviyesi
+  let diffClass = 'val';
+  let diffText = 'Makul';
+  if (wagerX <= 10) { diffClass = 'val yes'; diffText = 'Kolay ✓'; }
+  else if (wagerX <= 20) { diffClass = 'val warn'; diffText = 'Orta ⚠'; }
+  else { diffClass = 'val danger'; diffText = 'Zor ✗'; }
+
+  document.getElementById('resultGrid').innerHTML = `
+    <div class="result-item">
+      <div class="val">${totalWager.toLocaleString('tr-TR')} ₺</div>
+      <div class="lbl">Toplam Bahis Yapılacak</div>
+    </div>
+    <div class="result-item">
+      <div class="${diffClass}">${diffText}</div>
+      <div class="lbl">Zorluk Seviyesi (${wagerX}x)</div>
+    </div>
+    ${spins > 0 ? `
+    <div class="result-item">
+      <div class="val warn">${spins.toLocaleString('tr-TR')}</div>
+      <div class="lbl">Tahmini Bahis Sayısı (${bet} ₺/bahis)</div>
+    </div>
+    <div class="result-item">
+      <div class="val warn">${hoursAt2} saat</div>
+      <div class="lbl">Tahmini Süre (orta hız)</div>
+    </div>
+    ` : ''}
+  `;
+
+  // İlerleme çubuğu örneği
+  const pct = Math.min(100, Math.round((bonus / totalWager) * 100));
+  document.getElementById('progressSection').innerHTML = `
+    <div style="margin:20px 0 8px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#555;margin-bottom:6px">
+        <span>Mevcut bakiye: ${bonus.toLocaleString('tr-TR')} ₺</span>
+        <span>Hedef: ${totalWager.toLocaleString('tr-TR')} ₺</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+      <div style="text-align:right;font-size:11px;color:#555;margin-top:4px">%${pct} tamamlandı (başlangıç)</div>
+    </div>
+  `;
+
+  const insights = [];
+  insights.push({ icon: '📊', text: `${wagerX}x çevrim şartıyla <strong style="color:#fff">${totalWager.toLocaleString('tr-TR')} ₺</strong> bahis yapman gerekiyor.` });
+  if (mode === 'bonus_deposit') {
+    insights.push({ icon: '⚠', text: `Bu site <strong>bonus + yatırım</strong> üzerinden çevrim istiyor. Yalnızca bonus üzerinden hesaplasaydın ${(bonus * wagerX).toLocaleString('tr-TR')} ₺ olurdu.` });
+  }
+  if (wagerX > 20) {
+    insights.push({ icon: '❌', text: `${wagerX}x çevrim <strong style="color:#f85149">oldukça yüksek</strong>. Çevrimsiz bonus veren sitelere bakmayı düşün.` });
+  } else if (wagerX <= 10) {
+    insights.push({ icon: '✅', text: `${wagerX}x çevrim <strong style="color:#00c9a7">makul bir oran</strong>. Slotlarda oynuyorsan bu şartı rahatlıkla tamamlayabilirsin.` });
+  }
+  if (spins > 0 && spins > 5000) {
+    insights.push({ icon: '⏰', text: `${spins.toLocaleString('tr-TR')} bahis uzun bir süreç. Bahis başı miktarını artırarak süreci kısaltabilirsin.` });
+  }
+  insights.push({ icon: '💡', text: `Çevrimsiz bonus veren siteler için <a href="/?bonus=cevrimsiz" style="color:#00c9a7">buradaki filtreyi</a> kullanabilirsin.` });
+
+  document.getElementById('insightList').innerHTML = insights.map(i =>
+    `<li><span class="icon">${i.icon}</span><span>${i.text}</span></li>`
+  ).join('');
+
+  resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Enter ile hesapla
+document.addEventListener('keypress', e => { if(e.key === 'Enter') calculate(); });
+</script>
+</body>
+</html>

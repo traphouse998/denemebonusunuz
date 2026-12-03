@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Yöneticisi — Admin</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; }
+.topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+.topbar h1 { font-size:20px; color:#00c9a7; }
+.topbar-links { display:flex; gap:20px; align-items:center; }
+.topbar-links a { color:#00c9a7; text-decoration:none; font-size:14px; }
+.topbar-links a.exit { color:#f85149; font-weight:600; }
+.container { max-width:1200px; margin:0 auto; padding:32px 20px; }
+.flash { background:#0d2a20; border:1px solid #00c9a7; color:#00c9a7; padding:12px 18px; border-radius:8px; margin-bottom:24px; font-size:14px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:32px; }
+@media(max-width:800px){ .grid2{ grid-template-columns:1fr; } }
+.card { background:#0d1320; border:1px solid #1a2340; border-radius:14px; padding:24px; }
+.card h2 { font-size:15px; color:#fff; margin-bottom:18px; padding-bottom:10px; border-bottom:1px solid #1a2340; }
+label { display:block; font-size:12px; color:#888; margin-bottom:5px; margin-top:12px; }
+input[type=text],input[type=url],textarea,select {
+  width:100%; padding:9px 12px; background:#070c1a; border:1px solid #1a2340;
+  border-radius:8px; color:#fff; font-size:13px; outline:none; }
+input:focus,textarea:focus,select:focus { border-color:#00c9a7; }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.checkbox-row { display:flex; align-items:center; gap:10px; margin-top:14px; }
+.checkbox-row input[type=checkbox]{ width:17px;height:17px;accent-color:#00c9a7; }
+.checkbox-row label { margin:0; font-size:13px; color:#ccc; }
+.global-warning { background:#1a0a00; border:1px solid #f85149; border-radius:8px; padding:10px 14px; font-size:12px; color:#f78166; margin-top:10px; }
+.btn { padding:10px 20px; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s; text-decoration:none; display:inline-block; }
+.btn-primary { background:#00c9a7; color:#fff; margin-top:16px; }
+.btn-primary:hover { background:#00a88a; }
+.btn-danger { background:#f85149; color:#fff; }
+.btn-danger:hover { background:#d93025; }
+.btn-warn { background:#c0392b; color:#fff; margin-top:16px; }
+.btn-warn:hover { background:#a93226; }
+.btn-toggle-on  { background:#0a2a15; color:#00c9a7; border:1px solid #00c9a7; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none; }
+.btn-toggle-off { background:#1a1a1a; color:#666; border:1px solid #333; padding:5px 12px; border-radius:6px; font-size:12px; font-weight:600; text-decoration:none; }
+table { width:100%; border-collapse:collapse; }
+th { padding:10px 12px; text-align:left; font-size:11px; font-weight:600; color:#666; letter-spacing:.5px; background:#070c1a; }
+td { padding:10px 12px; border-top:1px solid #1a2340; font-size:13px; vertical-align:middle; }
+tr:hover td { background:#0d1a2e; }
+.badge-global { background:#1a0a00; color:#f85149; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; border:1px solid #f85149; }
+.badge-active { background:#0a2a15; color:#00c9a7; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; }
+.badge-off { background:#1a1a1a; color:#555; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; }
+.url-cell { font-family:monospace; font-size:12px; color:#7db8ff; max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.global-status { background:#1a0a00; border:1px solid #f85149; border-radius:10px; padding:14px 18px; margin-bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.global-status.none { background:#0a1e0a; border-color:#1a4020; }
+.global-status-text { font-size:13px; }
+.global-status-text strong { display:block; color:#fff; font-size:14px; margin-bottom:3px; }
+.chart-wrap { height:180px; position:relative; }
+.copy-btn { background:#0a1a30; border:1px solid #1a3560; color:#7db8ff; padding:3px 8px; border-radius:4px; font-size:11px; cursor:pointer; margin-left:8px; }
+.copy-btn:hover { background:#1a2a50; }
+.toplu-box { background:#0a0a0a; border:1px dashed #f85149; border-radius:10px; padding:16px 20px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🔗 Link Yöneticisi</h1>
+  <div class="topbar-links">
+    <a href="/admin/panel">← Panel</a>
+    <a href="/admin/istatistikler">📊 İstatistikler</a>
+    <a href="/admin/cikis" class="exit">Çıkış →</a>
+  </div>
+</div>
+
+<div class="container">
+
+  {% with msgs = get_flashed_messages() %}
+  {% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}
+  {% endwith %}
+
+  <!-- GLOBAL OVERRIDE DURUMU -->
+  {% if global_override %}
+  <div class="global-status">
+    <div class="global-status-text">
+      <strong>🔴 Global Override AKTİF</strong>
+      Tüm kısa linkler → <span style="color:#f85149;font-family:monospace">{{ global_override.hedef_url[:60] }}...</span>
+      &nbsp;<span style="color:#888;font-size:12px">"{{ global_override.ad }}"</span>
+    </div>
+    <a href="/admin/linkler/toggle/{{ global_override.id }}" class="btn btn-danger" onclick="return confirm('Global override pasife alınacak. Siteler kendi linklerini kullanacak.')">Pasife Al</a>
+  </div>
+  {% else %}
+  <div class="global-status none">
+    <div class="global-status-text">
+      <strong style="color:#4caf50">✅ Normal Mod</strong>
+      <span style="color:#888">Her site kendi affiliate linkine yönlendiriyor. Global override kapalı.</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="grid2">
+
+    <!-- YENİ KURAL EKLE -->
+    <div class="card">
+      <h2>➕ Yeni Link Kuralı</h2>
+      <form method="post" action="/admin/linkler/ekle">
+        <label>Kural Adı *</label>
+        <input type="text" name="ad" placeholder="Örn: Ana Affiliate, Telegram Linki" required>
+        <label>Hedef URL *</label>
+        <input type="text" name="hedef_url" placeholder="https://affiliate-partner.com/ref/... veya kısa link" required>
+        <label>Açıklama</label>
+        <input type="text" name="aciklama" placeholder="Hangi amaçla kullanılıyor...">
+        <div style="margin-top:14px;background:#070c1a;border:1px solid #1a2340;border-radius:8px;padding:12px">
+          <div style="font-size:12px;color:#888;margin-bottom:8px">📎 UTM Parametreleri (opsiyonel)</div>
+          <div class="row2">
+            <div>
+              <label>utm_source</label>
+              <input type="text" name="utm_source" placeholder="denemebonusunuz">
+            </div>
+            <div>
+              <label>utm_medium</label>
+              <input type="text" name="utm_medium" placeholder="referral">
+            </div>
+          </div>
+          <label>utm_campaign</label>
+          <input type="text" name="utm_campaign" placeholder="vip-banner-2026">
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" name="aktif" id="ck-aktif" checked>
+          <label for="ck-aktif">Aktif (hemen kullanılabilir)</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" name="global_override" id="ck-global" onchange="toggleWarning(this)">
+          <label for="ck-global" style="color:#f85149;font-weight:600">🔴 Global Override — Tüm sitelerin linki bu olsun</label>
+        </div>
+        <div class="global-warning" id="globalWarn" style="display:none">
+          ⚠️ Global Override aktifken siteye eklediğin tüm kısa linkler (<code>/git/betbom</code>, <code>/git/zenbet</code> vb.) bu URL'ye yönlendirir. Sitelerin kendi affiliate linkleri geçersiz sayılır.
+        </div>
+        <button type="submit" class="btn btn-primary">➕ Kural Ekle</button>
+      </form>
+    </div>
+
+    <!-- TOPLU DEĞİŞTİR + CLICK GRAFİĞİ -->
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card">
+        <h2>⚡ Tüm Sitelerin Linkini Tek Seferde Değiştir</h2>
+        <div class="toplu-box">
+          <p style="font-size:13px;color:#aaa;margin-bottom:12px">Veritabanındaki <strong style="color:#fff">tüm sitelerin</strong> <code>affiliate_link</code> alanını değiştirir. Geri alınamaz.</p>
+          <form method="post" action="/admin/linkler/toplu-guncelle" onsubmit="return confirm('TÜM sitelerin linki değiştirilecek! Devam edilsin mi?')">
+            <label>Yeni Affiliate URL *</label>
+            <input type="text" name="yeni_link" placeholder="https://yeni-partner.com/ref/123 veya kısa link" required>
+            <button type="submit" class="btn btn-warn" style="width:100%;text-align:center;margin-top:12px">🔄 Tüm Linkleri Güncelle</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Son 30 Gün — Günlük Tıklamalar</h2>
+        <div class="chart-wrap">
+          <canvas id="clickChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KURAL LİSTESİ -->
+  <div class="card">
+    <h2>📋 Link Kuralları ({{ kurallar|length }} adet)</h2>
+    {% if kurallar %}
+    <table>
+      <thead>
+        <tr>
+          <th>AD</th>
+          <th>HEDEF URL</th>
+          <th>UTM</th>
+          <th>TÜR</th>
+          <th>DURUM</th>
+          <th>TARİH</th>
+          <th>İŞLEM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for k in kurallar %}
+        <tr>
+          <td><strong>{{ k.ad }}</strong>{% if k.aciklama %}<div style="font-size:11px;color:#555;margin-top:2px">{{ k.aciklama }}</div>{% endif %}</td>
+          <td>
+            <span class="url-cell" title="{{ k.hedef_url }}">{{ k.hedef_url[:50] }}{% if k.hedef_url|length > 50 %}...{% endif %}</span>
+            <button class="copy-btn" onclick="copyText('{{ k.hedef_url }}')">Kopyala</button>
+          </td>
+          <td style="font-size:11px;color:#888">
+            {% if k.utm_source %}src: {{ k.utm_source }}<br>{% endif %}
+            {% if k.utm_medium %}med: {{ k.utm_medium }}<br>{% endif %}
+            {% if k.utm_campaign %}cam: {{ k.utm_campaign }}{% endif %}
+            {% if not (k.utm_source or k.utm_medium or k.utm_campaign) %}—{% endif %}
+          </td>
+          <td>
+            {% if k.global_override %}<span class="badge-global">GLOBAL</span>{% else %}<span style="color:#555;font-size:12px">Normal</span>{% endif %}
+          </td>
+          <td>
+            {% if k.aktif %}<span class="badge-active">● Aktif</span>{% else %}<span class="badge-off">● Pasif</span>{% endif %}
+          </td>
+          <td style="font-size:11px;color:#555">{{ k.olusturuldu.strftime('%d.%m.%Y') }}</td>
+          <td>
+            <div style="display:flex;gap:6px">
+              <a href="/admin/linkler/toggle/{{ k.id }}" class="{% if k.aktif %}btn-toggle-on{% else %}btn-toggle-off{% endif %}">
+                {% if k.aktif %}Pasife Al{% else %}Aktife Al{% endif %}
+              </a>
+              <a href="/admin/linkler/sil/{{ k.id }}" class="btn btn-danger" style="padding:5px 10px;font-size:12px" onclick="return confirm('Silinsin mi?')">Sil</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:#555;font-size:14px;padding:20px 0">Henüz link kuralı eklenmedi.</p>
+    {% endif %}
+  </div>
+
+  <!-- SİTE LİNKLERİ ÖZET -->
+  <div class="card" style="margin-top:24px">
+    <h2>🗂️ Site Affiliate Linkleri</h2>
+    <table>
+      <thead>
+        <tr><th>SİTE</th><th>KISA LİNK</th><th>AFFİLİATE LİNK</th><th>TOPLAM TIKLANMA</th><th>İŞLEM</th></tr>
+      </thead>
+      <tbody>
+        {% for s in sites %}
+        <tr>
+          <td><strong>{{ s.name }}</strong></td>
+          <td>
+            {% if s.slug %}
+            <code style="color:#00c9a7;font-size:12px">/git/{{ s.slug }}</code>
+            <button class="copy-btn" onclick="copyText(window.location.origin+'/git/{{ s.slug }}')">Kopyala</button>
+            {% else %}<span style="color:#444">slug yok</span>{% endif %}
+          </td>
+          <td><span class="url-cell" title="{{ s.affiliate_link }}">{{ s.affiliate_link[:45] }}{% if s.affiliate_link|length > 45 %}...{% endif %}</span></td>
+          <td style="text-align:center;font-weight:700;color:#fff">{{ site_clicks.get(s.id, 0) }}</td>
+          <td><a href="/admin/site/duzenle/{{ s.id }}" class="btn" style="background:#1a2e50;color:#7db8ff;padding:5px 12px;font-size:12px">Düzenle</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+function toggleWarning(el){
+  document.getElementById('globalWarn').style.display = el.checked ? 'block' : 'none';
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>{ alert('Kopyalandı: '+text); });
+}
+
+// Click grafiği
+fetch('/admin/linkler/api/clicks')
+  .then(r=>r.json())
+  .then(data=>{
+    const labels = data.map(d=>d.tarih);
+    const values = data.map(d=>d.sayi);
+    new Chart(document.getElementById('clickChart'), {
+      type:'line',
+      data:{
+        labels,
+        datasets:[{
+          label:'Tıklamalar',
+          data:values,
+          borderColor:'#00c9a7',
+          backgroundColor:'rgba(0,201,167,0.08)',
+          borderWidth:2,
+          pointBackgroundColor:'#00c9a7',
+          pointRadius:3,
+          tension:.4,
+          fill:true,
+        }]
+      },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false} },
+        scales:{
+          x:{ ticks:{color:'#555',font:{size:10}}, grid:{color:'#1a2340'} },
+          y:{ ticks:{color:'#555',font:{size:10}}, grid:{color:'#1a2340'}, beginAtZero:true }
+        }
+      }
+    });
+  }).catch(()=>{});
+</script>
+</body>
+</html>

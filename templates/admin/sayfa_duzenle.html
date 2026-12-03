@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ 'Sayfa Düzenle' if page else 'Yeni Sayfa' }} — Admin</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+
+.topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.topbar h1 { font-size:18px; color:#00c9a7; }
+.topbar-right { display:flex; gap:12px; align-items:center; }
+.topbar a { color:#aaa; text-decoration:none; font-size:14px; }
+.topbar a:hover { color:#fff; }
+
+/* LAYOUT */
+.editor-layout { display:grid; grid-template-columns:340px 1fr; flex:1; height:calc(100vh - 57px); }
+
+/* SOL PANELİ */
+.meta-panel { background:#070c1a; border-right:1px solid #1a2340; padding:24px; overflow-y:auto; display:flex; flex-direction:column; gap:18px; }
+.field { display:flex; flex-direction:column; gap:6px; }
+label { font-size:12px; color:#888; font-weight:600; letter-spacing:.4px; text-transform:uppercase; }
+input[type=text], textarea.meta-input, select {
+  padding:10px 14px; background:#0a0f1e; border:1px solid #1a2340;
+  border-radius:8px; color:#fff; font-size:14px; outline:none; transition:border-color .2s;
+}
+input:focus, textarea.meta-input:focus { border-color:#00c9a7; }
+textarea.meta-input { resize:vertical; min-height:80px; font-size:13px; line-height:1.5; }
+.slug-preview { font-size:11px; color:#555; margin-top:4px; font-family:'Courier New',monospace; }
+.slug-preview span { color:#7db8ff; }
+
+.checkbox-row { display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid #1a2340; }
+.checkbox-row input[type=checkbox] { width:18px; height:18px; accent-color:#00c9a7; }
+.checkbox-row label { font-size:14px; color:#ccc; text-transform:none; letter-spacing:0; }
+
+/* SAĞ - EDİTÖR */
+.editor-panel { display:flex; flex-direction:column; }
+
+/* TOOLBAR */
+.toolbar {
+  background:#0d1320; border-bottom:1px solid #1a2340;
+  padding:8px 16px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+}
+.toolbar-group { display:flex; gap:2px; padding-right:10px; margin-right:6px; border-right:1px solid #1a2340; }
+.toolbar-group:last-child { border-right:none; }
+.tb-btn {
+  padding:5px 10px; background:none; border:1px solid transparent;
+  border-radius:6px; color:#888; font-size:13px; font-weight:600;
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.tb-btn:hover { background:#1a2340; color:#fff; border-color:#1a2340; }
+.tb-btn.active { background:#00c9a7; color:#fff; border-color:#00c9a7; }
+.tb-sep { width:1px; height:20px; background:#1a2340; margin:0 4px; }
+
+/* EDITOR TABS */
+.editor-tabs { display:flex; background:#070c1a; border-bottom:1px solid #1a2340; }
+.editor-tab { padding:10px 20px; font-size:13px; font-weight:600; color:#666; cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; }
+.editor-tab.active { color:#00c9a7; border-bottom-color:#00c9a7; background:#0d1320; }
+
+/* EDITOR BODY */
+.editor-body { flex:1; display:grid; grid-template-columns:1fr; overflow:hidden; }
+.editor-body.split { grid-template-columns:1fr 1fr; }
+
+#htmlEditor {
+  width:100%; height:100%; background:#050a15; border:none; outline:none;
+  color:#a9d1ff; font-size:13px; font-family:'Courier New',monospace;
+  line-height:1.7; padding:20px; resize:none; tab-size:2;
+  border-right:1px solid #1a2340;
+}
+#previewPane {
+  background:#0a0f1e; overflow-y:auto; display:none;
+  padding:28px 32px;
+}
+#previewPane.visible { display:block; }
+
+/* Preview içindeki prose stilleri */
+#previewPane h1,#previewPane h2,#previewPane h3,#previewPane h4 { color:#fff; margin:1.4em 0 .5em; font-weight:700; }
+#previewPane h2 { font-size:20px; border-bottom:1px solid #1a2340; padding-bottom:8px; }
+#previewPane h3 { font-size:17px; color:#00c9a7; }
+#previewPane p { margin:.8em 0; color:#ccc; font-size:14px; line-height:1.7; }
+#previewPane a { color:#00c9a7; }
+#previewPane ul,#previewPane ol { padding-left:22px; margin:.6em 0; color:#ccc; font-size:14px; }
+#previewPane li { margin:.3em 0; }
+#previewPane blockquote { border-left:3px solid #00c9a7; padding:10px 18px; background:#070c1a; border-radius:0 8px 8px 0; margin:1em 0; color:#aaa; font-style:italic; }
+#previewPane code { background:#070c1a; border:1px solid #1a2340; padding:2px 6px; border-radius:4px; font-size:12px; color:#00c9a7; font-family:'Courier New',monospace; }
+#previewPane hr { border:none; border-top:1px solid #1a2340; margin:1.5em 0; }
+#previewPane table { width:100%; border-collapse:collapse; margin:1em 0; }
+#previewPane th { background:#070c1a; padding:8px 12px; text-align:left; font-size:12px; color:#888; }
+#previewPane td { padding:8px 12px; border-top:1px solid #1a2340; font-size:13px; }
+#previewPane img { max-width:100%; border-radius:8px; margin:.8em 0; }
+#previewPane strong { color:#fff; }
+
+/* BOTTOM BAR */
+.bottom-bar {
+  background:#0d1320; border-top:1px solid #1a2340;
+  padding:12px 20px; display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0;
+}
+.char-count { font-size:12px; color:#555; }
+.btn { padding:10px 22px; border:none; border-radius:8px; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block; }
+.btn-primary { background:#00c9a7; color:#fff; }
+.btn-primary:hover { background:#00a88a; }
+.btn-back { background:#1a2340; color:#aaa; padding:10px 16px; }
+.btn-back:hover { background:#1e2e50; color:#fff; }
+
+/* HIZLI ŞABLONLAR */
+.template-strip { background:#070c1a; border-bottom:1px solid #1a2340; padding:8px 16px; display:flex; align-items:center; gap:8px; overflow-x:auto; }
+.template-strip span { font-size:11px; color:#555; white-space:nowrap; }
+.tpl-btn { padding:4px 12px; background:#0d1320; border:1px solid #1a2340; border-radius:20px; color:#888; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap; transition:all .2s; }
+.tpl-btn:hover { border-color:#00c9a7; color:#00c9a7; }
+
+@media(max-width:900px) {
+  .editor-layout { grid-template-columns:1fr; height:auto; }
+  .meta-panel { height:auto; }
+  .editor-panel { min-height:600px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>{{ '✏️ Sayfa Düzenle: ' + page.baslik if page else '➕ Yeni Sayfa' }}</h1>
+  <div class="topbar-right">
+    {% if page %}<a href="/sayfa/{{ page.slug }}" target="_blank" style="color:#00c9a7;">👁️ Görüntüle</a>{% endif %}
+    <a href="/admin/sayfalar">← Sayfalara Dön</a>
+  </div>
+</div>
+
+<form method="post" id="pageForm">
+<div class="editor-layout">
+
+  <!-- SOL: META BİLGİLER -->
+  <div class="meta-panel">
+
+    <div class="field">
+      <label>Sayfa Başlığı *</label>
+      <input type="text" name="baslik" id="baslikInput" value="{{ page.baslik if page else '' }}" placeholder="Örn: Bonus Rehberi" required oninput="updateSlugPreview()">
+    </div>
+
+    <div class="field">
+      <label>URL Slug</label>
+      <input type="text" name="slug" id="slugInput" value="{{ page.slug if page else '' }}" placeholder="bonus-rehberi" pattern="[a-z0-9\-]+" title="Sadece küçük harf, rakam ve tire" oninput="updateSlugPreview()">
+      <div class="slug-preview">URL: /sayfa/<span id="slugDisplay">{{ page.slug if page else '...' }}</span></div>
+    </div>
+
+    <div class="field">
+      <label>Meta Açıklama <span style="color:#444;font-size:10px;text-transform:none;">— Google'da görünür</span></label>
+      <textarea class="meta-input" name="meta_aciklama" placeholder="Kısa açıklama (150-160 karakter)...">{{ page.meta_aciklama if page else '' }}</textarea>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" name="aktif" id="aktifCb" {% if not page or page.aktif %}checked{% endif %}>
+      <label for="aktifCb">Aktif (sitede görünsün)</label>
+    </div>
+
+    <!-- YARDIM -->
+    <div style="background:#050a15;border:1px solid #1a2340;border-radius:10px;padding:16px;margin-top:auto;">
+      <div style="font-size:12px;color:#00c9a7;font-weight:700;margin-bottom:10px;">💡 HTML İpuçları</div>
+      <div style="font-size:11px;color:#555;line-height:1.9;font-family:'Courier New',monospace;">
+        &lt;h2&gt;Başlık&lt;/h2&gt;<br>
+        &lt;h3&gt;Alt Başlık&lt;/h3&gt;<br>
+        &lt;p&gt;Paragraf&lt;/p&gt;<br>
+        &lt;strong&gt;Kalın&lt;/strong&gt;<br>
+        &lt;em&gt;İtalik&lt;/em&gt;<br>
+        &lt;a href="..."&gt;Link&lt;/a&gt;<br>
+        &lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;<br>
+        &lt;blockquote&gt;Alıntı&lt;/blockquote&gt;<br>
+        &lt;hr&gt; (yatay çizgi)
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SAĞ: EDİTÖR -->
+  <div class="editor-panel">
+
+    <!-- ARAÇ ÇUBUĞU -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" onclick="ins('<h2>','</h2>')">H2</button>
+        <button type="button" class="tb-btn" onclick="ins('<h3>','</h3>')">H3</button>
+        <button type="button" class="tb-btn" onclick="ins('<h4>','</h4>')">H4</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" onclick="ins('<strong>','</strong>')"><b>B</b></button>
+        <button type="button" class="tb-btn" onclick="ins('<em>','</em>')"><i>İ</i></button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" onclick="ins('<p>','</p>')">¶ P</button>
+        <button type="button" class="tb-btn" onclick="ins('<a href=&quot;&quot;>','</a>')">🔗 Link</button>
+        <button type="button" class="tb-btn" onclick="ins('<img src=&quot;&quot; alt=&quot;&quot;>')">🖼️ Görsel</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" onclick="insList('ul')">• Liste</button>
+        <button type="button" class="tb-btn" onclick="insList('ol')">1. Liste</button>
+        <button type="button" class="tb-btn" onclick="ins('<blockquote>','</blockquote>')">❝ Alıntı</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" onclick="ins('<hr>\n')">— HR</button>
+        <button type="button" class="tb-btn" onclick="ins('<br>')">↵ BR</button>
+        <button type="button" class="tb-btn" onclick="ins('<code>','</code>')">{ } Kod</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" id="splitBtn" onclick="toggleSplit()">⬛ Böl</button>
+      </div>
+    </div>
+
+    <!-- HIZLI ŞABLONLAR -->
+    <div class="template-strip">
+      <span>Şablonlar:</span>
+      <button type="button" class="tpl-btn" onclick="insertTemplate('sss')">❓ SSS Bloğu</button>
+      <button type="button" class="tpl-btn" onclick="insertTemplate('kart')">🃏 İçerik Kartı</button>
+      <button type="button" class="tpl-btn" onclick="insertTemplate('tablo')">📊 Tablo</button>
+      <button type="button" class="tpl-btn" onclick="insertTemplate('uyari')">⚠️ Uyarı Kutusu</button>
+      <button type="button" class="tpl-btn" onclick="insertTemplate('adimlar')">📋 Adım Adım</button>
+    </div>
+
+    <!-- SEKME BAŞLIKLARI -->
+    <div class="editor-tabs">
+      <div class="editor-tab active" id="tab-html" onclick="switchTab('html')">✏️ HTML Editör</div>
+      <div class="editor-tab" id="tab-preview" onclick="switchTab('preview')">👁️ Önizleme</div>
+    </div>
+
+    <!-- EDİTÖR ALANI -->
+    <div class="editor-body" id="editorBody">
+      <textarea id="htmlEditor" name="icerik" spellcheck="false" oninput="updateCount()">{{ page.icerik if page else '' }}</textarea>
+      <div id="previewPane"></div>
+    </div>
+
+    <!-- ALT ÇUBUK -->
+    <div class="bottom-bar">
+      <span class="char-count" id="charCount">0 karakter</span>
+      <div style="display:flex;gap:10px;">
+        <a href="/admin/sayfalar" class="btn btn-back">İptal</a>
+        <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+</form>
+
+<script>
+// Slug önizleme
+function updateSlugPreview() {
+  const slug = document.getElementById('slugInput').value || document.getElementById('baslikInput').value
+    .toLowerCase().replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s')
+    .replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c')
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  document.getElementById('slugDisplay').textContent = slug || '...';
+  if (!document.getElementById('slugInput').value) {
+    document.getElementById('slugInput').placeholder = slug;
+  }
+}
+
+// Karakter sayacı
+function updateCount() {
+  const l = document.getElementById('htmlEditor').value.length;
+  document.getElementById('charCount').textContent = l.toLocaleString('tr') + ' karakter';
+}
+updateCount();
+
+// HTML ekleme (seçili metni sarar)
+function ins(open, close='') {
+  const ta = document.getElementById('htmlEditor');
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  const sel = ta.value.substring(s, e);
+  const replacement = open + sel + (close || '');
+  ta.value = ta.value.substring(0, s) + replacement + ta.value.substring(e);
+  ta.focus();
+  ta.selectionStart = s + open.length;
+  ta.selectionEnd = s + open.length + sel.length;
+  updateCount();
+}
+
+function insList(type) {
+  const ta = document.getElementById('htmlEditor');
+  const s = ta.selectionStart;
+  const items = ta.value.substring(ta.selectionStart, ta.selectionEnd)
+    .split('\n').filter(l => l.trim()).map(l => `  <li>${l.trim()}</li>`).join('\n');
+  const html = `<${type}>\n${items || '  <li></li>'}\n</${type}>`;
+  ta.value = ta.value.substring(0, s) + html + ta.value.substring(ta.selectionEnd);
+  ta.focus();
+  updateCount();
+}
+
+// Sekme geçişi
+function switchTab(tab) {
+  document.getElementById('tab-html').classList.toggle('active', tab === 'html');
+  document.getElementById('tab-preview').classList.toggle('active', tab === 'preview');
+  const preview = document.getElementById('previewPane');
+  const editor = document.getElementById('htmlEditor');
+  if (tab === 'preview') {
+    preview.innerHTML = editor.value;
+    preview.classList.add('visible');
+    editor.style.display = 'none';
+  } else {
+    preview.classList.remove('visible');
+    editor.style.display = 'block';
+  }
+}
+
+// Bölünmüş ekran
+let splitMode = false;
+function toggleSplit() {
+  splitMode = !splitMode;
+  const body = document.getElementById('editorBody');
+  const btn = document.getElementById('splitBtn');
+  const preview = document.getElementById('previewPane');
+  const editor = document.getElementById('htmlEditor');
+  if (splitMode) {
+    body.classList.add('split');
+    preview.classList.add('visible');
+    preview.innerHTML = editor.value;
+    editor.style.display = 'block';
+    btn.classList.add('active');
+    btn.textContent = '⬛ Birleş';
+    editor.addEventListener('input', syncPreview);
+  } else {
+    body.classList.remove('split');
+    preview.classList.remove('visible');
+    btn.classList.remove('active');
+    btn.textContent = '⬛ Böl';
+    editor.removeEventListener('input', syncPreview);
+  }
+}
+
+function syncPreview() {
+  document.getElementById('previewPane').innerHTML = document.getElementById('htmlEditor').value;
+}
+
+// Hızlı şablonlar
+const TEMPLATES = {
+  sss: `<h2>Sık Sorulan Sorular</h2>\n\n<h3>❓ Soru 1 buraya?</h3>\n<p>Cevap 1 buraya yazılır. Detaylı açıklama ekleyebilirsiniz.</p>\n\n<h3>❓ Soru 2 buraya?</h3>\n<p>Cevap 2 buraya yazılır.</p>\n\n<h3>❓ Soru 3 buraya?</h3>\n<p>Cevap 3 buraya yazılır.</p>`,
+
+  kart: `<h2>Başlık Buraya</h2>\n<p>Bu alan bir içerik bölümüdür. Buraya istediğiniz açıklamayı yazabilirsiniz.</p>\n<ul>\n  <li>✅ Özellik 1</li>\n  <li>✅ Özellik 2</li>\n  <li>✅ Özellik 3</li>\n</ul>`,
+
+  tablo: `<h3>Karşılaştırma Tablosu</h3>\n<table>\n  <thead><tr><th>Site</th><th>Bonus</th><th>Çevrim</th><th>Durum</th></tr></thead>\n  <tbody>\n    <tr><td>Site 1</td><td>500₺</td><td>1x</td><td>✅ Aktif</td></tr>\n    <tr><td>Site 2</td><td>1000₺</td><td>5x</td><td>✅ Aktif</td></tr>\n  </tbody>\n</table>`,
+
+  uyari: `<blockquote>⚠️ <strong>Önemli Uyarı:</strong> Buraya önemli bir not veya uyarı yazabilirsiniz. Örnek: Bonusları talep etmeden önce şart ve koşulları okuyun.</blockquote>`,
+
+  adimlar: `<h2>Nasıl Yapılır?</h2>\n<ol>\n  <li><strong>1. Adım:</strong> Açıklama buraya.</li>\n  <li><strong>2. Adım:</strong> Açıklama buraya.</li>\n  <li><strong>3. Adım:</strong> Açıklama buraya.</li>\n  <li><strong>4. Adım:</strong> Açıklama buraya.</li>\n</ol>`,
+};
+
+function insertTemplate(name) {
+  const ta = document.getElementById('htmlEditor');
+  const s = ta.selectionStart;
+  const tpl = '\n\n' + TEMPLATES[name] + '\n\n';
+  ta.value = ta.value.substring(0, s) + tpl + ta.value.substring(s);
+  ta.focus();
+  updateCount();
+}
+
+// Tab tuşu girintileme
+document.getElementById('htmlEditor').addEventListener('keydown', function(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const s = this.selectionStart, end = this.selectionEnd;
+    this.value = this.value.substring(0, s) + '  ' + this.value.substring(end);
+    this.selectionStart = this.selectionEnd = s + 2;
+  }
+});
+
+// Başlangıç sayısı
+updateCount();
+updateSlugPreview();
+</script>
+</body>
+</html>

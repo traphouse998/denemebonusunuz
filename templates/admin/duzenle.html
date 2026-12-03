@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Düzenle — Admin</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0f1e; color:#e0e0e0; font-family:'Segoe UI',sans-serif; min-height:100vh; }
+
+  .topbar { background:#0d1320; border-bottom:1px solid #1a2340; padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .topbar h1 { font-size:20px; color:#00c9a7; }
+  .topbar a { color:#aaa; text-decoration:none; font-size:14px; }
+  .topbar a:hover { color:#fff; }
+
+  .container { max-width:700px; margin:0 auto; padding:32px 20px; }
+
+  .card { background:#0d1320; border:1px solid #1a2340; border-radius:14px; padding:32px; }
+  .card h2 { font-size:18px; color:#fff; margin-bottom:24px; }
+
+  .field { margin-bottom:18px; }
+  label { display:block; font-size:12px; color:#888; margin-bottom:6px; }
+  input[type=text], input[type=url], input[type=number], select {
+    width:100%; padding:11px 14px; background:#070c1a; border:1px solid #1a2340;
+    border-radius:8px; color:#fff; font-size:14px; outline:none; transition:border-color .2s;
+  }
+  input:focus, select:focus { border-color:#00c9a7; }
+  input[type=file] { width:100%; padding:8px; background:#070c1a; border:1px solid #1a2340; border-radius:8px; color:#aaa; font-size:13px; }
+  select option { background:#0d1320; }
+
+  .current-logo { display:flex; align-items:center; gap:14px; background:#070c1a; border:1px solid #1a2340; border-radius:10px; padding:14px; margin-bottom:10px; }
+  .current-logo img { width:56px; height:56px; border-radius:8px; object-fit:contain; background:#161f35; }
+  .current-logo span { font-size:13px; color:#888; }
+
+  .divider { margin:12px 0; color:#555; font-size:12px; text-align:center; }
+
+  .logo-preview { width:60px; height:60px; border-radius:8px; object-fit:contain; background:#161f35; border:1px solid #1a2340; display:none; margin-top:8px; }
+
+  .checkbox-row { display:flex; align-items:center; gap:10px; }
+  .checkbox-row input[type=checkbox] { width:18px; height:18px; accent-color:#00c9a7; }
+  .checkbox-row label { margin:0; font-size:14px; color:#ccc; }
+
+  .btn-row { display:flex; gap:12px; margin-top:24px; }
+  .btn { padding:11px 24px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:background .2s; text-decoration:none; display:inline-block; text-align:center; }
+  .btn-primary { background:#00c9a7; color:#fff; }
+  .btn-primary:hover { background:#00a88a; }
+  .btn-back { background:#1a2340; color:#aaa; }
+  .btn-back:hover { background:#1e2e50; color:#fff; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>✏️ Site Düzenle</h1>
+  <a href="/admin/panel">← Panele Dön</a>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>{{ site.name }} — Düzenle</h2>
+
+    <form method="post" enctype="multipart/form-data">
+
+      <div class="field">
+        <label>Site Adı *</label>
+        <input type="text" name="name" value="{{ site.name }}" required>
+      </div>
+
+      <div class="field">
+        <label>Bonus Açıklaması *</label>
+        <input type="text" name="bonus_text" value="{{ site.bonus_text }}" required>
+      </div>
+
+      <div class="field">
+        <label>Affiliate Link *</label>
+        <input type="text" name="affiliate_link" value="{{ site.affiliate_link }}" required>
+      </div>
+
+      <div class="field">
+        <label>Kategori</label>
+        <select name="kategori">
+          <option value="vip" {% if site.kategori == 'vip' %}selected{% endif %}>⭐ VIP Sponsor</option>
+          <option value="guvenilir" {% if site.kategori == 'guvenilir' %}selected{% endif %}>✅ Güvenilir Site</option>
+          <option value="sevilen" {% if site.kategori == 'sevilen' %}selected{% endif %}>❤️ Sevilen Site</option>
+          <option value="liste" {% if site.kategori == 'liste' %}selected{% endif %}>📋 Liste (alt bölüm, rozetsiz)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Sıra Numarası</label>
+        <input type="number" name="sira" value="{{ site.sira }}" min="0" style="width:120px">
+      </div>
+
+      <div class="field">
+        <label>🔗 Kısa Link Slug'ı — <small style="color:#888">Tıklamalar bu linkten takip edilir: <code style="color:#00c9a7">/git/{{ site.slug or 'örnek' }}</code></small></label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="color:#555;font-size:14px;">/git/</span>
+          <input type="text" name="slug" value="{{ site.slug or '' }}" placeholder="betbom" style="width:200px" pattern="[a-z0-9\-]+" title="Sadece küçük harf, rakam ve tire">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Logo</label>
+        {% if site.logo_url %}
+        <div class="current-logo">
+          <img src="{{ site.logo_url }}" alt="{{ site.name }}">
+          <span>Mevcut logo. Değiştirmek için aşağıdan yükle.</span>
+        </div>
+        {% endif %}
+        <input type="file" name="logo_file" accept="image/*" onchange="previewLogo(this,'prev-edit')">
+        <img id="prev-edit" class="logo-preview">
+        <div class="divider">— ya da URL ile güncelle —</div>
+        <input type="text" name="logo_url" placeholder="Yeni logo URL veya /static/images/... (boş bırakırsan mevcut kalır)">
+      </div>
+
+      <div class="field">
+        <label>🖼️ Popup Görseli (giriş ekranında büyük çıkan görsel)</label>
+        {% if site.popup_gorsel %}
+        <div class="current-logo" style="margin-bottom:10px;">
+          <img src="{{ site.popup_gorsel }}" alt="Popup" style="width:100px;height:70px;object-fit:cover;border-radius:6px;">
+          <span>Mevcut popup görseli. Değiştirmek için aşağıdan yükle.</span>
+        </div>
+        {% endif %}
+        <input type="file" name="popup_file" accept="image/*" onchange="previewLogo(this,'prev-popup')">
+        <img id="prev-popup" class="logo-preview" style="width:120px;height:80px;">
+        <div class="divider">— ya da URL gir —</div>
+        <input type="text" name="popup_gorsel" placeholder="Yeni popup görseli URL veya /static/images/... (boş bırakırsan mevcut kalır)" value="{{ site.popup_gorsel or '' }}">
+      </div>
+
+      <div class="field">
+        <div class="checkbox-row">
+          <input type="checkbox" name="aktif" id="aktif-edit" {% if site.aktif %}checked{% endif %}>
+          <label for="aktif-edit">Aktif (sitede göster)</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">💾 Kaydet</button>
+        <a href="/admin/panel" class="btn btn-back">İptal</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+function previewLogo(input, previewId) {
+  const preview = document.getElementById(previewId);
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+</body>
+</html>

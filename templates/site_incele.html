@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site.name }} Deneme Bonusu 2026 — {{ cfg.site_adi }}</title>
+<meta name="description" content="{{ site.name }} deneme bonusu 2025: {{ site.bonus_text }}. Güvenilir mi? Nasıl alınır? Tüm detaylar burada.">
+<meta name="keywords" content="{{ site.name }} deneme bonusu, {{ site.name }} freespin, {{ site.name }} bonus 2025, {{ site.name }} güvenilir mi">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://denemebonusunuz.xyz/incele/{{ site.slug }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ site.name }} Deneme Bonusu 2026">
+<meta property="og:description" content="{{ site.bonus_text }}">
+<meta property="og:url" content="https://denemebonusunuz.xyz/incele/{{ site.slug }}">
+{% if site.logo_url %}<meta property="og:image" content="https://denemebonusunuz.xyz{{ site.logo_url }}">{% endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Review",
+  "name": "{{ site.name }} Deneme Bonusu İncelemesi",
+  "description": "{{ site.bonus_text }}",
+  "url": "https://denemebonusunuz.xyz/incele/{{ site.slug }}",
+  "itemReviewed": {
+    "@type": "Organization",
+    "name": "{{ site.name }}",
+    "url": "{{ site.affiliate_link }}"
+  },
+  "reviewRating": {
+    "@type": "Rating",
+    "ratingValue": "4.8",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "DenemeBonuscuyuz"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DenemeBonuscuyuz",
+    "url": "https://denemebonusunuz.xyz"
+  },
+  "inLanguage": "tr-TR"
+}
+</script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+:root {
+  --clr-p: {{ cfg.renk_birincil }};
+  --clr-bg: {{ cfg.renk_arka }};
+  --clr-card: {{ cfg.renk_kart }};
+  --clr-border: {{ cfg.renk_sinir }};
+  --clr-text: {{ cfg.renk_yazi }};
+}
+body { background: var(--clr-bg); color: var(--clr-text); font-family: 'Segoe UI', sans-serif; }
+.container { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+.breadcrumb { font-size: 13px; color: #555; margin-bottom: 24px; }
+.breadcrumb a { color: var(--clr-p); text-decoration: none; }
+.hero-card { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 16px; padding: 32px; display: flex; gap: 28px; align-items: center; margin-bottom: 32px; }
+.hero-logo { width: 100px; height: 100px; object-fit: contain; border-radius: 12px; background: #070c1a; padding: 8px; flex-shrink: 0; }
+.hero-logo-placeholder { width: 100px; height: 100px; border-radius: 12px; background: #070c1a; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800; color: var(--clr-p); flex-shrink: 0; }
+.hero-info h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+.hero-bonus { font-size: 16px; color: var(--clr-p); font-weight: 700; margin-bottom: 12px; }
+.stars { color: #ffd700; font-size: 20px; margin-bottom: 12px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-right: 6px; }
+.badge-vip { background: #2a1f00; color: #ffd700; }
+.badge-guvenilir { background: #001a15; color: #00c9a7; }
+.badge-sevilen { background: #2a0a0a; color: #f78166; }
+.btn-cta { display: inline-block; background: var(--clr-p); color: #fff; padding: 14px 32px; border-radius: 10px; font-size: 16px; font-weight: 700; text-decoration: none; margin-top: 8px; transition: background .2s; }
+.btn-cta:hover { background: #00a88a; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+.info-box { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 20px; }
+.info-box h3 { font-size: 13px; color: #666; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+.info-box p { font-size: 15px; font-weight: 600; color: #fff; }
+.content-section { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 28px; margin-bottom: 24px; }
+.content-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+.content-section p { color: #999; line-height: 1.8; margin-bottom: 12px; }
+.step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--clr-p); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step p { margin: 0; color: #ccc; }
+.other-sites { margin-top: 40px; }
+.other-sites h2 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.other-card { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 10px; padding: 16px; text-decoration: none; color: var(--clr-text); transition: border-color .2s; }
+.other-card:hover { border-color: var(--clr-p); }
+.other-card img { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: #070c1a; }
+.other-card strong { display: block; font-size: 14px; margin: 8px 0 4px; }
+.other-card span { font-size: 11px; color: #666; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo" style="display:flex;align-items:center;gap:8px;">
+      <img src="{{ url_for('static', filename='images/denemelogo.png') }}" alt="logo" style="height:36px;width:36px;object-fit:contain;">
+      <a href="/" style="color:inherit;text-decoration:none;">{{ cfg.site_adi }}</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/">🏆 Bonuslar</a></li>
+      <li><a href="/sayfa/cevrimsiz-deneme-bonusu">Çevrimsiz Bonus</a></li>
+      <li><a href="/sayfa/freespin-veren-siteler">Freespin</a></li>
+      <li><a href="/sayfa/deneme-bonusu-nasil-alinir">Nasıl Alınır?</a></li>
+      <li><a href="/sayfa/sss">SSS</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="/">Ana Sayfa</a> › <a href="/">Bonus Siteleri</a> › {{ site.name }}
+  </div>
+
+  <!-- Hero Kart -->
+  <div class="hero-card">
+    {% if site.logo_url %}
+    <img src="{{ site.logo_url }}" class="hero-logo" alt="{{ site.name }} logo">
+    {% else %}
+    <div class="hero-logo-placeholder">{{ site.name[0] }}</div>
+    {% endif %}
+    <div class="hero-info">
+      <h1>{{ site.name }} Deneme Bonusu 2026</h1>
+      <div class="stars">★★★★★ <span style="font-size:14px;color:#888;font-weight:400;">4.8/5</span></div>
+      <div class="hero-bonus">🎁 {{ site.bonus_text }}</div>
+      <span class="badge badge-{{ site.kategori }}">
+        {% if site.kategori == 'vip' %}⭐ VIP Sponsor{% elif site.kategori == 'guvenilir' %}✅ Güvenilir{% else %}❤️ Sevilen{% endif %}
+      </span>
+      <br><br>
+      <a href="/git/{{ site.slug }}" class="btn-cta">🎁 Bonusu Al →</a>
+    </div>
+  </div>
+
+  <!-- Bilgi Kutuları -->
+  <div class="info-grid">
+    <div class="info-box">
+      <h3>💰 Bonus Miktarı</h3>
+      <p>{{ site.bonus_text.split('|')[0].strip() if '|' in site.bonus_text else site.bonus_text }}</p>
+    </div>
+    <div class="info-box">
+      <h3>✅ Güvenilirlik</h3>
+      <p>Onaylı & Test Edildi</p>
+    </div>
+    <div class="info-box">
+      <h3>🚀 Kayıt Süresi</h3>
+      <p>2 Dakika</p>
+    </div>
+    <div class="info-box">
+      <h3>💳 Yatırım Şartı</h3>
+      <p>Yatırımsız</p>
+    </div>
+  </div>
+
+  <!-- Nasıl Alınır -->
+  <div class="content-section">
+    <h2>{{ site.name }} Deneme Bonusu Nasıl Alınır?</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <p><strong>Siteye Git:</strong> Yukarıdaki "Bonusu Al" butonuna tıkla, güvenli bağlantıyla siteye yönlendirilirsin.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <p><strong>Üye Ol:</strong> Ad, soyad, telefon ve e-posta ile hızlıca kayıt ol. Yatırım yapman gerekmez.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <p><strong>Bonusu Talep Et:</strong> Üyelik onayından sonra "Promosyonlar" bölümünden deneme bonusunu aktive et.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <p><strong>Oyna & Kazan:</strong> Bonusu kullan, kazancını biriktir ve çekim talebi oluştur.</p>
+    </div>
+    <a href="/git/{{ site.slug }}" class="btn-cta" style="margin-top:8px;">🎁 {{ site.name }}'a Git →</a>
+  </div>
+
+  <!-- Hakkında -->
+  <div class="content-section">
+    <h2>{{ site.name }} Hakkında</h2>
+    <p>{{ site.name }}, Türkiye'nin güvenilir online bahis ve casino platformları arasında yer almaktadır. Güncel bonus kampanyaları ve özel promosyonlarıyla öne çıkan {{ site.name }}, yeni üyelerine {{ site.bonus_text }} sunmaktadır.</p>
+    <p>Sitemizde listelenen tüm siteler güvenilirlik, ödeme hızı ve müşteri desteği kriterlerine göre incelenmektedir. {{ site.name }} bu kriterlerin tamamını karşılamaktadır.</p>
+    <p><strong>Önemli Hatırlatma:</strong> Bonus alırken site şartlar ve koşullarını dikkatli okuyun. 18 yaşından küçüklerin sitelere üye olması yasaktır.</p>
+  </div>
+
+  <!-- Diğer Siteler -->
+  {% if diger_siteler %}
+  <div class="other-sites">
+    <h2>🏆 Diğer Bonus Siteleri</h2>
+    <div class="other-grid">
+      {% for s in diger_siteler %}
+      {% if s.slug %}
+      <a href="/incele/{{ s.slug }}" class="other-card">
+        {% if s.logo_url %}<img src="{{ s.logo_url }}" alt="{{ s.name }}">
+        {% else %}<div style="width:40px;height:40px;border-radius:6px;background:#0a1a30;display:flex;align-items:center;justify-content:center;color:var(--clr-p);font-weight:800;">{{ s.name[0] }}</div>{% endif %}
+        <strong>{{ s.name }}</strong>
+        <span>{{ s.bonus_text[:45] }}{% if s.bonus_text|length > 45 %}...{% endif %}</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<footer style="background:#070c1a;border-top:1px solid #1a2340;padding:32px 40px;margin-top:60px;text-align:center;">
+  <p style="color:#555;font-size:13px;">{{ cfg.footer_metin }}</p>
+  <p style="color:#444;font-size:12px;margin-top:8px;">{{ cfg.footer_alt }}</p>
+  <div style="margin-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+    <a href="/" style="color:#555;font-size:12px;text-decoration:none;">Ana Sayfa</a>
+    <a href="/sayfa/cevrimsiz-deneme-bonusu" style="color:#555;font-size:12px;text-decoration:none;">Çevrimsiz Bonus</a>
+    <a href="/sayfa/freespin-veren-siteler" style="color:#555;font-size:12px;text-decoration:none;">Freespin</a>
+    <a href="/sayfa/sss" style="color:#555;font-size:12px;text-decoration:none;">SSS</a>
+    <a href="/sayfa/gizlilik" style="color:#555;font-size:12px;text-decoration:none;">Gizlilik</a>
+  </div>
+</footer>
+
+</body>
+</html>
